@@ -68,15 +68,15 @@ export default function RegisterPage() {
             return;
         }
 
-        /*
-         * Más adelante conectarás aquí el backend:
-         *
-         * await register({
-         *     name: form.name.trim(),
-         *     email: form.email.trim().toLowerCase(),
-         *     password: form.password,
-         * });
-         */
+
+        //   Más adelante conectarás aquí el backend:
+
+        // await register({
+        //     name: form.name.trim(),
+        //     email: form.email.trim().toLowerCase(),
+        //     password: form.password,
+        // });
+
 
         setStatus(
             'Los datos son válidos, pero la cuenta todavía no se ha creado porque falta conectar el backend.'

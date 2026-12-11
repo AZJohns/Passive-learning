@@ -14,3 +14,20 @@ The React Compiler is not enabled on this template because of its impact on dev 
 ## Expanding the Oxlint configuration
 
 If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+
+
+## Ejecutar en local
+npm run dev
+
+## Lo que falta
+No tablas en la base de datos.
+No permite crear cuentas por falta del backend.
+No tenemos pagina de politica - privacidad - contacto.
+
+
+## Lo que funciona
+Permite cambiar de frase
+
+
+## Lo que debe mejorar
+Audios / mucha voz robotica en las frases que estan en la web, no son las que estan en Frontend\dist\audio
