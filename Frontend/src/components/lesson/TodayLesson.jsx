@@ -1,14 +1,22 @@
-import Header from "../layouts/Header.jsx";
-import HeroPage from "../components/HeroPage.jsx";
-import bookMark from "../assets/icons/bookmark_border.png"
-import copy from "../assets/icons/content_copy.png"
-import TodayCard from "../components/lesson/TodayLessonCard.jsx";
-export default function Home() {
+import HeroPage from "../HeroPage.jsx";
+import bookMark from "../../assets/icons/bookmark_border.png";
+import copy from "../../assets/icons/content_copy.png";
+import TodayCard from "./TodayLessonCard.jsx";
+
+/**
+ * Desglose de una frase (cabecera + tarjeta de la lección).
+ * Se usa en /desglose. Antes era el contenido de /dashboard.
+ *
+ * Contenido de la lección de hoy (cabecera + tarjeta de la lección).
+ *
+ * CAMBIO: antes vivía dentro de pages/Home.jsx junto con el Header.
+ * Se separa para mostrarlo en /dashboard, que ahora es la lección de hoy.
+ */
+export default function TodayLesson({ lesson }) {
     return (
         <>
-            <Header />
             <HeroPage />
-            <main className="w-full flex justify-center">
+            <section className="w-full flex justify-center px-4 pb-10">
                 <article className="w-full max-w-[720px] bg-surface rounded-2xl shadow-xl shadow-slate-900/5 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5 relative overflow-hidden">
                     {/* <!-- Top accent gradient line --> */}
                     <div className="h-1 w-full bg-gradient-to-r from-primary via-tense to-verb"></div>
@@ -17,11 +25,11 @@ export default function Home() {
                         <div className="flex items-center justify-between gap-4">
                             <div className="flex items-center gap-2">
                                 <span className="px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-cefr-pill text-cefr-pill uppercase tracking-wider">
-                                    Nivel A2
+                                    Nivel {lesson?.level ?? 'A2'}
                                 </span>
                                 <span className="text-outline-variant font-label-caps text-label-caps">•</span>
                                 <span className="px-2.5 py-1 rounded-full bg-surface-container-low text-secondary font-label-caps text-label-caps uppercase tracking-wider">
-                                    Categoría: Places
+                                    Categoría: {lesson?.category ?? 'Places'}
                                 </span>
                             </div>
                             <div className="flex items-center gap-2 text-outline">
@@ -37,11 +45,11 @@ export default function Home() {
                             </div>
                         </div>
                         {/* aqui va mi componente*/}
-                       <TodayCard />
+                        {/* lesson: frase a desglosar (por defecto, la del día) */}
+                        <TodayCard lesson={lesson} />
                     </div>
                 </article>
-            </main>
+            </section>
         </>
-
     );
 }

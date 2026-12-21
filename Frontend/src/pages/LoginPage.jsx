@@ -1,11 +1,22 @@
 import { useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { Mail, Lock, Eye, EyeOff, Loader2, AlertCircle } from 'lucide-react';
-import { Link, useNavigate } from 'react-router';
+import { Link, useLocation, useNavigate } from 'react-router';
+import { AFTER_LOGIN_PATH, PATHS } from '../routes/paths';
 
 export default function LoginPage() {
-    // const { login } = useAuth();
+    // CAMBIO: activado useAuth; login() inicia sesión con Supabase.
+    const { login } = useAuth();
     const navigate = useNavigate();
+    const location = useLocation();
+
+    // Si ProtectedRoute nos trajo aquí, state.from guarda la página que el
+    // usuario intentaba abrir. Volvemos a ella tras el login; si no, vamos a
+    // la página posterior al login (/dashboard).
+    const from = location.state?.from;
+    const redirectTo = from?.pathname
+        ? `${from.pathname}${from.search ?? ''}${from.hash ?? ''}`
+        : AFTER_LOGIN_PATH;
     const [form, setForm] = useState({ email: '', password: '' });
     const [showPassword, setShowPassword] = useState(false);
     const [error, setError] = useState('');
@@ -16,10 +27,14 @@ export default function LoginPage() {
         setError('');
         setLoading(true);
         try {
-            await login(form.email, form.password);
-            navigate('/', { replace: true });
+            await login(form.email.trim(), form.password);
+            // CAMBIO: tras el login vamos a la ruta protegida, no a '/'.
+            // replace: "atrás" no debe volver al formulario de login.
+            navigate(redirectTo, { replace: true });
         } catch (err) {
-            setError(err.response?.data?.error || 'Credenciales incorrectas');
+            // CAMBIO: Supabase devuelve el motivo en err.message
+            // (por ejemplo "Invalid login credentials").
+            setError(err?.message || 'Credenciales incorrectas');
         } finally {
             setLoading(false);
         }
@@ -141,7 +156,7 @@ export default function LoginPage() {
                         <p className="text-center text-sm text-slate-500 mt-6">
                             ¿Aun no tienes una cuenta?{' '}
                             <Link
-                                to="/register"
+                                to={PATHS.REGISTER}
                                 className="font-semibold text-blue-600 hover:text-blue-700"
                             >
                                 Registrate
