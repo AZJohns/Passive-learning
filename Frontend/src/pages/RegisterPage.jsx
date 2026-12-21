@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, useNavigate } from 'react-router';
+import { useAuth } from '../context/AuthContext';
+import { AFTER_LOGIN_PATH, PATHS } from '../routes/paths';
 import {
     User,
     Mail,
@@ -14,6 +16,11 @@ const MIN_PASSWORD_LENGTH = 8;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 export default function RegisterPage() {
+    // CAMBIO: register() crea la cuenta en Supabase Auth.
+    const { register } = useAuth();
+    const navigate = useNavigate();
+    const [submitting, setSubmitting] = useState(false);
+
     const [form, setForm] = useState({
         name: '',
         email: '',
@@ -55,7 +62,7 @@ export default function RegisterPage() {
         return '';
     };
 
-    const handleSubmit = (event) => {
+    const handleSubmit = async (event) => {
         event.preventDefault();
 
         setError('');
@@ -68,19 +75,32 @@ export default function RegisterPage() {
             return;
         }
 
+        setSubmitting(true);
+        try {
+            // CAMBIO: conectado el registro con Supabase.
+            const { session } = await register({
+                name: form.name.trim(),
+                email: form.email.trim().toLowerCase(),
+                password: form.password,
+            });
 
-        //   Más adelante conectarás aquí el backend:
+            if (session) {
+                // Confirmación por email desactivada en Supabase: el usuario
+                // ya tiene sesión, así que entra directamente.
+                navigate(AFTER_LOGIN_PATH, { replace: true });
+                return;
+            }
 
-        // await register({
-        //     name: form.name.trim(),
-        //     email: form.email.trim().toLowerCase(),
-        //     password: form.password,
-        // });
-
-
-        setStatus(
-            'Los datos son válidos, pero la cuenta todavía no se ha creado porque falta conectar el backend.'
-        );
+            // Confirmación por email activada: no hay sesión hasta que el
+            // usuario pulse el enlace del correo.
+            setStatus(
+                'Cuenta creada. Revisa tu correo para confirmarla y después inicia sesión.'
+            );
+        } catch (err) {
+            setError(err?.message || 'No se pudo crear la cuenta.');
+        } finally {
+            setSubmitting(false);
+        }
     };
 
     return (
@@ -294,16 +314,17 @@ export default function RegisterPage() {
 
                             <button
                                 type="submit"
-                                className="w-full py-2.5 mt-1 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-semibold rounded-xl shadow-md shadow-blue-500/20 transition-all duration-150 text-sm flex items-center justify-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                                disabled={submitting}
+                                className="w-full py-2.5 mt-1 bg-blue-600 hover:bg-blue-700 active:bg-blue-800 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold rounded-xl shadow-md shadow-blue-500/20 transition-all duration-150 text-sm flex items-center justify-center cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
                             >
-                                Crear cuenta
+                                {submitting ? 'Creando cuenta...' : 'Crear cuenta'}
                             </button>
                         </form>
 
                         <p className="text-center text-sm text-slate-500 mt-6">
                             ¿Ya tienes una cuenta?{' '}
                             <Link
-                                to="/login"
+                                to={PATHS.LOGIN}
                                 className="font-semibold text-blue-600 hover:text-blue-700"
                             >
                                 Inicia sesión

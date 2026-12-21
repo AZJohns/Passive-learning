@@ -1,6 +1,23 @@
-import { NavLink } from "react-router";
+import { NavLink, useNavigate } from "react-router";
+import { useAuth } from "../context/AuthContext";
+import { PATHS } from "../routes/paths";
 
 export default function Header() {
+    // Con sesión mostramos "Mi panel" y "Cerrar sesión";
+    // sin sesión, los accesos a login y registro.
+    const { user, logout } = useAuth();
+    const navigate = useNavigate();
+
+    const handleLogout = async () => {
+        try {
+            await logout();
+        } catch (error) {
+            // Aunque falle la red, AuthContext ya limpió el usuario local.
+            console.error('Error al cerrar sesión:', error);
+        }
+        navigate(PATHS.HOME_PUBLIC, { replace: true });
+    };
+
     const navLinkClass = ({ isActive }) =>
         `
       relative flex h-full items-center px-1
@@ -81,21 +98,42 @@ export default function Header() {
                     </NavLink>
                 </nav>
 
-                {/* Cuenta */}
+                {/* Cuenta: cambia según haya sesión o no. */}
                 <div className="hidden items-center gap-3 md:flex">
-                    <NavLink
-                        to="/login"
-                        className=" rounded-md px-4 py-2 text-sm font-semibold text-secondary transition-colors hover:bg-bg hover:text-text "
-                    >
-                        Iniciar sesión
-                    </NavLink>
+                    {user ? (
+                        <>
+                            <NavLink
+                                to={PATHS.DASHBOARD}
+                                className=" rounded-md px-4 py-2 text-sm font-semibold text-secondary transition-colors hover:bg-bg hover:text-text "
+                            >
+                                Mi panel
+                            </NavLink>
 
-                    <NavLink
-                        to="/register"
-                        className=" rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-hover active:bg-primary-active "
-                    >
-                        Crear cuenta
-                    </NavLink>
+                            <button
+                                type="button"
+                                onClick={handleLogout}
+                                className=" rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-hover active:bg-primary-active cursor-pointer "
+                            >
+                                Cerrar sesión
+                            </button>
+                        </>
+                    ) : (
+                        <>
+                            <NavLink
+                                to={PATHS.LOGIN}
+                                className=" rounded-md px-4 py-2 text-sm font-semibold text-secondary transition-colors hover:bg-bg hover:text-text "
+                            >
+                                Iniciar sesión
+                            </NavLink>
+
+                            <NavLink
+                                to={PATHS.REGISTER}
+                                className=" rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-hover active:bg-primary-active "
+                            >
+                                Crear cuenta
+                            </NavLink>
+                        </>
+                    )}
                 </div>
 
             </div>
