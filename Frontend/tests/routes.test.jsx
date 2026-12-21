@@ -187,12 +187,62 @@ describe('Flujo de login y logout', () => {
         auth.logout.mockResolvedValue(undefined);
         renderAt('/dashboard');
 
-        await userEvent.setup().click(
-            screen.getByRole('button', { name: 'Cerrar sesión' }),
-        );
+        // El botón de cerrar sesión está dentro del menú lateral.
+        const user = userEvent.setup();
+        await user.click(screen.getByRole('button', { name: 'Abrir menú' }));
+        await user.click(screen.getByRole('button', { name: 'Cerrar sesión' }));
 
         expect(auth.logout).toHaveBeenCalled();
         expect(currentPath()).toBe('/');
+    });
+});
+
+describe('Menú lateral de /dashboard', () => {
+    beforeEach(() => {
+        auth.user = fakeUser;
+    });
+
+    it('el botón hamburguesa abre el panel con las secciones', async () => {
+        renderAt('/dashboard');
+        const menuButton = screen.getByRole('button', { name: 'Abrir menú' });
+        expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+
+        await userEvent.setup().click(menuButton);
+
+        expect(menuButton).toHaveAttribute('aria-expanded', 'true');
+        expect(screen.getByRole('link', { name: 'Lección de hoy' })).toBeInTheDocument();
+        // Perfil y Configuración aún no existen: aparecen desactivados.
+        expect(screen.getByText('Perfil').closest('[aria-disabled]')).toHaveAttribute(
+            'aria-disabled',
+            'true',
+        );
+        expect(
+            screen.getByText('Configuración').closest('[aria-disabled]'),
+        ).toHaveAttribute('aria-disabled', 'true');
+    });
+
+    it('Escape y el botón de cerrar ocultan el panel', async () => {
+        renderAt('/dashboard');
+        const user = userEvent.setup();
+        const menuButton = screen.getByRole('button', { name: 'Abrir menú' });
+
+        await user.click(menuButton);
+        await user.keyboard('{Escape}');
+        expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+
+        await user.click(menuButton);
+        await user.click(screen.getByRole('button', { name: 'Cerrar menú' }));
+        expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+    });
+
+    it('"Lección de hoy" lleva a /home', async () => {
+        renderAt('/dashboard');
+        const user = userEvent.setup();
+
+        await user.click(screen.getByRole('button', { name: 'Abrir menú' }));
+        await user.click(screen.getByRole('link', { name: 'Lección de hoy' }));
+
+        expect(currentPath()).toBe('/home');
     });
 });
 
