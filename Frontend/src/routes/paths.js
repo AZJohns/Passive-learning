@@ -14,9 +14,9 @@ export const PATHS = {
     REGISTER: '/register',
 
     // --- Rutas protegidas (requieren sesión de Supabase) ---
-    // Página de prueba a la que se llega después del login.
-    // Su contenido definitivo se decidirá más adelante.
+    // Página a la que se llega después del login: la lección de hoy.
     DASHBOARD: '/dashboard',
+    // Antigua URL de la lección de hoy; redirige a DASHBOARD.
     HOME: '/home',
     LESSON: '/lesson',
 };

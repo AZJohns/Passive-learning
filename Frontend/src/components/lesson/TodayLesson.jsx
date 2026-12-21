@@ -1,14 +1,19 @@
-import Header from "../layouts/Header.jsx";
-import HeroPage from "../components/HeroPage.jsx";
-import bookMark from "../assets/icons/bookmark_border.png"
-import copy from "../assets/icons/content_copy.png"
-import TodayCard from "../components/lesson/TodayLessonCard.jsx";
-export default function Home() {
+import HeroPage from "../HeroPage.jsx";
+import bookMark from "../../assets/icons/bookmark_border.png";
+import copy from "../../assets/icons/content_copy.png";
+import TodayCard from "./TodayLessonCard.jsx";
+
+/**
+ * Contenido de la lección de hoy (cabecera + tarjeta de la lección).
+ *
+ * CAMBIO: antes vivía dentro de pages/Home.jsx junto con el Header.
+ * Se separa para mostrarlo en /dashboard, que ahora es la lección de hoy.
+ */
+export default function TodayLesson() {
     return (
         <>
-            <Header />
             <HeroPage />
-            <main className="w-full flex justify-center">
+            <section className="w-full flex justify-center px-4 pb-10">
                 <article className="w-full max-w-[720px] bg-surface rounded-2xl shadow-xl shadow-slate-900/5 transition-all duration-300 hover:shadow-2xl hover:shadow-primary/5 relative overflow-hidden">
                     {/* <!-- Top accent gradient line --> */}
                     <div className="h-1 w-full bg-gradient-to-r from-primary via-tense to-verb"></div>
@@ -37,11 +42,10 @@ export default function Home() {
                             </div>
                         </div>
                         {/* aqui va mi componente*/}
-                       <TodayCard />
+                        <TodayCard />
                     </div>
                 </article>
-            </main>
+            </section>
         </>
-
     );
 }

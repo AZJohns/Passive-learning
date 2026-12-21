@@ -27,8 +27,8 @@ vi.mock('../src/context/AuthContext', () => ({
 
 // Las páginas de lección cargan audio y datos que no interesan aquí;
 // las sustituimos por marcadores simples.
-vi.mock('../src/pages/Home', () => ({
-    default: () => <h1>Página Home protegida</h1>,
+vi.mock('../src/components/lesson/TodayLesson', () => ({
+    default: () => <h1>Lección de hoy (contenido)</h1>,
 }));
 vi.mock('../src/components/LessonCard', () => ({
     default: () => <h1>Página Lesson protegida</h1>,
@@ -126,20 +126,22 @@ describe('Rutas protegidas', () => {
         expect(currentPath()).toBe('/dashboard');
     });
 
-    it('/dashboard muestra la página de prueba con sesión', () => {
+    it('/dashboard muestra la lección de hoy con sesión', () => {
         auth.user = fakeUser;
         renderAt('/dashboard');
-        expect(screen.getByText('Página de prueba')).toBeInTheDocument();
-        expect(screen.getByText('Hola, Tester')).toBeInTheDocument();
+        expect(screen.getByText('Lección de hoy (contenido)')).toBeInTheDocument();
     });
 
-    it.each([
-        ['/home', 'Página Home protegida'],
-        ['/lesson', 'Página Lesson protegida'],
-    ])('%s se ve con sesión', (path, text) => {
+    it('/home redirige a /dashboard con sesión', () => {
         auth.user = fakeUser;
-        renderAt(path);
-        expect(screen.getByText(text)).toBeInTheDocument();
+        renderAt('/home');
+        expect(currentPath()).toBe('/dashboard');
+    });
+
+    it('/lesson se ve con sesión', () => {
+        auth.user = fakeUser;
+        renderAt('/lesson');
+        expect(screen.getByText('Página Lesson protegida')).toBeInTheDocument();
     });
 });
 
@@ -236,33 +238,58 @@ describe('Menú lateral de /dashboard', () => {
         expect(menuButton).toHaveAttribute('aria-expanded', 'false');
     });
 
-    it('"Lección de hoy" lleva a /home', async () => {
+    it('"Lección de hoy" lleva a /dashboard y cierra el panel', async () => {
         renderAt('/dashboard');
         const user = userEvent.setup();
+        const menuButton = screen.getByRole('button', { name: 'Abrir menú' });
 
-        await user.click(screen.getByRole('button', { name: 'Abrir menú' }));
+        await user.click(menuButton);
         await user.click(screen.getByRole('link', { name: 'Lección de hoy' }));
 
-        expect(currentPath()).toBe('/home');
+        expect(currentPath()).toBe('/dashboard');
+        expect(menuButton).toHaveAttribute('aria-expanded', 'false');
     });
 });
 
 describe('Navegación del Header', () => {
-    function renderHeader() {
-        auth.user = fakeUser;
+    function renderHeader({ loggedIn = true } = {}) {
+        auth.user = loggedIn ? fakeUser : null;
         return render(
-            <MemoryRouter initialEntries={['/home']}>
+            <MemoryRouter initialEntries={['/dashboard']}>
                 <Header />
             </MemoryRouter>,
         );
     }
 
-    it('"Hoy" lleva a la lección de hoy (/home)', () => {
+    it('"Hoy" lleva a la lección de hoy (/dashboard)', () => {
         renderHeader();
         expect(screen.getByRole('link', { name: 'Hoy' })).toHaveAttribute(
             'href',
-            '/home',
+            '/dashboard',
         );
+    });
+
+    it('con sesión, el logo lleva a /dashboard', () => {
+        renderHeader();
+        expect(
+            screen.getByRole('link', { name: 'Passive Learning, ir al inicio' }),
+        ).toHaveAttribute('href', '/dashboard');
+    });
+
+    it('sin sesión, el logo lleva a la home pública', () => {
+        renderHeader({ loggedIn: false });
+        expect(
+            screen.getByRole('link', { name: 'Passive Learning, ir al inicio' }),
+        ).toHaveAttribute('href', '/');
+    });
+
+    it('al pulsar el logo en /dashboard se sigue en /dashboard', async () => {
+        auth.user = fakeUser;
+        renderAt('/dashboard');
+        await userEvent.setup().click(
+            screen.getByRole('link', { name: 'Passive Learning, ir al inicio' }),
+        );
+        expect(currentPath()).toBe('/dashboard');
     });
 
     it('"Biblioteca" no tiene ruta y "Progreso" no aparece', () => {

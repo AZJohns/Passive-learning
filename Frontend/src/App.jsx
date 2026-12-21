@@ -1,6 +1,6 @@
 import './App.css'
 
-import { Routes, Route } from 'react-router'
+import { Routes, Route, Navigate } from 'react-router'
 
 import { PATHS } from './routes/paths'
 import ProtectedRoute from './routes/ProtectedRoute'
@@ -10,7 +10,6 @@ import HomePublic from './pages/HomePublic'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import DashboardPage from './pages/DashboardPage'
-import Home from './pages/Home'
 import LessonCard from './components/LessonCard'
 import NotFoundPage from './pages/NotFoundPage'
 
@@ -42,9 +41,11 @@ function App() {
 
         {/* 3. RUTAS PROTEGIDAS (requieren sesión) ------------------------- */}
         <Route element={<ProtectedRoute />}>
-          {/* Página de prueba tras el login; contenido por definir. */}
+          {/* Página principal tras el login: la lección de hoy. */}
           <Route path={PATHS.DASHBOARD} element={<DashboardPage />} />
-          <Route path={PATHS.HOME} element={<Home />} />
+          {/* CAMBIO: /home ya no tiene página propia; la lección de hoy vive
+              en /dashboard. Redirigimos para no romper enlaces antiguos. */}
+          <Route path={PATHS.HOME} element={<Navigate to={PATHS.DASHBOARD} replace />} />
           <Route path={PATHS.LESSON} element={<LessonCard />} />
         </Route>
 

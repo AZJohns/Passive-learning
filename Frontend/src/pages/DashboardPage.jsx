@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import {
-    Menu,
     X,
     BookOpen,
     UserRound,
@@ -11,6 +10,8 @@ import {
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { PATHS } from '../routes/paths';
+import Header from '../layouts/Header';
+import TodayLesson from '../components/lesson/TodayLesson';
 
 /**
  * Entradas del panel lateral.
@@ -22,7 +23,8 @@ import { PATHS } from '../routes/paths';
  *   aquí su "to".
  */
 const MENU_ITEMS = [
-    { label: 'Lección de hoy', icon: BookOpen, to: PATHS.HOME },
+    // CAMBIO: la lección de hoy es ahora la propia /dashboard.
+    { label: 'Lección de hoy', icon: BookOpen, to: PATHS.DASHBOARD },
     // PROVISIONAL: CRUD de perfil con sesiones guardadas, por definir.
     { label: 'Perfil', icon: UserRound, to: null },
     // PROVISIONAL: página de configuración, por definir.
@@ -30,13 +32,14 @@ const MENU_ITEMS = [
 ];
 
 /**
- * Página de prueba posterior al login (ruta protegida /dashboard).
+ * Página principal tras el login (ruta protegida /dashboard).
  *
- * Ocupa toda la pantalla. Arriba hay una barra con el botón de menú
- * (hamburguesa) que abre un panel lateral con las secciones y, al final del
- * panel, un botón discreto para cerrar sesión.
+ * CAMBIO: /dashboard es ahora la lección de hoy (antes estaba en /home,
+ * que redirige aquí).
  *
- * El contenido central es PROVISIONAL: se definirá más adelante.
+ * Ocupa toda la pantalla. Arriba está el Header con el botón hamburguesa,
+ * que abre un panel lateral con las secciones y, al final del panel, un
+ * botón discreto para cerrar sesión.
  */
 export default function DashboardPage() {
     const { user, logout } = useAuth();
@@ -51,9 +54,6 @@ export default function DashboardPage() {
     const menuButtonRef = useRef(null);
     // Referencia al botón de cerrar del panel para darle el foco al abrir.
     const closeButtonRef = useRef(null);
-
-    // Supabase guarda los datos extra del registro (name) en user_metadata.
-    const displayName = user?.user_metadata?.name || user?.email || 'usuario';
 
     const closeMenu = () => {
         setMenuOpen(false);
@@ -96,39 +96,21 @@ export default function DashboardPage() {
     return (
         // min-h-dvh: alto completo también en móviles (barra del navegador).
         <div className="min-h-dvh w-full flex flex-col bg-[#F8FAFC]">
-            {/* Barra superior con el botón de menú */}
-            <header className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-slate-200 bg-white px-4">
-                <button
-                    ref={menuButtonRef}
-                    type="button"
-                    onClick={() => setMenuOpen(true)}
-                    aria-label="Abrir menú"
-                    aria-expanded={menuOpen}
-                    aria-controls="dashboard-menu"
-                    className="rounded-lg p-2 text-slate-700 hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer"
-                >
-                    <Menu className="h-5 w-5" />
-                </button>
-                <span className="font-bold text-slate-800">Passive Learning</span>
-            </header>
+            {/* Cabecera común con el botón hamburguesa a la izquierda */}
+            <Header
+                onMenuClick={() => setMenuOpen(true)}
+                menuOpen={menuOpen}
+                menuButtonRef={menuButtonRef}
+            />
 
-            {/* Contenido principal: ocupa todo el espacio restante */}
-            <main className="flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center">
-                <span className="inline-block px-2.5 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-semibold uppercase tracking-wider">
-                    Página de prueba
-                </span>
-                <h1 className="text-2xl sm:text-3xl font-bold text-slate-900">
-                    Hola, {displayName}
-                </h1>
-                <p className="max-w-md text-sm text-slate-500">
-                    Has iniciado sesión correctamente. Abre el menú para ir a las
-                    secciones. El contenido de esta página se definirá más adelante.
-                </p>
+            {/* Contenido principal: la lección de hoy */}
+            <main className="flex-1">
                 {error && (
-                    <p role="alert" className="text-sm text-red-700">
+                    <p role="alert" className="px-4 pt-4 text-center text-sm text-red-700">
                         {error}
                     </p>
                 )}
+                <TodayLesson />
             </main>
 
             {/* Fondo oscuro detrás del panel; al pulsarlo se cierra el menú */}
