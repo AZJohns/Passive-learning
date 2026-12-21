@@ -60,8 +60,10 @@ export default function Header() {
 
                 {/* Navegación */}
                 <nav className="hidden h-full items-center gap-8 md:flex">
+                    {/* CAMBIO: "Hoy" lleva a la lección de hoy (/home, protegida),
+                        no a la home pública. */}
                     <NavLink
-                        to="/"
+                        to={PATHS.HOME}
                         end
                         className={navLinkClass}
                     >
@@ -73,29 +75,18 @@ export default function Header() {
                         )}
                     </NavLink>
 
-                    <NavLink
-                        to="/library"
-                        className={navLinkClass}
+                    {/* CAMBIO: "Biblioteca" todavía no tiene ruta.
+                        Se muestra como texto desactivado; cuando exista la
+                        página, se sustituye por un NavLink a su ruta. */}
+                    <span
+                        aria-disabled="true"
+                        title="Próximamente"
+                        className="flex h-full cursor-not-allowed items-center px-1 text-sm font-medium text-secondary opacity-60"
                     >
-                        {({ isActive }) => (
-                            <> Biblioteca {isActive && (
-                                <span className="absolute bottom-0 left-0 h-0.5 w-full rounded-full bg-primary" />
-                            )}
-                            </>
-                        )}
-                    </NavLink>
+                        Biblioteca
+                    </span>
 
-                    <NavLink
-                        to="/progress"
-                        className={navLinkClass}
-                    >
-                        {({ isActive }) => (
-                            <> Progreso {isActive && (
-                                <span className="absolute bottom-0 left-0 h-0.5 w-full rounded-full bg-primary" />
-                            )}
-                            </>
-                        )}
-                    </NavLink>
+                    {/* CAMBIO: eliminado "Progreso". */}
                 </nav>
 
                 {/* Cuenta: cambia según haya sesión o no. */}

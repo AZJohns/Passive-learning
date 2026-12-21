@@ -38,6 +38,7 @@ vi.mock('../src/pages/HomePublic', () => ({
 }));
 
 import App from '../src/App';
+import Header from '../src/layouts/Header';
 
 // Muestra la URL actual para poder comprobar las redirecciones.
 function LocationDisplay() {
@@ -243,6 +244,32 @@ describe('Menú lateral de /dashboard', () => {
         await user.click(screen.getByRole('link', { name: 'Lección de hoy' }));
 
         expect(currentPath()).toBe('/home');
+    });
+});
+
+describe('Navegación del Header', () => {
+    function renderHeader() {
+        auth.user = fakeUser;
+        return render(
+            <MemoryRouter initialEntries={['/home']}>
+                <Header />
+            </MemoryRouter>,
+        );
+    }
+
+    it('"Hoy" lleva a la lección de hoy (/home)', () => {
+        renderHeader();
+        expect(screen.getByRole('link', { name: 'Hoy' })).toHaveAttribute(
+            'href',
+            '/home',
+        );
+    });
+
+    it('"Biblioteca" no tiene ruta y "Progreso" no aparece', () => {
+        renderHeader();
+        expect(screen.queryByRole('link', { name: 'Biblioteca' })).toBeNull();
+        expect(screen.getByText('Biblioteca')).toHaveAttribute('aria-disabled', 'true');
+        expect(screen.queryByText('Progreso')).toBeNull();
     });
 });
 
