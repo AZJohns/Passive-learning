@@ -4,12 +4,15 @@ import copy from "../../assets/icons/content_copy.png";
 import TodayCard from "./TodayLessonCard.jsx";
 
 /**
+ * Desglose de una frase (cabecera + tarjeta de la lección).
+ * Se usa en /desglose. Antes era el contenido de /dashboard.
+ *
  * Contenido de la lección de hoy (cabecera + tarjeta de la lección).
  *
  * CAMBIO: antes vivía dentro de pages/Home.jsx junto con el Header.
  * Se separa para mostrarlo en /dashboard, que ahora es la lección de hoy.
  */
-export default function TodayLesson() {
+export default function TodayLesson({ lesson }) {
     return (
         <>
             <HeroPage />
@@ -22,11 +25,11 @@ export default function TodayLesson() {
                         <div className="flex items-center justify-between gap-4">
                             <div className="flex items-center gap-2">
                                 <span className="px-2.5 py-1 rounded-full bg-surface-container-high text-primary font-cefr-pill text-cefr-pill uppercase tracking-wider">
-                                    Nivel A2
+                                    Nivel {lesson?.level ?? 'A2'}
                                 </span>
                                 <span className="text-outline-variant font-label-caps text-label-caps">•</span>
                                 <span className="px-2.5 py-1 rounded-full bg-surface-container-low text-secondary font-label-caps text-label-caps uppercase tracking-wider">
-                                    Categoría: Places
+                                    Categoría: {lesson?.category ?? 'Places'}
                                 </span>
                             </div>
                             <div className="flex items-center gap-2 text-outline">
@@ -42,7 +45,8 @@ export default function TodayLesson() {
                             </div>
                         </div>
                         {/* aqui va mi componente*/}
-                        <TodayCard />
+                        {/* lesson: frase a desglosar (por defecto, la del día) */}
+                        <TodayCard lesson={lesson} />
                     </div>
                 </article>
             </section>

@@ -3,6 +3,7 @@ import { Menu } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { PATHS } from "../routes/paths";
 import BrandLogo from "../components/BrandLogo";
+import { getUserName, getUserInitial } from "../utils/userProfile";
 
 /**
  * Cabecera con logo, navegación y accesos de cuenta.
@@ -110,11 +111,13 @@ export default function Header({ onMenuClick, menuOpen = false, menuButtonRef })
                 </nav>
 
                 {/* Cuenta: cambia según haya sesión o no.
-                    CAMBIO: con sesión y panel lateral, cerrar sesión está en
-                    el panel, así que aquí no se muestra nada. */}
-                <div className="hidden items-center gap-3 md:flex">
+                    Con sesión: avatar con la inicial del nombre (lleva a la
+                    configuración del perfil). Cerrar sesión está en el panel
+                    lateral; sin panel, se muestra también aquí. */}
+                <div className={`items-center gap-3 ${user ? "flex" : "hidden md:flex"}`}>
                     {user ? (
-                        !onMenuClick && (
+                        <>
+                            {!onMenuClick && (
                             <button
                                 type="button"
                                 onClick={handleLogout}
@@ -122,7 +125,16 @@ export default function Header({ onMenuClick, menuOpen = false, menuButtonRef })
                             >
                                 Cerrar sesión
                             </button>
-                        )
+                            )}
+                            <NavLink
+                                to={PATHS.SETTINGS}
+                                aria-label={`Configuración del perfil de ${getUserName(user)}`}
+                                title="Configuración del perfil"
+                                className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-sm font-bold text-white transition-colors hover:bg-primary-hover focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                            >
+                                <span aria-hidden="true">{getUserInitial(user)}</span>
+                            </NavLink>
+                        </>
                     ) : (
                         <>
                             <NavLink

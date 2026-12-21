@@ -73,12 +73,17 @@ export function AuthProvider({ children }) {
     }, []);
 
     
-    const register = useCallback(async ({ name, email, password }) => {
+    /**
+     * Crea la cuenta en Supabase Auth.
+     * name y level se guardan en user_metadata (user.user_metadata.name /
+     * .level), así que no hace falta una tabla aparte para leerlos.
+     */
+    const register = useCallback(async ({ name, email, password, level }) => {
         const { data, error } = await supabase.auth.signUp({
             email,
             password,
             options: {
-                data: { name },
+                data: { name, level },
             },
         });
 

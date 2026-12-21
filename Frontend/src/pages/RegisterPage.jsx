@@ -2,12 +2,15 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { useAuth } from '../context/AuthContext';
 import { AFTER_LOGIN_PATH, PATHS } from '../routes/paths';
+import { ENGLISH_LEVELS, ENGLISH_LEVEL_VALUES } from '../data/englishLevels';
 import {
     User,
     Mail,
     Lock,
     Eye,
     EyeOff,
+    GraduationCap,
+    ChevronDown,
     AlertCircle,
     CheckCircle2,
 } from 'lucide-react';
@@ -24,6 +27,8 @@ export default function RegisterPage() {
     const [form, setForm] = useState({
         name: '',
         email: '',
+        // Nivel de inglés actual (A1–C2). Vacío hasta que se elija.
+        level: '',
         password: '',
         confirmPassword: '',
     });
@@ -49,6 +54,10 @@ export default function RegisterPage() {
 
         if (!EMAIL_PATTERN.test(form.email.trim())) {
             return 'Introduce un correo electrónico válido.';
+        }
+
+        if (!ENGLISH_LEVEL_VALUES.includes(form.level)) {
+            return 'Elige tu nivel de inglés.';
         }
 
         if (form.password.length < MIN_PASSWORD_LENGTH) {
@@ -82,6 +91,7 @@ export default function RegisterPage() {
                 name: form.name.trim(),
                 email: form.email.trim().toLowerCase(),
                 password: form.password,
+                level: form.level,
             });
 
             if (session) {
@@ -217,6 +227,46 @@ export default function RegisterPage() {
                                         className="w-full pl-10 pr-4 py-2.5 border border-slate-200 rounded-xl bg-slate-50 text-slate-900 text-sm placeholder:text-slate-400 transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:bg-white"
                                     />
                                 </div>
+                            </div>
+
+                            {/* Nivel de inglés */}
+                            <div className="space-y-1.5">
+                                <label
+                                    htmlFor="level"
+                                    className="block text-sm font-medium text-slate-700"
+                                >
+                                    Nivel de inglés
+                                </label>
+
+                                <div className="relative">
+                                    <GraduationCap className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+
+                                    <select
+                                        id="level"
+                                        name="level"
+                                        required
+                                        value={form.level}
+                                        onChange={handleChange}
+                                        className={`w-full appearance-none pl-10 pr-10 py-2.5 border border-slate-200 rounded-xl bg-slate-50 text-sm transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent focus:bg-white cursor-pointer ${
+                                            form.level ? 'text-slate-900' : 'text-slate-400'
+                                        }`}
+                                    >
+                                        <option value="" disabled>
+                                            Elige tu nivel actual
+                                        </option>
+                                        {ENGLISH_LEVELS.map(({ value, label }) => (
+                                            <option key={value} value={value} className="text-slate-900">
+                                                {label}
+                                            </option>
+                                        ))}
+                                    </select>
+
+                                    <ChevronDown className="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
+                                </div>
+
+                                <p className="text-xs text-slate-400">
+                                    Lo usaremos para elegir tus frases.
+                                </p>
                             </div>
 
                             {/* Contraseña */}

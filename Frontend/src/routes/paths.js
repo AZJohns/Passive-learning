@@ -19,6 +19,12 @@ export const PATHS = {
     // Antigua URL de la lección de hoy; redirige a DASHBOARD.
     HOME: '/home',
     LESSON: '/lesson',
+    // Página secundaria con el desglose de una frase (antes era el dashboard).
+    // Acepta ?frase=<id>; sin él muestra la frase del día.
+    BREAKDOWN: '/desglose',
+    // Configuración del perfil (a ella lleva el avatar del header).
+    // PROVISIONAL: por ahora es una página vacía.
+    SETTINGS: '/configuracion',
 
     // --- Páginas legales (libres) ---
     LEGAL_TERMS: '/legal/terminos',

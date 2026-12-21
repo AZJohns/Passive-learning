@@ -28,7 +28,7 @@ vi.mock('../src/context/AuthContext', () => ({
 // Las páginas de lección cargan audio y datos que no interesan aquí;
 // las sustituimos por marcadores simples.
 vi.mock('../src/components/lesson/TodayLesson', () => ({
-    default: () => <h1>Lección de hoy (contenido)</h1>,
+    default: ({ lesson }) => <h1>Desglose de la frase {lesson?.id}</h1>,
 }));
 vi.mock('../src/components/LessonCard', () => ({
     default: () => <h1>Página Lesson protegida</h1>,
@@ -38,12 +38,19 @@ vi.mock('../src/pages/HomePublic', () => ({
 }));
 
 import App from '../src/App';
+import verbs from '../src/data/verbs.json';
+import { getDailyLesson } from '../src/utils/getDailyLesson';
 import Header from '../src/layouts/Header';
 
 // Muestra la URL actual para poder comprobar las redirecciones.
 function LocationDisplay() {
     const location = useLocation();
-    return <div data-testid="location">{location.pathname}</div>;
+    return (
+        <>
+            <div data-testid="location">{location.pathname}</div>
+            <div data-testid="search">{location.search}</div>
+        </>
+    );
 }
 
 function renderAt(path) {
@@ -56,11 +63,16 @@ function renderAt(path) {
 }
 
 const currentPath = () => screen.getByTestId('location').textContent;
+const currentSearch = () => screen.getByTestId('search').textContent;
+
+// Panel lateral (solo existe en las páginas con sesión).
+const sidePanel = () =>
+    within(screen.getByRole('complementary', { name: 'Menú principal' }));
 
 const fakeUser = {
     id: 'user-1',
     email: 'test@example.com',
-    user_metadata: { name: 'Tester' },
+    user_metadata: { name: 'tester', level: 'B1' },
 };
 
 beforeEach(() => {
@@ -69,6 +81,7 @@ beforeEach(() => {
     auth.login = vi.fn();
     auth.register = vi.fn();
     auth.logout = vi.fn();
+    localStorage.clear();
 });
 
 describe('Rutas libres', () => {
@@ -107,7 +120,7 @@ describe('Rutas solo para invitados', () => {
 });
 
 describe('Rutas protegidas', () => {
-    it.each(['/dashboard', '/home', '/lesson'])(
+    it.each(['/dashboard', '/home', '/lesson', '/desglose', '/configuracion'])(
         '%s redirige a /login sin sesión',
         (path) => {
             renderAt(path);
@@ -126,10 +139,15 @@ describe('Rutas protegidas', () => {
         expect(currentPath()).toBe('/dashboard');
     });
 
-    it('/dashboard muestra la lección de hoy con sesión', () => {
+    it('/dashboard muestra el saludo, la frase del día y "Sigue escuchando"', () => {
         auth.user = fakeUser;
         renderAt('/dashboard');
-        expect(screen.getByText('Lección de hoy (contenido)')).toBeInTheDocument();
+        expect(screen.getByText(/, tester$/)).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Frase del día' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Sigue escuchando' })).toBeInTheDocument();
+        expect(
+            screen.getByText(getDailyLesson(verbs).sentenceTranslation),
+        ).toBeInTheDocument();
     });
 
     it('/home redirige a /dashboard con sesión', () => {
@@ -213,16 +231,12 @@ describe('Menú lateral de /dashboard', () => {
         await userEvent.setup().click(menuButton);
 
         expect(menuButton).toHaveAttribute('aria-expanded', 'true');
-        const panel = within(screen.getByRole('complementary', { name: 'Menú principal' }));
-        expect(panel.getByRole('link', { name: 'Lección de hoy' })).toBeInTheDocument();
-        // Perfil y Configuración aún no existen: aparecen desactivados.
-        expect(panel.getByText('Perfil').closest('[aria-disabled]')).toHaveAttribute(
-            'aria-disabled',
-            'true',
-        );
-        expect(
-            panel.getByText('Configuración').closest('[aria-disabled]'),
-        ).toHaveAttribute('aria-disabled', 'true');
+        const panel = sidePanel();
+        expect(panel.getByRole('link', { name: 'Lección de hoy' })).toHaveAttribute('href', '/dashboard');
+        // "Desglosar frase" es acceso rápido; "Perfil" ya no está en el panel.
+        expect(panel.getByRole('link', { name: 'Desglosar frase' })).toHaveAttribute('href', '/desglose');
+        expect(panel.getByRole('link', { name: 'Configuración' })).toHaveAttribute('href', '/configuracion');
+        expect(panel.queryByText('Perfil')).toBeNull();
     });
 
     it('Escape y el botón de cerrar ocultan el panel', async () => {
@@ -245,11 +259,113 @@ describe('Menú lateral de /dashboard', () => {
         const menuButton = screen.getByRole('button', { name: 'Abrir menú' });
 
         await user.click(menuButton);
-        const panel = within(screen.getByRole('complementary', { name: 'Menú principal' }));
-        await user.click(panel.getByRole('link', { name: 'Lección de hoy' }));
+        await user.click(sidePanel().getByRole('link', { name: 'Lección de hoy' }));
 
         expect(currentPath()).toBe('/dashboard');
         expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+    });
+});
+
+describe('Dashboard: frase del día', () => {
+    beforeEach(() => {
+        auth.user = fakeUser;
+    });
+
+    it('"Desglosar la frase" abre la página secundaria con esa frase', async () => {
+        const today = getDailyLesson(verbs);
+        renderAt('/dashboard');
+
+        await userEvent.setup().click(screen.getByRole('link', { name: 'Desglosar la frase' }));
+
+        expect(currentPath()).toBe('/desglose');
+        expect(currentSearch()).toBe(`?frase=${today.id}`);
+        expect(
+            screen.getByRole('heading', { name: `Desglose de la frase ${today.id}` }),
+        ).toBeInTheDocument();
+    });
+
+    it('"Desglosar frase" del panel abre la frase del día', async () => {
+        renderAt('/dashboard');
+        const user = userEvent.setup();
+        await user.click(screen.getByRole('button', { name: 'Abrir menú' }));
+        await user.click(sidePanel().getByRole('link', { name: 'Desglosar frase' }));
+
+        expect(currentPath()).toBe('/desglose');
+        expect(
+            screen.getByRole('heading', {
+                name: `Desglose de la frase ${getDailyLesson(verbs).id}`,
+            }),
+        ).toBeInTheDocument();
+    });
+
+    it('/desglose con un id inexistente muestra la frase del día', () => {
+        renderAt('/desglose?frase=99999');
+        expect(
+            screen.getByRole('heading', {
+                name: `Desglose de la frase ${getDailyLesson(verbs).id}`,
+            }),
+        ).toBeInTheDocument();
+    });
+
+    it('"Sigue escuchando" muestra 3 frases distintas de la del día', () => {
+        const today = getDailyLesson(verbs);
+        renderAt('/dashboard');
+        const section = screen
+            .getByRole('heading', { name: 'Sigue escuchando' })
+            .closest('section');
+        const items = within(section).getAllByRole('listitem');
+        expect(items).toHaveLength(3);
+        for (const item of items) {
+            expect(item).not.toHaveTextContent(today.sentence);
+        }
+    });
+
+    it('"Guardar en favoritas" se marca y se recuerda en este navegador', async () => {
+        const today = getDailyLesson(verbs);
+        renderAt('/dashboard');
+
+        await userEvent.setup().click(
+            screen.getByRole('button', { name: 'Guardar en favoritas' }),
+        );
+
+        expect(screen.getByRole('button', { name: 'En favoritas' })).toHaveAttribute(
+            'aria-pressed',
+            'true',
+        );
+        expect(JSON.parse(localStorage.getItem('passive-learning:favorites'))).toEqual([
+            today.id,
+        ]);
+    });
+
+    it('el play reproduce la frase y la velocidad cambia a 0.75×', async () => {
+        const created = [];
+        vi.stubGlobal(
+            'Audio',
+            class {
+                constructor(src) {
+                    this.src = src;
+                    this.playbackRate = 1;
+                    created.push(this);
+                }
+                play() {
+                    return Promise.resolve();
+                }
+                pause() {}
+            },
+        );
+        const today = getDailyLesson(verbs);
+        renderAt('/dashboard');
+        const user = userEvent.setup();
+
+        await user.click(screen.getByRole('button', { name: '0.75×' }));
+        await user.click(screen.getByRole('button', { name: 'Escuchar la frase del día' }));
+
+        expect(created[0].src).toBe(`/audio/sentence_${today.id}.mp3`);
+        expect(created[0].playbackRate).toBe(0.75);
+        expect(
+            screen.getByRole('button', { name: 'Pausar la frase del día' }),
+        ).toBeInTheDocument();
+        vi.unstubAllGlobals();
     });
 });
 
@@ -293,6 +409,39 @@ describe('Navegación del Header', () => {
             header.getByRole('link', { name: 'Passive Learning, ir al inicio' }),
         );
         expect(currentPath()).toBe('/dashboard');
+    });
+
+    it('con sesión, el avatar muestra la inicial y lleva a la configuración', async () => {
+        auth.user = fakeUser;
+        renderAt('/dashboard');
+        const avatar = within(screen.getByRole('banner')).getByRole('link', {
+            name: 'Configuración del perfil de tester',
+        });
+        expect(avatar).toHaveTextContent(/^T$/);
+
+        await userEvent.setup().click(avatar);
+
+        expect(currentPath()).toBe('/configuracion');
+        expect(
+            screen.getByRole('heading', { name: 'Configuración del perfil' }),
+        ).toBeInTheDocument();
+    });
+
+    it('sin nombre registrado, el avatar usa la inicial del email', () => {
+        auth.user = { id: 'u2', email: 'zoe@example.com', user_metadata: {} };
+        render(
+            <MemoryRouter>
+                <Header />
+            </MemoryRouter>,
+        );
+        expect(
+            screen.getByRole('link', { name: 'Configuración del perfil de zoe' }),
+        ).toHaveTextContent(/^Z$/);
+    });
+
+    it('sin sesión no hay avatar', () => {
+        renderHeader({ loggedIn: false });
+        expect(screen.queryByRole('link', { name: /Configuración del perfil/ })).toBeNull();
     });
 
     it('"Biblioteca" no tiene ruta y "Progreso" no aparece', () => {
@@ -351,10 +500,13 @@ describe('Footer y páginas legales', () => {
 });
 
 describe('Registro', () => {
-    async function fillRegisterAndSubmit() {
+    async function fillRegisterAndSubmit({ level = 'B2' } = {}) {
         const user = userEvent.setup();
         await user.type(screen.getByLabelText('Nombre'), 'Tester');
         await user.type(screen.getByLabelText('Email'), 'Test@Example.com');
+        if (level) {
+            await user.selectOptions(screen.getByLabelText('Nivel de inglés'), level);
+        }
         await user.type(screen.getByLabelText('Contraseña'), 'secreta123');
         await user.type(screen.getByLabelText('Confirmar contraseña'), 'secreta123');
         await user.click(screen.getByRole('button', { name: 'Crear cuenta' }));
@@ -370,8 +522,27 @@ describe('Registro', () => {
             name: 'Tester',
             email: 'test@example.com',
             password: 'secreta123',
+            level: 'B2',
         });
         expect(currentPath()).toBe('/dashboard');
+    });
+
+    it('el desplegable ofrece todos los niveles, de A1 a C2', () => {
+        renderAt('/register');
+        const options = within(screen.getByLabelText('Nivel de inglés'))
+            .getAllByRole('option')
+            .map((option) => option.value)
+            .filter(Boolean);
+        expect(options).toEqual(['A1', 'A2', 'B1', 'B2', 'C1', 'C2']);
+    });
+
+    it('sin elegir nivel no se envía y lo avisa', async () => {
+        renderAt('/register');
+
+        await fillRegisterAndSubmit({ level: null });
+
+        expect(auth.register).not.toHaveBeenCalled();
+        expect(screen.getByRole('alert')).toHaveTextContent('Elige tu nivel de inglés.');
     });
 
     it('si Supabase pide confirmar el email, se queda y lo avisa', async () => {

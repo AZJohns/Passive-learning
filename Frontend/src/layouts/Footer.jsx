@@ -27,12 +27,11 @@ export default function Footer() {
         },
         {
             title: "Cuenta",
-            // Con sesión: secciones del perfil (por definir).
+            // Con sesión: configuración del perfil.
             // Sin sesión: accesos a login y registro.
             links: user
                 ? [
-                      { label: "Perfil", to: null },
-                      { label: "Configuración", to: null },
+                      { label: "Configuración", to: PATHS.SETTINGS },
                   ]
                 : [
                       { label: "Iniciar sesión", to: PATHS.LOGIN },

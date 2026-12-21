@@ -13,6 +13,8 @@ import DashboardPage from './pages/DashboardPage'
 import LessonCard from './components/LessonCard'
 import NotFoundPage from './pages/NotFoundPage'
 import LegalPage from './pages/LegalPage'
+import BreakdownPage from './pages/BreakdownPage'
+import SettingsPage from './pages/SettingsPage'
 
 /**
  * Mapa de rutas de la aplicación.
@@ -45,12 +47,16 @@ function App() {
 
         {/* 3. RUTAS PROTEGIDAS (requieren sesión) ------------------------- */}
         <Route element={<ProtectedRoute />}>
-          {/* Página principal tras el login: la lección de hoy. */}
+          {/* Página principal tras el login: frase del día y "Sigue escuchando". */}
           <Route path={PATHS.DASHBOARD} element={<DashboardPage />} />
           {/* CAMBIO: /home ya no tiene página propia; la lección de hoy vive
               en /dashboard. Redirigimos para no romper enlaces antiguos. */}
           <Route path={PATHS.HOME} element={<Navigate to={PATHS.DASHBOARD} replace />} />
           <Route path={PATHS.LESSON} element={<LessonCard />} />
+          {/* Desglose de una frase (página secundaria del dashboard). */}
+          <Route path={PATHS.BREAKDOWN} element={<BreakdownPage />} />
+          {/* Configuración del perfil (avatar del header). Provisional. */}
+          <Route path={PATHS.SETTINGS} element={<SettingsPage />} />
         </Route>
 
         {/* Cualquier otra URL: 404 (libre). */}
