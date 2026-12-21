@@ -1,40 +1,224 @@
-import { Link, useSearchParams } from 'react-router';
-import { ArrowLeft } from 'lucide-react';
+import { Fragment, useState } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router';
+import { ArrowLeft, Play, Pause } from 'lucide-react';
 import AppLayout from '../layouts/AppLayout';
-import TodayLesson from '../components/lesson/TodayLesson';
+import EmptySlot from '../components/breakdown/EmptySlot';
+import {
+    VerbCard,
+    TenseCard,
+    ConjugationCard,
+    TranslationCard,
+    TipsCard,
+} from '../components/breakdown/BreakdownCards';
 import { PATHS } from '../routes/paths';
-import { getDailyLesson } from '../utils/getDailyLesson';
+import { splitSentence, PART_COLORS } from '../utils/splitSentence';
+import { getCurrentLesson, setCurrentLesson, getSiblingLesson } from '../utils/currentPhrase';
+import { useSentenceAudio } from '../hooks/useSentenceAudio';
 import verbs from '../data/verbs.json';
+
+// Subrayado de cada parte de la frase.
+const PART_UNDERLINE = {
+    subject: 'border-subject',
+    verb: 'border-conjugation',
+    rest: 'border-verb',
+};
+
+const PART_LABEL = { subject: 'Sujeto', verb: 'Verbo', rest: 'Complemento' };
 
 /**
  * Página secundaria "Desglosar frase" (ruta protegida /desglose).
  *
- * CAMBIO: es lo que antes mostraba el dashboard (la lección con verbo,
- * tiempo, regla, audio y "Otra frase").
+ * Qué frase muestra:
+ *   - /desglose?frase=12 → la frase con id 12.
+ *   - /desglose          → la frase actual: la del día o la que el usuario
+ *                          haya elegido hoy en el dashboard.
  *
- * - /desglose?frase=12  → desglose de la frase con id 12.
- * - /desglose           → desglose de la frase del día (acceso rápido del
- *                         panel lateral). Un id que no existe también cae aquí.
+ * Estructura: frase por partes (se toca cada parte para ver su detalle),
+ * audio, tarjeta de la parte elegida, cuatro tarjetas (verbo, tiempo,
+ * conjugación, traducción), consejos y navegación entre frases.
+ *
+ * Solo se rellena lo que hay en verbs.json; el resto son huecos vacíos.
  */
 export default function BreakdownPage() {
     const [searchParams] = useSearchParams();
     const requestedId = Number(searchParams.get('frase'));
     const lesson =
-        verbs.find((item) => item.id === requestedId) ?? getDailyLesson(verbs);
+        verbs.find((item) => item.id === requestedId) ?? getCurrentLesson(verbs);
 
+    // key: al cambiar de frase se reinicia la parte seleccionada.
     return (
         <AppLayout>
-            <div className="mx-auto w-full max-w-3xl px-4 pt-6">
-                <Link
-                    to={PATHS.DASHBOARD}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-secondary hover:text-primary"
-                >
-                    <ArrowLeft className="h-4 w-4" />
-                    Volver al inicio
-                </Link>
-            </div>
-            {/* key: al cambiar de frase se reinicia el estado de la tarjeta */}
-            <TodayLesson key={lesson?.id} lesson={lesson} />
+            {lesson ? (
+                <Breakdown key={lesson.id} lesson={lesson} />
+            ) : (
+                <p className="p-10 text-center text-secondary">No hay frases disponibles.</p>
+            )}
         </AppLayout>
+    );
+}
+
+function Breakdown({ lesson }) {
+    const navigate = useNavigate();
+    const audio = useSentenceAudio();
+    const segments = splitSentence(lesson);
+    // Parte elegida; por defecto, el verbo.
+    const [selected, setSelected] = useState('verb');
+    const isPlaying = audio.playingId === lesson.id;
+
+    // Frase anterior / siguiente: también pasa a ser la frase actual, para
+    // que el dashboard muestre la misma.
+    const goTo = (step) => {
+        const target = getSiblingLesson(verbs, lesson.id, step);
+        if (!target) return;
+        setCurrentLesson(target.id);
+        navigate(`${PATHS.BREAKDOWN}?frase=${target.id}`);
+    };
+
+    const playAt = (rate) => {
+        audio.setRate(rate);
+        // Si ya suena a esa velocidad, el botón pausa.
+        if (!isPlaying || audio.rate === rate) audio.toggle(lesson.id);
+    };
+
+    const selectedText = segments.find((segment) => segment.part === selected)?.text ?? '';
+
+    return (
+        <div className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-6">
+            <Link
+                to={PATHS.DASHBOARD}
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-secondary hover:text-primary"
+            >
+                <ArrowLeft className="h-4 w-4" />
+                Volver al inicio
+            </Link>
+
+            {/* Frase por partes */}
+            <header className="mt-6 text-center">
+                <h1 lang="en" className="flex flex-wrap items-baseline justify-center gap-x-3 gap-y-2 text-3xl font-bold tracking-tight sm:text-5xl">
+                    {segments.map((segment, index) => (
+                        // Espacio real entre partes (la separación visual la
+                        // da gap; el espacio es para lectores de pantalla).
+                        <Fragment key={index}>
+                        {index > 0 && !segment.attach ? ' ' : null}
+                        {segment.part ? (
+                            <button
+                                type="button"
+                                onClick={() => setSelected(segment.part)}
+                                aria-pressed={selected === segment.part}
+                                aria-label={`${PART_LABEL[segment.part]}: ${segment.text}`}
+                                className={`rounded-lg border-b-2 px-1.5 pb-1 transition-colors cursor-pointer ${PART_COLORS[segment.part]} ${PART_UNDERLINE[segment.part]} ${
+                                    selected === segment.part ? 'bg-surface shadow-widget' : 'hover:bg-surface'
+                                }`}
+                            >
+                                {segment.text}
+                            </button>
+                        ) : (
+                            <span className={`text-text ${segment.attach ? '-ml-3' : ''}`}>
+                                {segment.text}
+                            </span>
+                        )}
+                        </Fragment>
+                    ))}
+                </h1>
+                <p className="mt-4 text-lg text-secondary">{lesson.sentenceTranslation}</p>
+
+                {/* Audio de la frase completa */}
+                <div className="mt-5 flex flex-wrap justify-center gap-2">
+                    <button
+                        type="button"
+                        onClick={() => playAt(1)}
+                        className="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-primary-hover cursor-pointer"
+                    >
+                        {isPlaying && audio.rate === 1 ? (
+                            <Pause className="h-4 w-4" fill="currentColor" />
+                        ) : (
+                            <Play className="h-4 w-4" fill="currentColor" />
+                        )}
+                        Escuchar frase
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => playAt(0.75)}
+                        className="inline-flex items-center gap-2 rounded-xl border border-border-subtle bg-surface px-5 py-2.5 text-sm font-semibold text-text transition-colors hover:bg-bg cursor-pointer"
+                    >
+                        Lento 0.75×
+                    </button>
+                </div>
+                <p className="mt-3 text-xs text-secondary">
+                    Toca cada parte de la frase para ver su explicación
+                </p>
+            </header>
+
+            {/* Detalle de la parte elegida */}
+            <PartDetail lesson={lesson} part={selected} text={selectedText} />
+
+            {/* Tarjetas de detalle */}
+            <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <VerbCard lesson={lesson} />
+                <TenseCard lesson={lesson} />
+                <ConjugationCard lesson={lesson} />
+                <TranslationCard lesson={lesson} />
+            </div>
+
+            <div className="mt-6">
+                <TipsCard />
+            </div>
+
+            {/* Navegación entre frases */}
+            <nav aria-label="Otras frases" className="mt-8 flex justify-between gap-3">
+                <button
+                    type="button"
+                    onClick={() => goTo(-1)}
+                    className="rounded-xl border border-border-subtle bg-surface px-5 py-3 text-sm font-semibold text-text transition-colors hover:bg-bg cursor-pointer"
+                >
+                    Frase anterior
+                </button>
+                <button
+                    type="button"
+                    onClick={() => goTo(1)}
+                    className="rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-white transition-colors hover:bg-primary-hover cursor-pointer"
+                >
+                    Siguiente frase
+                </button>
+            </nav>
+        </div>
+    );
+}
+
+/**
+ * Tarjeta destacada con la parte de la frase elegida.
+ * - Sujeto: tenemos su traducción.
+ * - Verbo:  tenemos el tiempo y la regla (lesson.rule).
+ * - Complemento: aún no hay datos.
+ * Fonética, traducción de la parte y audio por partes: huecos vacíos.
+ */
+function PartDetail({ lesson, part, text }) {
+    const title = part === 'verb' ? `Verbo · ${lesson.tense}` : PART_LABEL[part];
+    const translation = part === 'subject' ? lesson.subjectTranslation : null;
+    const explanation = part === 'verb' ? lesson.rule : null;
+
+    return (
+        <section
+            aria-label="Detalle de la parte elegida"
+            className="mt-8 grid gap-6 rounded-2xl border border-primary/40 bg-surface p-6 shadow-widget md:grid-cols-[2fr_3fr]"
+        >
+            <div>
+                <p className={`text-xs font-semibold uppercase tracking-[0.15em] ${PART_COLORS[part]}`}>
+                    {title}
+                </p>
+                <p lang="en" className="mt-2 text-3xl font-bold text-text">{text}</p>
+                <p className="mt-2 text-secondary">
+                    ={' '}
+                    {translation ?? <EmptySlot className="h-5 w-40" />}
+                </p>
+                {/* Fonética */}
+                <EmptySlot className="mt-2 block h-4 w-28" />
+                {/* Audio de esta parte */}
+                <EmptySlot className="mt-4 block h-9 w-40" />
+            </div>
+            <div className="text-text leading-relaxed">
+                {explanation ?? <EmptySlot className="h-16 w-full" />}
+            </div>
+        </section>
     );
 }

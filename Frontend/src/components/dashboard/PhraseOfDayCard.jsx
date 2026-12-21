@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { Play, Pause, ArrowRight, Heart } from 'lucide-react';
+import { Play, Pause, ArrowRight, Heart, Shuffle } from 'lucide-react';
 import { PATHS } from '../../routes/paths';
 import ColoredSentence from './ColoredSentence';
 
@@ -17,10 +17,10 @@ const SPEEDS = [0.75, 1];
  * Tarjeta "Frase del día" del dashboard.
  *
  * Muestra la frase coloreada, la traducción, el reproductor (play, onda
- * de progreso y velocidad) y los botones "Desglosar la frase" y
- * "Guardar en favoritas".
+ * de progreso y velocidad) y los botones "Desglosar la frase",
+ * "Guardar en favoritas" y "Frase aleatoria".
  */
-export default function PhraseOfDayCard({ lesson, audio, favorite, onToggleFavorite }) {
+export default function PhraseOfDayCard({ lesson, audio, favorite, onToggleFavorite, onRandom }) {
     const isPlaying = audio.playingId === lesson.id;
     const progress = isPlaying ? audio.progress : 0;
     const playedBars = Math.round(progress * WAVE.length);
@@ -118,6 +118,14 @@ export default function PhraseOfDayCard({ lesson, audio, favorite, onToggleFavor
                         fill={favorite ? 'currentColor' : 'none'}
                     />
                     {favorite ? 'En favoritas' : 'Guardar en favoritas'}
+                </button>
+                <button
+                    type="button"
+                    onClick={onRandom}
+                    className="inline-flex items-center gap-2 rounded-2xl border border-border-subtle px-6 py-3.5 text-base font-semibold text-text transition-colors hover:bg-bg cursor-pointer"
+                >
+                    <Shuffle className="h-4 w-4 text-secondary" />
+                    Frase aleatoria
                 </button>
             </div>
         </section>

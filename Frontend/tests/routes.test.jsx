@@ -27,9 +27,6 @@ vi.mock('../src/context/AuthContext', () => ({
 
 // Las páginas de lección cargan audio y datos que no interesan aquí;
 // las sustituimos por marcadores simples.
-vi.mock('../src/components/lesson/TodayLesson', () => ({
-    default: ({ lesson }) => <h1>Desglose de la frase {lesson?.id}</h1>,
-}));
 vi.mock('../src/components/LessonCard', () => ({
     default: () => <h1>Página Lesson protegida</h1>,
 }));
@@ -40,6 +37,12 @@ vi.mock('../src/pages/HomePublic', () => ({
 import App from '../src/App';
 import verbs from '../src/data/verbs.json';
 import { getDailyLesson } from '../src/utils/getDailyLesson';
+import { personForSubject } from '../src/utils/persons';
+
+// Título de la página de desglose: la frase en inglés.
+const breakdownTitle = () => screen.getByRole('heading', { level: 1 }).textContent.replace(/\s+/g, ' ');
+const normalized = (sentence) => sentence.replace(/\s+/g, ' ');
+const byId = (id) => verbs.find((item) => item.id === id);
 import Header from '../src/layouts/Header';
 
 // Muestra la URL actual para poder comprobar las redirecciones.
@@ -279,9 +282,7 @@ describe('Dashboard: frase del día', () => {
 
         expect(currentPath()).toBe('/desglose');
         expect(currentSearch()).toBe(`?frase=${today.id}`);
-        expect(
-            screen.getByRole('heading', { name: `Desglose de la frase ${today.id}` }),
-        ).toBeInTheDocument();
+        expect(breakdownTitle()).toBe(normalized(today.sentence));
     });
 
     it('"Desglosar frase" del panel abre la frase del día', async () => {
@@ -291,20 +292,39 @@ describe('Dashboard: frase del día', () => {
         await user.click(sidePanel().getByRole('link', { name: 'Desglosar frase' }));
 
         expect(currentPath()).toBe('/desglose');
-        expect(
-            screen.getByRole('heading', {
-                name: `Desglose de la frase ${getDailyLesson(verbs).id}`,
-            }),
-        ).toBeInTheDocument();
+        expect(breakdownTitle()).toBe(normalized(getDailyLesson(verbs).sentence));
     });
 
     it('/desglose con un id inexistente muestra la frase del día', () => {
         renderAt('/desglose?frase=99999');
-        expect(
-            screen.getByRole('heading', {
-                name: `Desglose de la frase ${getDailyLesson(verbs).id}`,
-            }),
-        ).toBeInTheDocument();
+        expect(breakdownTitle()).toBe(normalized(getDailyLesson(verbs).sentence));
+    });
+
+    it('"Frase aleatoria" cambia la frase y el desglose la sigue', async () => {
+        const today = getDailyLesson(verbs);
+        renderAt('/dashboard');
+        const user = userEvent.setup();
+
+        await user.click(screen.getByRole('button', { name: 'Frase aleatoria' }));
+
+        const link = screen.getByRole('link', { name: 'Desglosar la frase' });
+        const newId = Number(new URL(link.href, 'http://x').searchParams.get('frase'));
+        expect(newId).not.toBe(today.id);
+        expect(screen.getByText(byId(newId).sentenceTranslation)).toBeInTheDocument();
+
+        // Por el botón...
+        await user.click(link);
+        expect(breakdownTitle()).toBe(normalized(byId(newId).sentence));
+
+        // ...y por el acceso rápido del panel (sin id en la URL).
+        cleanup();
+        renderAt('/desglose');
+        expect(breakdownTitle()).toBe(normalized(byId(newId).sentence));
+
+        // Al volver al dashboard sigue la frase elegida.
+        cleanup();
+        renderAt('/dashboard');
+        expect(screen.getByText(byId(newId).sentenceTranslation)).toBeInTheDocument();
     });
 
     it('"Sigue escuchando" muestra 3 frases distintas de la del día', () => {
@@ -366,6 +386,82 @@ describe('Dashboard: frase del día', () => {
             screen.getByRole('button', { name: 'Pausar la frase del día' }),
         ).toBeInTheDocument();
         vi.unstubAllGlobals();
+    });
+});
+
+describe('Página de desglose', () => {
+    beforeEach(() => {
+        auth.user = fakeUser;
+    });
+
+    it('rellena los datos de verbs.json y deja huecos para el resto', () => {
+        const lesson = byId(5); // He has finished his homework.
+        renderAt('/desglose?frase=5');
+
+        expect(screen.getAllByText(lesson.sentenceTranslation).length).toBeGreaterThan(0);
+        expect(screen.getByText(lesson.tense, { selector: 'p' })).toBeInTheDocument();
+        expect(screen.getByText(lesson.tenseTranslation)).toBeInTheDocument();
+        expect(screen.getByText(lesson.rule)).toBeInTheDocument();
+        expect(screen.getByText('Verbo regular.')).toBeInTheDocument();
+        // Fonética, pasado, gerundio, literal, consejos...: huecos vacíos.
+        expect(screen.getAllByText('Pendiente').length).toBeGreaterThan(5);
+        // Sin botón de grabarse.
+        expect(screen.queryByText(/Repetir y grabarme/)).toBeNull();
+    });
+
+    it('la conjugación va en la fila de su persona', () => {
+        renderAt('/desglose?frase=5');
+        const row = screen.getByRole('rowheader', { name: 'He / She / It' }).closest('tr');
+        expect(row).toHaveTextContent('has finished');
+        const otherRow = screen.getByRole('rowheader', { name: 'They' }).closest('tr');
+        expect(otherRow).toHaveTextContent('Pendiente');
+    });
+
+    it.each([
+        ['I', 'I'],
+        ['She', 'He / She / It'],
+        ['My brother', 'He / She / It'],
+        ['John', 'He / She / It'],
+        ['The students', 'They'],
+        ['We', 'We'],
+    ])('el sujeto "%s" va en la fila "%s"', (subject, person) => {
+        expect(personForSubject(subject)).toBe(person);
+    });
+
+    it('al tocar una parte de la frase se ve su detalle', async () => {
+        renderAt('/desglose?frase=5');
+        const detail = () =>
+            within(screen.getByRole('region', { name: 'Detalle de la parte elegida' }));
+        // Por defecto, el verbo con su regla.
+        expect(detail().getByText('Verbo · Present Perfect')).toBeInTheDocument();
+
+        await userEvent.setup().click(screen.getByRole('button', { name: 'Sujeto: He' }));
+
+        expect(detail().getByText('Sujeto')).toBeInTheDocument();
+        expect(detail().getByText(/Él/)).toBeInTheDocument();
+    });
+
+    it('"Siguiente frase" avanza y el dashboard muestra la misma frase', async () => {
+        renderAt('/desglose?frase=5');
+
+        await userEvent.setup().click(screen.getByRole('button', { name: 'Siguiente frase' }));
+
+        expect(currentSearch()).toBe('?frase=6');
+        expect(breakdownTitle()).toBe(normalized(byId(6).sentence));
+
+        cleanup();
+        renderAt('/dashboard');
+        expect(
+            within(screen.getByRole('region', { name: 'Frase del día' })).getByText(
+                byId(6).sentenceTranslation,
+            ),
+        ).toBeInTheDocument();
+    });
+
+    it('"Frase anterior" en la primera frase da la vuelta a la última', async () => {
+        renderAt(`/desglose?frase=${verbs[0].id}`);
+        await userEvent.setup().click(screen.getByRole('button', { name: 'Frase anterior' }));
+        expect(currentSearch()).toBe(`?frase=${verbs.at(-1).id}`);
     });
 });
 
