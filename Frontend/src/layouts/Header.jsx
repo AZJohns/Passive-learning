@@ -2,6 +2,7 @@ import { NavLink, useNavigate } from "react-router";
 import { Menu } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import { PATHS } from "../routes/paths";
+import BrandLogo from "../components/BrandLogo";
 
 /**
  * Cabecera con logo, navegación y accesos de cuenta.
@@ -42,23 +43,31 @@ export default function Header({ onMenuClick, menuOpen = false, menuButtonRef })
 
     return (
         <header className="sticky top-0 z-50 w-full border-b border-border-subtle bg-surface">
-            <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+            {/* Botón hamburguesa (solo si la página tiene panel lateral).
+                CAMBIO: va pegado al margen izquierdo de la pantalla, fuera del
+                contenedor centrado, para que el logo no se mueva de su sitio. */}
+            {onMenuClick && (
+                <button
+                    ref={menuButtonRef}
+                    type="button"
+                    onClick={onMenuClick}
+                    aria-label="Abrir menú"
+                    aria-expanded={menuOpen}
+                    aria-controls="dashboard-menu"
+                    className="absolute left-2 top-1/2 -translate-y-1/2 rounded-lg p-2 text-secondary hover:bg-bg hover:text-text focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
+                >
+                    <Menu className="h-5 w-5" />
+                </button>
+            )}
 
-                <div className="flex items-center gap-2">
-                {/* Botón hamburguesa (solo si la página tiene panel lateral) */}
-                {onMenuClick && (
-                    <button
-                        ref={menuButtonRef}
-                        type="button"
-                        onClick={onMenuClick}
-                        aria-label="Abrir menú"
-                        aria-expanded={menuOpen}
-                        aria-controls="dashboard-menu"
-                        className="rounded-lg p-2 text-secondary hover:bg-bg hover:text-text focus:outline-none focus:ring-2 focus:ring-primary cursor-pointer"
-                    >
-                        <Menu className="h-5 w-5" />
-                    </button>
-                )}
+            {/* Con hamburguesa, en pantallas estrechas se deja hueco a la
+                izquierda (pl-14) para que no tape el logo; desde xl hay
+                margen de sobra y el logo vuelve a su posición normal. */}
+            <div
+                className={`mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 ${
+                    onMenuClick ? 'pl-14 sm:pl-14 xl:pl-6' : ''
+                }`}
+            >
 
                 {/* Logo */}
                 <NavLink
@@ -66,26 +75,8 @@ export default function Header({ onMenuClick, menuOpen = false, menuButtonRef })
                     aria-label="Passive Learning, ir al inicio"
                     className="flex items-center gap-2.5"
                 >
-                    <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-white">
-                        <svg
-                            viewBox="0 0 24 24"
-                            className="h-5 w-5"
-                            fill="none"
-                            stroke="currentColor"
-                            strokeWidth="2"
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                        >
-                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z" />
-                        </svg>
-                    </div>
-
-                    <span className="font-heading text-lg font-bold tracking-tight text-text">
-                        Passive Learning
-                    </span>
+                    <BrandLogo />
                 </NavLink>
-                </div>
 
                 {/* Navegación */}
                 <nav className="hidden h-full items-center gap-8 md:flex">

@@ -12,6 +12,7 @@ import RegisterPage from './pages/RegisterPage'
 import DashboardPage from './pages/DashboardPage'
 import LessonCard from './components/LessonCard'
 import NotFoundPage from './pages/NotFoundPage'
+import LegalPage from './pages/LegalPage'
 
 /**
  * Mapa de rutas de la aplicación.
@@ -32,6 +33,9 @@ function App() {
       <Routes>
         {/* 1. RUTAS LIBRES ------------------------------------------------ */}
         <Route path={PATHS.HOME_PUBLIC} element={<HomePublic />} />
+        {/* Páginas legales (términos, privacidad, cookies, aviso legal).
+            LegalPage busca la página por :slug en LEGAL_PAGES (paths.js). */}
+        <Route path="/legal/:slug" element={<LegalPage />} />
 
         {/* 2. RUTAS SOLO PARA INVITADOS ----------------------------------- */}
         <Route element={<PublicOnlyRoute />}>

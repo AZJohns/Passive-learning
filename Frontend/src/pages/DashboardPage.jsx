@@ -11,6 +11,7 @@ import {
 import { useAuth } from '../context/AuthContext';
 import { PATHS } from '../routes/paths';
 import Header from '../layouts/Header';
+import Footer from '../layouts/Footer';
 import TodayLesson from '../components/lesson/TodayLesson';
 
 /**
@@ -113,11 +114,14 @@ export default function DashboardPage() {
                 <TodayLesson />
             </main>
 
+            {/* Pie de página: logo, secciones, páginas legales y derechos */}
+            <Footer />
+
             {/* Fondo oscuro detrás del panel; al pulsarlo se cierra el menú */}
             <div
                 onClick={closeMenu}
                 aria-hidden="true"
-                className={`fixed inset-0 z-40 bg-slate-900/40 transition-opacity duration-200 ${
+                className={`fixed inset-0 z-[55] bg-slate-900/40 transition-opacity duration-200 ${
                     menuOpen ? 'opacity-100' : 'pointer-events-none opacity-0'
                 }`}
             />
@@ -129,7 +133,7 @@ export default function DashboardPage() {
                 id="dashboard-menu"
                 aria-label="Menú principal"
                 inert={!menuOpen}
-                className={`fixed inset-y-0 left-0 z-50 flex w-72 max-w-[85vw] flex-col bg-white shadow-xl transition-transform duration-200 ${
+                className={`fixed inset-y-0 left-0 z-[60] flex w-72 max-w-[85vw] flex-col bg-white shadow-xl transition-transform duration-200 ${
                     menuOpen ? 'translate-x-0' : '-translate-x-full'
                 }`}
             >

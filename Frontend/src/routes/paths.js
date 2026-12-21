@@ -19,7 +19,25 @@ export const PATHS = {
     // Antigua URL de la lección de hoy; redirige a DASHBOARD.
     HOME: '/home',
     LESSON: '/lesson',
+
+    // --- Páginas legales (libres) ---
+    LEGAL_TERMS: '/legal/terminos',
+    LEGAL_PRIVACY: '/legal/privacidad',
+    LEGAL_COOKIES: '/legal/cookies',
+    LEGAL_NOTICE: '/legal/aviso-legal',
 };
+
+/**
+ * Páginas legales: la misma lista alimenta las rutas (App.jsx), el pie de
+ * página (Footer.jsx) y la página que las muestra (LegalPage.jsx).
+ * Para añadir otra, basta con sumar una entrada aquí.
+ */
+export const LEGAL_PAGES = [
+    { slug: 'terminos', path: PATHS.LEGAL_TERMS, title: 'Términos y condiciones' },
+    { slug: 'privacidad', path: PATHS.LEGAL_PRIVACY, title: 'Política de privacidad' },
+    { slug: 'cookies', path: PATHS.LEGAL_COOKIES, title: 'Política de cookies' },
+    { slug: 'aviso-legal', path: PATHS.LEGAL_NOTICE, title: 'Aviso legal' },
+];
 
 /**
  * Destino por defecto tras iniciar sesión o registrarse con sesión activa.

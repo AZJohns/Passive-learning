@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router';
+import { PATHS } from '../routes/paths';
 import {
     ArrowRight,
     Bookmark,
@@ -693,9 +694,15 @@ export default function HomePublic({ showHeader = true, showFooter = true }) {
                             >
                                 Proyecto
                             </a>
-                            {/* Estas dos rutas necesitan sus propias páginas en tu aplicación. */}
+                            {/* CAMBIO: enlaces a las páginas legales ya creadas. */}
                             <Link
-                                to="/privacidad"
+                                to={PATHS.LEGAL_TERMS}
+                                className={`inline-flex min-h-11 items-center rounded hover:text-blue-700 ${FOCUS}`}
+                            >
+                                Términos
+                            </Link>
+                            <Link
+                                to={PATHS.LEGAL_PRIVACY}
                                 className={`inline-flex min-h-11 items-center rounded hover:text-blue-700 ${FOCUS}`}
                             >
                                 Privacidad

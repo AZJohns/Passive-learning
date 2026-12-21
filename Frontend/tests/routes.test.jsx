@@ -6,7 +6,7 @@
  * lógica de rutas, sin red ni variables de entorno.
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within, cleanup } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useLocation } from 'react-router';
 
@@ -213,14 +213,15 @@ describe('Menú lateral de /dashboard', () => {
         await userEvent.setup().click(menuButton);
 
         expect(menuButton).toHaveAttribute('aria-expanded', 'true');
-        expect(screen.getByRole('link', { name: 'Lección de hoy' })).toBeInTheDocument();
+        const panel = within(screen.getByRole('complementary', { name: 'Menú principal' }));
+        expect(panel.getByRole('link', { name: 'Lección de hoy' })).toBeInTheDocument();
         // Perfil y Configuración aún no existen: aparecen desactivados.
-        expect(screen.getByText('Perfil').closest('[aria-disabled]')).toHaveAttribute(
+        expect(panel.getByText('Perfil').closest('[aria-disabled]')).toHaveAttribute(
             'aria-disabled',
             'true',
         );
         expect(
-            screen.getByText('Configuración').closest('[aria-disabled]'),
+            panel.getByText('Configuración').closest('[aria-disabled]'),
         ).toHaveAttribute('aria-disabled', 'true');
     });
 
@@ -244,7 +245,8 @@ describe('Menú lateral de /dashboard', () => {
         const menuButton = screen.getByRole('button', { name: 'Abrir menú' });
 
         await user.click(menuButton);
-        await user.click(screen.getByRole('link', { name: 'Lección de hoy' }));
+        const panel = within(screen.getByRole('complementary', { name: 'Menú principal' }));
+        await user.click(panel.getByRole('link', { name: 'Lección de hoy' }));
 
         expect(currentPath()).toBe('/dashboard');
         expect(menuButton).toHaveAttribute('aria-expanded', 'false');
@@ -286,8 +288,9 @@ describe('Navegación del Header', () => {
     it('al pulsar el logo en /dashboard se sigue en /dashboard', async () => {
         auth.user = fakeUser;
         renderAt('/dashboard');
+        const header = within(screen.getByRole('banner'));
         await userEvent.setup().click(
-            screen.getByRole('link', { name: 'Passive Learning, ir al inicio' }),
+            header.getByRole('link', { name: 'Passive Learning, ir al inicio' }),
         );
         expect(currentPath()).toBe('/dashboard');
     });
@@ -297,6 +300,53 @@ describe('Navegación del Header', () => {
         expect(screen.queryByRole('link', { name: 'Biblioteca' })).toBeNull();
         expect(screen.getByText('Biblioteca')).toHaveAttribute('aria-disabled', 'true');
         expect(screen.queryByText('Progreso')).toBeNull();
+    });
+});
+
+describe('Footer y páginas legales', () => {
+    it('la hamburguesa queda fuera del contenedor del logo, pegada al margen', () => {
+        auth.user = fakeUser;
+        renderAt('/dashboard');
+        const button = screen.getByRole('button', { name: 'Abrir menú' });
+        const header = within(screen.getByRole('banner'));
+        const logo = header.getByRole('link', { name: 'Passive Learning, ir al inicio' });
+        expect(button).toHaveClass('absolute', 'left-2');
+        // El botón no está dentro del contenedor centrado del logo.
+        expect(logo.parentElement).not.toContainElement(button);
+    });
+
+    it('/dashboard tiene footer con logo, secciones y derechos reservados', () => {
+        auth.user = fakeUser;
+        renderAt('/dashboard');
+        const footer = screen.getByRole('contentinfo');
+        expect(footer).toHaveTextContent('Todos los derechos reservados');
+        for (const section of ['Aprender', 'Cuenta', 'Legal']) {
+            expect(screen.getByRole('navigation', { name: section })).toBeInTheDocument();
+        }
+    });
+
+    it.each([
+        ['Términos y condiciones', '/legal/terminos'],
+        ['Política de privacidad', '/legal/privacidad'],
+        ['Política de cookies', '/legal/cookies'],
+        ['Aviso legal', '/legal/aviso-legal'],
+    ])('el footer enlaza "%s" y la página se abre sin sesión', async (title, path) => {
+        auth.user = fakeUser;
+        renderAt('/dashboard');
+        const legalNav = screen.getByRole('navigation', { name: 'Legal' });
+        const link = within(legalNav).getByRole('link', { name: title });
+        expect(link).toHaveAttribute('href', path);
+
+        // Las páginas legales son libres: se ven también sin sesión.
+        cleanup();
+        auth.user = null;
+        renderAt(path);
+        expect(screen.getByRole('heading', { level: 1, name: title })).toBeInTheDocument();
+    });
+
+    it('una página legal inexistente muestra 404', () => {
+        renderAt('/legal/no-existe');
+        expect(screen.getByText('Página no encontrada')).toBeInTheDocument();
     });
 });
 
