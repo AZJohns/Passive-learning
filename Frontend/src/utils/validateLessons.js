@@ -15,6 +15,27 @@ export const requiredLessonFields = [
   "irregular",
 ]
 
+// Campos del desglose de la frase. Son opcionales para el validador
+// (una frase nueva puede no tenerlos aún: la página muestra un hueco),
+// pero si están deben tener el formato correcto.
+export const breakdownLessonFields = [
+  "phonetics",
+  "verbMeaning",
+  "complementTranslation",
+  "complementNote",
+  "literalTranslation",
+  "alternativeTranslation",
+  "tips",
+]
+
+const breakdownStringFields = breakdownLessonFields.filter(
+  (field) => field !== "phonetics" && field !== "tips",
+)
+
+const phoneticParts = ["subject", "verb", "rest"]
+
+const isFilledString = (value) => typeof value === "string" && value.trim() !== ""
+
 export const allowedTenses = [
   "Present Simple",
   "Past Simple",
@@ -52,7 +73,10 @@ export const validateLessons = (lessons) => {
 
     const keys = Object.keys(lesson)
     const missingFields = requiredLessonFields.filter((field) => !hasOwn(lesson, field))
-    const extraFields = keys.filter((field) => !requiredLessonFields.includes(field))
+    const extraFields = keys.filter(
+      (field) =>
+        !requiredLessonFields.includes(field) && !breakdownLessonFields.includes(field),
+    )
 
     missingFields.forEach((field) => {
       errors.push(`${label} is missing "${field}".`)
@@ -78,6 +102,32 @@ export const validateLessons = (lessons) => {
 
     if (typeof lesson.irregular !== "boolean") {
       errors.push(`${label} has an invalid irregular value.`)
+    }
+
+    breakdownStringFields.forEach((field) => {
+      if (hasOwn(lesson, field) && !isFilledString(lesson[field])) {
+        errors.push(`${label} has an invalid "${field}".`)
+      }
+    })
+
+    if (hasOwn(lesson, "phonetics")) {
+      const phonetics = lesson.phonetics
+      const valid =
+        phonetics &&
+        typeof phonetics === "object" &&
+        !Array.isArray(phonetics) &&
+        Object.keys(phonetics).every((part) => phoneticParts.includes(part)) &&
+        phoneticParts.every((part) => isFilledString(phonetics[part]))
+      if (!valid) {
+        errors.push(`${label} has an invalid "phonetics" (needs subject, verb and rest).`)
+      }
+    }
+
+    if (
+      hasOwn(lesson, "tips") &&
+      !(Array.isArray(lesson.tips) && lesson.tips.length > 0 && lesson.tips.every(isFilledString))
+    ) {
+      errors.push(`${label} has an invalid "tips" (needs a list of texts).`)
     }
 
     if (typeof lesson.tense === "string" && !allowedTenses.includes(lesson.tense)) {

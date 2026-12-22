@@ -15,6 +15,7 @@ import NotFoundPage from './pages/NotFoundPage'
 import LegalPage from './pages/LegalPage'
 import BreakdownPage from './pages/BreakdownPage'
 import SettingsPage from './pages/SettingsPage'
+import VerbsPage from './pages/VerbsPage'
 
 /**
  * Mapa de rutas de la aplicación.
@@ -55,6 +56,8 @@ function App() {
           <Route path={PATHS.LESSON} element={<LessonCard />} />
           {/* Desglose de una frase (página secundaria del dashboard). */}
           <Route path={PATHS.BREAKDOWN} element={<BreakdownPage />} />
+          {/* Lista de verbos con sus formas. */}
+          <Route path={PATHS.VERBS} element={<VerbsPage />} />
           {/* Configuración del perfil (avatar del header). Provisional. */}
           <Route path={PATHS.SETTINGS} element={<SettingsPage />} />
         </Route>

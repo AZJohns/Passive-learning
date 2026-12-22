@@ -1,5 +1,11 @@
-// Personas de la tabla de conjugación.
-export const PERSONS = ['I', 'You', 'He / She / It', 'We', 'They'];
+import grammar from '../data/grammar.json';
+
+// Personas de la tabla de conjugación (data/grammar.json).
+export const PERSONS = grammar.persons.map((person) => person.id);
+
+// Explicación de cada persona, para la parte "sujeto" del desglose.
+export const getPersonNote = (personId) =>
+    grammar.persons.find((person) => person.id === personId)?.note ?? null;
 
 // Persona de la tabla que corresponde al sujeto de la frase.
 export function personForSubject(subject) {

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { X, BookOpen, Layers, Settings, LogOut, Loader2 } from 'lucide-react';
+import { X, BookOpen, Layers, Languages, Settings, LogOut, Loader2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { PATHS } from '../routes/paths';
 import Header from './Header';
@@ -18,6 +18,7 @@ import Footer from './Footer';
 const MENU_ITEMS = [
     { label: 'Lección de hoy', icon: BookOpen, to: PATHS.DASHBOARD },
     { label: 'Desglosar frase', icon: Layers, to: PATHS.BREAKDOWN },
+    { label: 'Verbos', icon: Languages, to: PATHS.VERBS },
     { label: 'Configuración', icon: Settings, to: PATHS.SETTINGS },
 ];
 

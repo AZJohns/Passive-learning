@@ -1,0 +1,1072 @@
+[
+  {
+    "verb": "Be",
+    "past": "Was / Were",
+    "participle": "Been",
+    "gerund": "Being",
+    "translation": "Ser / Estar",
+    "irregular": true,
+    "personForms": {
+      "Present Simple": {
+        "I": "am",
+        "You": "are",
+        "He / She / It": "is",
+        "We": "are",
+        "They": "are"
+      },
+      "Past Simple": {
+        "I": "was",
+        "You": "were",
+        "He / She / It": "was",
+        "We": "were",
+        "They": "were"
+      }
+    }
+  },
+  {
+    "verb": "Beat",
+    "past": "Beat",
+    "participle": "Beaten",
+    "gerund": "Beating",
+    "translation": "Golpear",
+    "irregular": true
+  },
+  {
+    "verb": "Become",
+    "past": "Became",
+    "participle": "Become",
+    "gerund": "Becoming",
+    "translation": "Convertirse en",
+    "irregular": true
+  },
+  {
+    "verb": "Begin",
+    "past": "Began",
+    "participle": "Begun",
+    "gerund": "Beginning",
+    "translation": "Empezar",
+    "irregular": true
+  },
+  {
+    "verb": "Bend",
+    "past": "Bent",
+    "participle": "Bent",
+    "gerund": "Bending",
+    "translation": "Doblar",
+    "irregular": true
+  },
+  {
+    "verb": "Bite",
+    "past": "Bit",
+    "participle": "Bitten",
+    "gerund": "Biting",
+    "translation": "Morder",
+    "irregular": true
+  },
+  {
+    "verb": "Bleed",
+    "past": "Bled",
+    "participle": "Bled",
+    "gerund": "Bleeding",
+    "translation": "Sangrar",
+    "irregular": true
+  },
+  {
+    "verb": "Blow",
+    "past": "Blew",
+    "participle": "Blown",
+    "gerund": "Blowing",
+    "translation": "Soplar",
+    "irregular": true
+  },
+  {
+    "verb": "Break",
+    "past": "Broke",
+    "participle": "Broken",
+    "gerund": "Breaking",
+    "translation": "Romper",
+    "irregular": true
+  },
+  {
+    "verb": "Bring",
+    "past": "Brought",
+    "participle": "Brought",
+    "gerund": "Bringing",
+    "translation": "Llevar / Traer",
+    "irregular": true
+  },
+  {
+    "verb": "Build",
+    "past": "Built",
+    "participle": "Built",
+    "gerund": "Building",
+    "translation": "Construir",
+    "irregular": true
+  },
+  {
+    "verb": "Burn",
+    "past": "Burnt / Burned",
+    "participle": "Burnt / Burned",
+    "gerund": "Burning",
+    "translation": "Quemar",
+    "irregular": true
+  },
+  {
+    "verb": "Buy",
+    "past": "Bought",
+    "participle": "Bought",
+    "gerund": "Buying",
+    "translation": "Comprar",
+    "irregular": true
+  },
+  {
+    "verb": "Catch",
+    "past": "Caught",
+    "participle": "Caught",
+    "gerund": "Catching",
+    "translation": "Coger",
+    "irregular": true
+  },
+  {
+    "verb": "Choose",
+    "past": "Chose",
+    "participle": "Chosen",
+    "gerund": "Choosing",
+    "translation": "Elegir",
+    "irregular": true
+  },
+  {
+    "verb": "Come",
+    "past": "Came",
+    "participle": "Come",
+    "gerund": "Coming",
+    "translation": "Venir",
+    "irregular": true
+  },
+  {
+    "verb": "Cost",
+    "past": "Cost",
+    "participle": "Cost",
+    "gerund": "Costing",
+    "translation": "Costar / Valer",
+    "irregular": true
+  },
+  {
+    "verb": "Cut",
+    "past": "Cut",
+    "participle": "Cut",
+    "gerund": "Cutting",
+    "translation": "Cortar",
+    "irregular": true
+  },
+  {
+    "verb": "Deal",
+    "past": "Dealt",
+    "participle": "Dealt",
+    "gerund": "Dealing",
+    "translation": "Repartir / Dar / Traficar",
+    "irregular": true
+  },
+  {
+    "verb": "Dig",
+    "past": "Dug",
+    "participle": "Dug",
+    "gerund": "Digging",
+    "translation": "Cavar",
+    "irregular": true
+  },
+  {
+    "verb": "Do",
+    "past": "Did",
+    "participle": "Done",
+    "gerund": "Doing",
+    "translation": "Hacer",
+    "irregular": true
+  },
+  {
+    "verb": "Draw",
+    "past": "Drew",
+    "participle": "Drawn",
+    "gerund": "Drawing",
+    "translation": "Dibujar",
+    "irregular": true
+  },
+  {
+    "verb": "Dream",
+    "past": "Dreamt / Dreamed",
+    "participle": "Dreamt / Dreamed",
+    "gerund": "Dreaming",
+    "translation": "Soñar",
+    "irregular": true
+  },
+  {
+    "verb": "Drink",
+    "past": "Drank",
+    "participle": "Drunk",
+    "gerund": "Drinking",
+    "translation": "Beber",
+    "irregular": true
+  },
+  {
+    "verb": "Drive",
+    "past": "Drove",
+    "participle": "Driven",
+    "gerund": "Driving",
+    "translation": "Conducir",
+    "irregular": true
+  },
+  {
+    "verb": "Eat",
+    "past": "Ate",
+    "participle": "Eaten",
+    "gerund": "Eating",
+    "translation": "Comer",
+    "irregular": true
+  },
+  {
+    "verb": "Fall",
+    "past": "Fell",
+    "participle": "Fallen",
+    "gerund": "Falling",
+    "translation": "Caer",
+    "irregular": true
+  },
+  {
+    "verb": "Feed",
+    "past": "Fed",
+    "participle": "Fed",
+    "gerund": "Feeding",
+    "translation": "Alimentar / Dar de comer a",
+    "irregular": true
+  },
+  {
+    "verb": "Feel",
+    "past": "Felt",
+    "participle": "Felt",
+    "gerund": "Feeling",
+    "translation": "Sentir",
+    "irregular": true
+  },
+  {
+    "verb": "Fight",
+    "past": "Fought",
+    "participle": "Fought",
+    "gerund": "Fighting",
+    "translation": "Pelear",
+    "irregular": true
+  },
+  {
+    "verb": "Find",
+    "past": "Found",
+    "participle": "Found",
+    "gerund": "Finding",
+    "translation": "Encontrar",
+    "irregular": true
+  },
+  {
+    "verb": "Fly",
+    "past": "Flew",
+    "participle": "Flown",
+    "gerund": "Flying",
+    "translation": "Volar",
+    "irregular": true
+  },
+  {
+    "verb": "Forbid",
+    "past": "Forbade",
+    "participle": "Forbidden",
+    "gerund": "Forbidding",
+    "translation": "Prohibir",
+    "irregular": true
+  },
+  {
+    "verb": "Forget",
+    "past": "Forgot",
+    "participle": "Forgotten",
+    "gerund": "Forgetting",
+    "translation": "Olvidar",
+    "irregular": true
+  },
+  {
+    "verb": "Forgive",
+    "past": "Forgave",
+    "participle": "Forgiven",
+    "gerund": "Forgiving",
+    "translation": "Perdonar",
+    "irregular": true
+  },
+  {
+    "verb": "Freeze",
+    "past": "Froze",
+    "participle": "Frozen",
+    "gerund": "Freezing",
+    "translation": "Congelar",
+    "irregular": true
+  },
+  {
+    "verb": "Get",
+    "past": "Got",
+    "participle": "Got",
+    "gerund": "Getting",
+    "translation": "Conseguir / Obtener",
+    "irregular": true
+  },
+  {
+    "verb": "Give",
+    "past": "Gave",
+    "participle": "Given",
+    "gerund": "Giving",
+    "translation": "Dar",
+    "irregular": true
+  },
+  {
+    "verb": "Go",
+    "past": "Went",
+    "participle": "Gone",
+    "gerund": "Going",
+    "translation": "Ir",
+    "irregular": true
+  },
+  {
+    "verb": "Grow",
+    "past": "Grew",
+    "participle": "Grown",
+    "gerund": "Growing",
+    "translation": "Crecer",
+    "irregular": true
+  },
+  {
+    "verb": "Hang",
+    "past": "Hung",
+    "participle": "Hung",
+    "gerund": "Hanging",
+    "translation": "Colgar",
+    "irregular": true
+  },
+  {
+    "verb": "Have",
+    "past": "Had",
+    "participle": "Had",
+    "gerund": "Having",
+    "translation": "Tener",
+    "irregular": true,
+    "personForms": {
+      "Present Simple": {
+        "He / She / It": "has"
+      }
+    }
+  },
+  {
+    "verb": "Hear",
+    "past": "Heard",
+    "participle": "Heard",
+    "gerund": "Hearing",
+    "translation": "Oír / Escuchar",
+    "irregular": true
+  },
+  {
+    "verb": "Hide",
+    "past": "Hid",
+    "participle": "Hidden",
+    "gerund": "Hiding",
+    "translation": "Esconder",
+    "irregular": true
+  },
+  {
+    "verb": "Hit",
+    "past": "Hit",
+    "participle": "Hit",
+    "gerund": "Hitting",
+    "translation": "Pegar",
+    "irregular": true
+  },
+  {
+    "verb": "Hold",
+    "past": "Held",
+    "participle": "Held",
+    "gerund": "Holding",
+    "translation": "Agarrar",
+    "irregular": true
+  },
+  {
+    "verb": "Hurt",
+    "past": "Hurt",
+    "participle": "Hurt",
+    "gerund": "Hurting",
+    "translation": "Doler / Hacer daño",
+    "irregular": true
+  },
+  {
+    "verb": "Keep",
+    "past": "Kept",
+    "participle": "Kept",
+    "gerund": "Keeping",
+    "translation": "Guardar",
+    "irregular": true
+  },
+  {
+    "verb": "Kneel",
+    "past": "Knelt",
+    "participle": "Knelt",
+    "gerund": "Kneeling",
+    "translation": "Arrodillarse",
+    "irregular": true
+  },
+  {
+    "verb": "Know",
+    "past": "Knew",
+    "participle": "Known",
+    "gerund": "Knowing",
+    "translation": "Saber",
+    "irregular": true
+  },
+  {
+    "verb": "Lay",
+    "past": "Laid",
+    "participle": "Laid",
+    "gerund": "Laying",
+    "translation": "Extender / Poner",
+    "irregular": true
+  },
+  {
+    "verb": "Lead",
+    "past": "Led",
+    "participle": "Led",
+    "gerund": "Leading",
+    "translation": "Guiar / Dirigir",
+    "irregular": true
+  },
+  {
+    "verb": "Learn",
+    "past": "Learnt / Learned",
+    "participle": "Learnt / Learned",
+    "gerund": "Learning",
+    "translation": "Aprender",
+    "irregular": true
+  },
+  {
+    "verb": "Leave",
+    "past": "Left",
+    "participle": "Left",
+    "gerund": "Leaving",
+    "translation": "Salir / Irse / Marcharse",
+    "irregular": true
+  },
+  {
+    "verb": "Let",
+    "past": "Let",
+    "participle": "Let",
+    "gerund": "Letting",
+    "translation": "Dejar",
+    "irregular": true
+  },
+  {
+    "verb": "Lie",
+    "past": "Lay",
+    "participle": "Lain",
+    "gerund": "Lying",
+    "translation": "Tumbarse / Estar tumbado",
+    "irregular": true,
+    "note": "Con el sentido de \"mentir\" es regular: lie, lied, lied."
+  },
+  {
+    "verb": "Light",
+    "past": "Lit",
+    "participle": "Lit",
+    "gerund": "Lighting",
+    "translation": "Iluminar",
+    "irregular": true
+  },
+  {
+    "verb": "Lose",
+    "past": "Lost",
+    "participle": "Lost",
+    "gerund": "Losing",
+    "translation": "Perder",
+    "irregular": true
+  },
+  {
+    "verb": "Make",
+    "past": "Made",
+    "participle": "Made",
+    "gerund": "Making",
+    "translation": "Hacer",
+    "irregular": true
+  },
+  {
+    "verb": "Mean",
+    "past": "Meant",
+    "participle": "Meant",
+    "gerund": "Meaning",
+    "translation": "Significar",
+    "irregular": true
+  },
+  {
+    "verb": "Meet",
+    "past": "Met",
+    "participle": "Met",
+    "gerund": "Meeting",
+    "translation": "Quedar / Encontrarse con",
+    "irregular": true
+  },
+  {
+    "verb": "Pay",
+    "past": "Paid",
+    "participle": "Paid",
+    "gerund": "Paying",
+    "translation": "Pagar",
+    "irregular": true
+  },
+  {
+    "verb": "Put",
+    "past": "Put",
+    "participle": "Put",
+    "gerund": "Putting",
+    "translation": "Poner",
+    "irregular": true
+  },
+  {
+    "verb": "Read",
+    "past": "Read",
+    "participle": "Read",
+    "gerund": "Reading",
+    "translation": "Leer",
+    "irregular": true
+  },
+  {
+    "verb": "Ride",
+    "past": "Rode",
+    "participle": "Ridden",
+    "gerund": "Riding",
+    "translation": "Montar / Ir (travel by)",
+    "irregular": true
+  },
+  {
+    "verb": "Ring",
+    "past": "Rang",
+    "participle": "Rung",
+    "gerund": "Ringing",
+    "translation": "Llamar / Sonar",
+    "irregular": true
+  },
+  {
+    "verb": "Rise",
+    "past": "Rose",
+    "participle": "Risen",
+    "gerund": "Rising",
+    "translation": "Subir / Crecer",
+    "irregular": true
+  },
+  {
+    "verb": "Run",
+    "past": "Ran",
+    "participle": "Run",
+    "gerund": "Running",
+    "translation": "Correr",
+    "irregular": true
+  },
+  {
+    "verb": "Say",
+    "past": "Said",
+    "participle": "Said",
+    "gerund": "Saying",
+    "translation": "Decir",
+    "irregular": true
+  },
+  {
+    "verb": "See",
+    "past": "Saw",
+    "participle": "Seen",
+    "gerund": "Seeing",
+    "translation": "Ver",
+    "irregular": true
+  },
+  {
+    "verb": "Sell",
+    "past": "Sold",
+    "participle": "Sold",
+    "gerund": "Selling",
+    "translation": "Vender",
+    "irregular": true
+  },
+  {
+    "verb": "Send",
+    "past": "Sent",
+    "participle": "Sent",
+    "gerund": "Sending",
+    "translation": "Enviar",
+    "irregular": true
+  },
+  {
+    "verb": "Set",
+    "past": "Set",
+    "participle": "Set",
+    "gerund": "Setting",
+    "translation": "Poner(se) / Colocar",
+    "irregular": true
+  },
+  {
+    "verb": "Sew",
+    "past": "Sewed",
+    "participle": "Sewn",
+    "gerund": "Sewing",
+    "translation": "Coser",
+    "irregular": true
+  },
+  {
+    "verb": "Shake",
+    "past": "Shook",
+    "participle": "Shaken",
+    "gerund": "Shaking",
+    "translation": "Agitar",
+    "irregular": true
+  },
+  {
+    "verb": "Shine",
+    "past": "Shone",
+    "participle": "Shone",
+    "gerund": "Shining",
+    "translation": "Brillar / Alumbrar",
+    "irregular": true
+  },
+  {
+    "verb": "Shoot",
+    "past": "Shot",
+    "participle": "Shot",
+    "gerund": "Shooting",
+    "translation": "Disparar",
+    "irregular": true
+  },
+  {
+    "verb": "Show",
+    "past": "Showed",
+    "participle": "Shown",
+    "gerund": "Showing",
+    "translation": "Enseñar / Mostrar",
+    "irregular": true
+  },
+  {
+    "verb": "Shut",
+    "past": "Shut",
+    "participle": "Shut",
+    "gerund": "Shutting",
+    "translation": "Cerrar",
+    "irregular": true
+  },
+  {
+    "verb": "Sing",
+    "past": "Sang",
+    "participle": "Sung",
+    "gerund": "Singing",
+    "translation": "Cantar",
+    "irregular": true
+  },
+  {
+    "verb": "Sink",
+    "past": "Sank",
+    "participle": "Sunk",
+    "gerund": "Sinking",
+    "translation": "Hundir(se) / Bajar",
+    "irregular": true
+  },
+  {
+    "verb": "Sit",
+    "past": "Sat",
+    "participle": "Sat",
+    "gerund": "Sitting",
+    "translation": "Sentarse",
+    "irregular": true
+  },
+  {
+    "verb": "Sleep",
+    "past": "Slept",
+    "participle": "Slept",
+    "gerund": "Sleeping",
+    "translation": "Dormir",
+    "irregular": true
+  },
+  {
+    "verb": "Smell",
+    "past": "Smelt / Smelled",
+    "participle": "Smelt / Smelled",
+    "gerund": "Smelling",
+    "translation": "Oler",
+    "irregular": true
+  },
+  {
+    "verb": "Speak",
+    "past": "Spoke",
+    "participle": "Spoken",
+    "gerund": "Speaking",
+    "translation": "Hablar",
+    "irregular": true
+  },
+  {
+    "verb": "Spell",
+    "past": "Spelt / Spelled",
+    "participle": "Spelt / Spelled",
+    "gerund": "Spelling",
+    "translation": "Deletrear",
+    "irregular": true
+  },
+  {
+    "verb": "Spend",
+    "past": "Spent",
+    "participle": "Spent",
+    "gerund": "Spending",
+    "translation": "Gastar",
+    "irregular": true
+  },
+  {
+    "verb": "Spill",
+    "past": "Spilt / Spilled",
+    "participle": "Spilt / Spilled",
+    "gerund": "Spilling",
+    "translation": "Derramar / Verter",
+    "irregular": true
+  },
+  {
+    "verb": "Spoil",
+    "past": "Spoilt / Spoiled",
+    "participle": "Spoilt / Spoiled",
+    "gerund": "Spoiling",
+    "translation": "Arruinar / Echar a perder",
+    "irregular": true
+  },
+  {
+    "verb": "Spin",
+    "past": "Spun",
+    "participle": "Spun",
+    "gerund": "Spinning",
+    "translation": "Girar",
+    "irregular": true
+  },
+  {
+    "verb": "Spread",
+    "past": "Spread",
+    "participle": "Spread",
+    "gerund": "Spreading",
+    "translation": "Extender",
+    "irregular": true
+  },
+  {
+    "verb": "Stand",
+    "past": "Stood",
+    "participle": "Stood",
+    "gerund": "Standing",
+    "translation": "Ponerse de pie / Estar de pie",
+    "irregular": true
+  },
+  {
+    "verb": "Steal",
+    "past": "Stole",
+    "participle": "Stolen",
+    "gerund": "Stealing",
+    "translation": "Robar",
+    "irregular": true
+  },
+  {
+    "verb": "Stick",
+    "past": "Stuck",
+    "participle": "Stuck",
+    "gerund": "Sticking",
+    "translation": "Pegar (pegamento)",
+    "irregular": true
+  },
+  {
+    "verb": "Strike",
+    "past": "Struck",
+    "participle": "Struck",
+    "gerund": "Striking",
+    "translation": "Golpear",
+    "irregular": true
+  },
+  {
+    "verb": "Sweep",
+    "past": "Swept",
+    "participle": "Swept",
+    "gerund": "Sweeping",
+    "translation": "Barrer",
+    "irregular": true
+  },
+  {
+    "verb": "Swim",
+    "past": "Swam",
+    "participle": "Swum",
+    "gerund": "Swimming",
+    "translation": "Nadar",
+    "irregular": true
+  },
+  {
+    "verb": "Swing",
+    "past": "Swung",
+    "participle": "Swung",
+    "gerund": "Swinging",
+    "translation": "Balancearse",
+    "irregular": true
+  },
+  {
+    "verb": "Take",
+    "past": "Took",
+    "participle": "Taken",
+    "gerund": "Taking",
+    "translation": "Coger",
+    "irregular": true
+  },
+  {
+    "verb": "Teach",
+    "past": "Taught",
+    "participle": "Taught",
+    "gerund": "Teaching",
+    "translation": "Enseñar",
+    "irregular": true
+  },
+  {
+    "verb": "Tear",
+    "past": "Tore",
+    "participle": "Torn",
+    "gerund": "Tearing",
+    "translation": "Arrancar",
+    "irregular": true
+  },
+  {
+    "verb": "Tell",
+    "past": "Told",
+    "participle": "Told",
+    "gerund": "Telling",
+    "translation": "Decir",
+    "irregular": true
+  },
+  {
+    "verb": "Think",
+    "past": "Thought",
+    "participle": "Thought",
+    "gerund": "Thinking",
+    "translation": "Pensar",
+    "irregular": true
+  },
+  {
+    "verb": "Throw",
+    "past": "Threw",
+    "participle": "Thrown",
+    "gerund": "Throwing",
+    "translation": "Lanzar",
+    "irregular": true
+  },
+  {
+    "verb": "Understand",
+    "past": "Understood",
+    "participle": "Understood",
+    "gerund": "Understanding",
+    "translation": "Entender",
+    "irregular": true
+  },
+  {
+    "verb": "Wake",
+    "past": "Woke",
+    "participle": "Woken",
+    "gerund": "Waking",
+    "translation": "Despertarse",
+    "irregular": true
+  },
+  {
+    "verb": "Wear",
+    "past": "Wore",
+    "participle": "Worn",
+    "gerund": "Wearing",
+    "translation": "Llevar puesto / Vestir / Ponerse",
+    "irregular": true
+  },
+  {
+    "verb": "Win",
+    "past": "Won",
+    "participle": "Won",
+    "gerund": "Winning",
+    "translation": "Ganar",
+    "irregular": true
+  },
+  {
+    "verb": "Write",
+    "past": "Wrote",
+    "participle": "Written",
+    "gerund": "Writing",
+    "translation": "Escribir",
+    "irregular": true
+  },
+  {
+    "verb": "Call",
+    "past": "Called",
+    "participle": "Called",
+    "gerund": "Calling",
+    "translation": "Llamar",
+    "irregular": false
+  },
+  {
+    "verb": "Close",
+    "past": "Closed",
+    "participle": "Closed",
+    "gerund": "Closing",
+    "translation": "Cerrar",
+    "irregular": false
+  },
+  {
+    "verb": "Cook",
+    "past": "Cooked",
+    "participle": "Cooked",
+    "gerund": "Cooking",
+    "translation": "Cocinar",
+    "irregular": false
+  },
+  {
+    "verb": "Finish",
+    "past": "Finished",
+    "participle": "Finished",
+    "gerund": "Finishing",
+    "translation": "Terminar",
+    "irregular": false
+  },
+  {
+    "verb": "Help",
+    "past": "Helped",
+    "participle": "Helped",
+    "gerund": "Helping",
+    "translation": "Ayudar",
+    "irregular": false
+  },
+  {
+    "verb": "Like",
+    "past": "Liked",
+    "participle": "Liked",
+    "gerund": "Liking",
+    "translation": "Gustar",
+    "irregular": false
+  },
+  {
+    "verb": "Listen",
+    "past": "Listened",
+    "participle": "Listened",
+    "gerund": "Listening",
+    "translation": "Escuchar",
+    "irregular": false
+  },
+  {
+    "verb": "Live",
+    "past": "Lived",
+    "participle": "Lived",
+    "gerund": "Living",
+    "translation": "Vivir",
+    "irregular": false
+  },
+  {
+    "verb": "Look",
+    "past": "Looked",
+    "participle": "Looked",
+    "gerund": "Looking",
+    "translation": "Mirar / Parecer",
+    "irregular": false
+  },
+  {
+    "verb": "Love",
+    "past": "Loved",
+    "participle": "Loved",
+    "gerund": "Loving",
+    "translation": "Amar / Encantar",
+    "irregular": false
+  },
+  {
+    "verb": "Need",
+    "past": "Needed",
+    "participle": "Needed",
+    "gerund": "Needing",
+    "translation": "Necesitar",
+    "irregular": false
+  },
+  {
+    "verb": "Open",
+    "past": "Opened",
+    "participle": "Opened",
+    "gerund": "Opening",
+    "translation": "Abrir",
+    "irregular": false
+  },
+  {
+    "verb": "Play",
+    "past": "Played",
+    "participle": "Played",
+    "gerund": "Playing",
+    "translation": "Jugar / Tocar",
+    "irregular": false
+  },
+  {
+    "verb": "Start",
+    "past": "Started",
+    "participle": "Started",
+    "gerund": "Starting",
+    "translation": "Empezar",
+    "irregular": false
+  },
+  {
+    "verb": "Study",
+    "past": "Studied",
+    "participle": "Studied",
+    "gerund": "Studying",
+    "translation": "Estudiar",
+    "irregular": false
+  },
+  {
+    "verb": "Travel",
+    "past": "Travelled / Traveled",
+    "participle": "Travelled / Traveled",
+    "gerund": "Travelling / Traveling",
+    "translation": "Viajar",
+    "irregular": false
+  },
+  {
+    "verb": "Use",
+    "past": "Used",
+    "participle": "Used",
+    "gerund": "Using",
+    "translation": "Usar",
+    "irregular": false
+  },
+  {
+    "verb": "Visit",
+    "past": "Visited",
+    "participle": "Visited",
+    "gerund": "Visiting",
+    "translation": "Visitar",
+    "irregular": false
+  },
+  {
+    "verb": "Walk",
+    "past": "Walked",
+    "participle": "Walked",
+    "gerund": "Walking",
+    "translation": "Caminar",
+    "irregular": false
+  },
+  {
+    "verb": "Want",
+    "past": "Wanted",
+    "participle": "Wanted",
+    "gerund": "Wanting",
+    "translation": "Querer",
+    "irregular": false
+  },
+  {
+    "verb": "Watch",
+    "past": "Watched",
+    "participle": "Watched",
+    "gerund": "Watching",
+    "translation": "Mirar / Ver",
+    "irregular": false
+  },
+  {
+    "verb": "Work",
+    "past": "Worked",
+    "participle": "Worked",
+    "gerund": "Working",
+    "translation": "Trabajar",
+    "irregular": false
+  }
+]
