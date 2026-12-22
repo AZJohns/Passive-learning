@@ -59,3 +59,31 @@ test("acepta una lección completa con una regla larga", () => {
 
     assert.deepEqual(validateLessons([lesson]), [])
 })
+test("acepta los campos del desglose bien formados", () => {
+    const lesson = createValidLesson({
+        id: 900004,
+        phonetics: { subject: "ʃiː", verb: "ɪz ˈstʌdiɪŋ", rest: "ˈɪŋɡlɪʃ naʊ" },
+        verbMeaning: "está estudiando",
+        complementTranslation: "inglés ahora",
+        complementNote: "Los idiomas van con mayúscula.",
+        literalTranslation: "Ella está estudiando inglés ahora.",
+        alternativeTranslation: "Ahora estudia inglés.",
+        tips: ["Contracción: she's studying."],
+    })
+
+    assert.deepEqual(validateLessons([lesson]), [])
+})
+
+test("rechaza campos del desglose mal formados", () => {
+    const lesson = createValidLesson({
+        id: 900005,
+        phonetics: { subject: "ʃiː" },
+        verbMeaning: "",
+        tips: [],
+    })
+
+    const errors = validateLessons([lesson])
+    assert.ok(errors.some((error) => error.includes('"phonetics"')))
+    assert.ok(errors.some((error) => error.includes('"verbMeaning"')))
+    assert.ok(errors.some((error) => error.includes('"tips"')))
+})

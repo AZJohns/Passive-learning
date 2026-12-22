@@ -1,6 +1,6 @@
 import { Fragment, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
-import { ArrowLeft, Play, Pause } from 'lucide-react';
+import { ArrowLeft, Play, Pause, Volume2 } from 'lucide-react';
 import AppLayout from '../layouts/AppLayout';
 import EmptySlot from '../components/breakdown/EmptySlot';
 import {
@@ -14,6 +14,8 @@ import { PATHS } from '../routes/paths';
 import { splitSentence, PART_COLORS } from '../utils/splitSentence';
 import { getCurrentLesson, setCurrentLesson, getSiblingLesson } from '../utils/currentPhrase';
 import { useSentenceAudio } from '../hooks/useSentenceAudio';
+import { useSpeech } from '../hooks/useSpeech';
+import { personForSubject, getPersonNote } from '../utils/persons';
 import verbs from '../data/verbs.json';
 
 // Subrayado de cada parte de la frase.
@@ -37,7 +39,8 @@ const PART_LABEL = { subject: 'Sujeto', verb: 'Verbo', rest: 'Complemento' };
  * audio, tarjeta de la parte elegida, cuatro tarjetas (verbo, tiempo,
  * conjugación, traducción), consejos y navegación entre frases.
  *
- * Solo se rellena lo que hay en verbs.json; el resto son huecos vacíos.
+ * Los textos salen de los datos (verbs.json, verbForms.json y
+ * grammar.json); si falta alguno, se muestra un hueco vacío.
  */
 export default function BreakdownPage() {
     const [searchParams] = useSearchParams();
@@ -121,6 +124,12 @@ function Breakdown({ lesson }) {
                     ))}
                 </h1>
                 <p className="mt-4 text-lg text-secondary">{lesson.sentenceTranslation}</p>
+                {/* Fonética de la frase completa: une la de cada parte */}
+                {sentencePhonetic(lesson) && (
+                    <p lang="en-fonipa" className="mt-1 text-sm text-secondary">
+                        /{sentencePhonetic(lesson)}/
+                    </p>
+                )}
 
                 {/* Audio de la frase completa */}
                 <div className="mt-5 flex flex-wrap justify-center gap-2">
@@ -161,7 +170,7 @@ function Breakdown({ lesson }) {
             </div>
 
             <div className="mt-6">
-                <TipsCard />
+                <TipsCard lesson={lesson} />
             </div>
 
             {/* Navegación entre frases */}
@@ -185,17 +194,47 @@ function Breakdown({ lesson }) {
     );
 }
 
+// Fonética de la frase: la de sus partes unidas (no se guarda dos veces).
+function sentencePhonetic(lesson) {
+    const parts = lesson.phonetics;
+    if (!parts) return '';
+    return [parts.subject, parts.verb, parts.rest].filter(Boolean).join(' ');
+}
+
 /**
- * Tarjeta destacada con la parte de la frase elegida.
- * - Sujeto: tenemos su traducción.
- * - Verbo:  tenemos el tiempo y la regla (lesson.rule).
- * - Complemento: aún no hay datos.
- * Fonética, traducción de la parte y audio por partes: huecos vacíos.
+ * Datos de cada parte de la frase:
+ *   - Sujeto: traducción del sujeto y explicación de su persona (grammar.json).
+ *   - Verbo:  significado en la frase y la regla de la lección.
+ *   - Complemento: traducción y nota de la lección.
+ * La fonética de cada parte viene de lesson.phonetics.
  */
+function getPartInfo(lesson, part) {
+    if (part === 'subject') {
+        return {
+            title: PART_LABEL.subject,
+            translation: lesson.subjectTranslation,
+            explanation: getPersonNote(personForSubject(lesson.subject)),
+        };
+    }
+    if (part === 'verb') {
+        return {
+            title: `${PART_LABEL.verb} · ${lesson.tense}`,
+            translation: lesson.verbMeaning,
+            explanation: lesson.rule,
+        };
+    }
+    return {
+        title: PART_LABEL.rest,
+        translation: lesson.complementTranslation,
+        explanation: lesson.complementNote,
+    };
+}
+
+/** Tarjeta destacada con la parte de la frase elegida. */
 function PartDetail({ lesson, part, text }) {
-    const title = part === 'verb' ? `Verbo · ${lesson.tense}` : PART_LABEL[part];
-    const translation = part === 'subject' ? lesson.subjectTranslation : null;
-    const explanation = part === 'verb' ? lesson.rule : null;
+    const { title, translation, explanation } = getPartInfo(lesson, part);
+    const phonetic = lesson.phonetics?.[part];
+    const speech = useSpeech();
 
     return (
         <section
@@ -208,16 +247,27 @@ function PartDetail({ lesson, part, text }) {
                 </p>
                 <p lang="en" className="mt-2 text-3xl font-bold text-text">{text}</p>
                 <p className="mt-2 text-secondary">
-                    ={' '}
-                    {translation ?? <EmptySlot className="h-5 w-40" />}
+                    = {translation || <EmptySlot className="h-5 w-40" />}
                 </p>
-                {/* Fonética */}
-                <EmptySlot className="mt-2 block h-4 w-28" />
-                {/* Audio de esta parte */}
-                <EmptySlot className="mt-4 block h-9 w-40" />
+                {phonetic ? (
+                    <p lang="en-fonipa" className="mt-1 text-sm text-secondary">/{phonetic}/</p>
+                ) : (
+                    <EmptySlot className="mt-2 block h-4 w-28" />
+                )}
+                {/* Audio de esta parte: voz del navegador (no hay mp3 por partes) */}
+                {speech.supported && (
+                    <button
+                        type="button"
+                        onClick={() => (speech.speaking ? speech.stop() : speech.speak(text))}
+                        className="mt-4 inline-flex items-center gap-2 rounded-xl border border-border-subtle px-4 py-2 text-sm font-semibold text-text transition-colors hover:bg-bg cursor-pointer"
+                    >
+                        <Volume2 className="h-4 w-4 text-primary" />
+                        {speech.speaking ? 'Parar' : 'Escuchar esta parte'}
+                    </button>
+                )}
             </div>
             <div className="text-text leading-relaxed">
-                {explanation ?? <EmptySlot className="h-16 w-full" />}
+                {explanation || <EmptySlot className="h-16 w-full" />}
             </div>
         </section>
     );

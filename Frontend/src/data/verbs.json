@@ -13,7 +13,21 @@
     "rule": "Con he, she e it, el verbo añade -s o -es.",
     "level": "A1",
     "category": "daily routine",
-    "irregular": true
+    "irregular": true,
+    "phonetics": {
+      "subject": "ʃiː",
+      "verb": "ɡəʊz",
+      "rest": "tə skuːl ˈevri deɪ"
+    },
+    "verbMeaning": "va",
+    "complementTranslation": "al colegio todos los días",
+    "complementNote": "«Every day» indica una rutina, por eso se usa el presente simple.",
+    "literalTranslation": "Ella va a escuela cada día.",
+    "alternativeTranslation": "Todos los días va al colegio.",
+    "tips": [
+      "Para ir a clase no se pone «the» delante de school: go to school.",
+      "«Every day» suele ir al final de la frase."
+    ]
   },
   {
     "id": 2,
@@ -29,7 +43,21 @@
     "rule": "Con they se utiliza la forma base del verbo.",
     "level": "A1",
     "category": "work",
-    "irregular": false
+    "irregular": false,
+    "phonetics": {
+      "subject": "ðeɪ",
+      "verb": "wɜːk",
+      "rest": "frəm həʊm ɒn ˈfraɪdeɪz"
+    },
+    "verbMeaning": "trabajan",
+    "complementTranslation": "desde casa los viernes",
+    "complementNote": "«On Fridays», en plural, significa todos los viernes: algo habitual.",
+    "literalTranslation": "Ellos trabajan desde casa en viernes.",
+    "alternativeTranslation": "Los viernes teletrabajan.",
+    "tips": [
+      "Los días de la semana se escriben con mayúscula en inglés: Friday.",
+      "Con los días se usa «on»: on Monday, on Fridays."
+    ]
   },
   {
     "id": 3,
@@ -45,7 +73,21 @@
     "rule": "Ate es la forma irregular del pasado de eat.",
     "level": "A1",
     "category": "food",
-    "irregular": true
+    "irregular": true,
+    "phonetics": {
+      "subject": "wiː",
+      "verb": "eɪt",
+      "rest": "ˈdɪnə ət eɪt"
+    },
+    "verbMeaning": "comimos",
+    "complementTranslation": "la cena a las ocho",
+    "complementNote": "«Eat dinner» o «have dinner» equivale a cenar; «at» se usa con las horas.",
+    "literalTranslation": "Nosotros comimos cena a ocho.",
+    "alternativeTranslation": "A las ocho cenamos.",
+    "tips": [
+      "«Ate» puede pronunciarse /eɪt/ o /et/; las dos son correctas.",
+      "Con las horas se usa «at»: at eight, at 8 o'clock."
+    ]
   },
   {
     "id": 4,
@@ -61,7 +103,21 @@
     "rule": "El presente continuo se forma con am, is o are más el verbo en -ing.",
     "level": "A1",
     "category": "free time",
-    "irregular": true
+    "irregular": true,
+    "phonetics": {
+      "subject": "aɪ",
+      "verb": "æm ˈriːdɪŋ",
+      "rest": "ə njuː bʊk"
+    },
+    "verbMeaning": "estoy leyendo",
+    "complementTranslation": "un libro nuevo",
+    "complementNote": "En inglés el adjetivo va antes del nombre: a new book.",
+    "literalTranslation": "Yo estoy leyendo un nuevo libro.",
+    "alternativeTranslation": "Ahora leo un libro nuevo.",
+    "tips": [
+      "En la conversación «I am» se contrae: I'm reading.",
+      "El presente continuo describe algo que pasa ahora o en estos días."
+    ]
   },
   {
     "id": 5,
@@ -77,7 +133,21 @@
     "rule": "Con he, she e it, el presente perfecto utiliza has más el participio.",
     "level": "A2",
     "category": "education",
-    "irregular": false
+    "irregular": false,
+    "phonetics": {
+      "subject": "hiː",
+      "verb": "hæz ˈfɪnɪʃt",
+      "rest": "hɪz ˈhəʊmwɜːk"
+    },
+    "verbMeaning": "ha terminado",
+    "complementTranslation": "sus deberes",
+    "complementNote": "«Homework» es incontable: no lleva -s ni «a».",
+    "literalTranslation": "Él ha terminado su trabajo de casa.",
+    "alternativeTranslation": "Ya terminó los deberes.",
+    "tips": [
+      "Contracción: he has → he's finished.",
+      "Se usa «his» porque los deberes son de él (he)."
+    ]
   },
   {
     "id": 6,
@@ -93,7 +163,21 @@
     "rule": "El futuro simple se forma con will más la forma base del verbo.",
     "level": "A2",
     "category": "travel",
-    "irregular": false
+    "irregular": false,
+    "phonetics": {
+      "subject": "wiː",
+      "verb": "wɪl ˈtrævl",
+      "rest": "tə ˈlʌndən nekst jɪə"
+    },
+    "verbMeaning": "viajaremos",
+    "complementTranslation": "a Londres el próximo año",
+    "complementNote": "«Next year» no lleva preposición: nunca «in next year».",
+    "literalTranslation": "Nosotros viajaremos a Londres próximo año.",
+    "alternativeTranslation": "El año que viene viajaremos a Londres.",
+    "tips": [
+      "Contracción: we will → we'll travel.",
+      "Con «next» y «last» no se usa preposición: next year, last week."
+    ]
   },
   {
     "id": 7,
@@ -109,7 +193,21 @@
     "rule": "El verbo be tiene formas especiales: am, is y are.",
     "level": "A1",
     "category": "home",
-    "irregular": true
+    "irregular": true,
+    "phonetics": {
+      "subject": "aɪ",
+      "verb": "æm",
+      "rest": "ət həʊm ɪn ði ˈiːvnɪŋ"
+    },
+    "verbMeaning": "estoy",
+    "complementTranslation": "en casa por la tarde",
+    "complementNote": "«At home» va sin «the»; «in the evening» es por la tarde-noche.",
+    "literalTranslation": "Yo estoy en casa en la tarde.",
+    "alternativeTranslation": "Por la tarde estoy en casa.",
+    "tips": [
+      "«Be» es el único verbo con tres formas en presente: am, is, are.",
+      "Se dice «at home», no «in home» ni «at the home»."
+    ]
   },
   {
     "id": 8,
@@ -125,7 +223,21 @@
     "rule": "Con you se usa have en presente simple.",
     "level": "A1",
     "category": "family",
-    "irregular": true
+    "irregular": true,
+    "phonetics": {
+      "subject": "juː",
+      "verb": "hæv",
+      "rest": "tuː ˈbrʌðəz"
+    },
+    "verbMeaning": "tienes",
+    "complementTranslation": "dos hermanos",
+    "complementNote": "«Brothers» son hermanos varones; para hermanos y hermanas se dice «siblings».",
+    "literalTranslation": "Tú tienes dos hermanos.",
+    "alternativeTranslation": "Tienes dos hermanos varones.",
+    "tips": [
+      "Con he, she e it, have cambia a has: she has two brothers.",
+      "En inglés británico también se dice «you've got two brothers»."
+    ]
   },
   {
     "id": 9,
@@ -141,7 +253,21 @@
     "rule": "Con it, do cambia a does en presente simple.",
     "level": "A1",
     "category": "work",
-    "irregular": true
+    "irregular": true,
+    "phonetics": {
+      "subject": "ɪt",
+      "verb": "dʌz",
+      "rest": "ðə seɪm dʒɒb ˈevri deɪ"
+    },
+    "verbMeaning": "hace",
+    "complementTranslation": "el mismo trabajo todos los días",
+    "complementNote": "«The same» siempre lleva «the».",
+    "literalTranslation": "Ello hace el mismo trabajo cada día.",
+    "alternativeTranslation": "Cada día hace la misma tarea.",
+    "tips": [
+      "«Does» se pronuncia /dʌz/, no /duːz/.",
+      "«It» se usa para cosas, animales o máquinas."
+    ]
   },
   {
     "id": 10,
@@ -157,7 +283,21 @@
     "rule": "Con un sujeto singular, el verbo añade -s en presente simple.",
     "level": "A1",
     "category": "daily routine",
-    "irregular": true
+    "irregular": true,
+    "phonetics": {
+      "subject": "maɪ ˈbrʌðə",
+      "verb": "kʌmz",
+      "rest": "həʊm ət sɪks"
+    },
+    "verbMeaning": "viene",
+    "complementTranslation": "a casa a las seis",
+    "complementNote": "Con «home» no se usa «to»: come home, go home.",
+    "literalTranslation": "Mi hermano viene casa a seis.",
+    "alternativeTranslation": "Mi hermano llega a casa a las seis.",
+    "tips": [
+      "«My brother» equivale a «he», por eso el verbo lleva -s.",
+      "Con las horas se usa «at»: at six."
+    ]
   },
   {
     "id": 11,
@@ -173,7 +313,21 @@
     "rule": "Con she, el verbo principal añade -s en presente simple.",
     "level": "A1",
     "category": "daily routine",
-    "irregular": true
+    "irregular": true,
+    "phonetics": {
+      "subject": "ʃiː",
+      "verb": "ɡets",
+      "rest": "ʌp ˈɜːli ɒn ˈmʌndeɪz"
+    },
+    "verbMeaning": "se levanta",
+    "complementTranslation": "(up) temprano los lunes",
+    "complementNote": "«Get up» es un phrasal verb: «up» completa el verbo y juntos significan levantarse.",
+    "literalTranslation": "Ella consigue arriba temprano en lunes.",
+    "alternativeTranslation": "Los lunes madruga.",
+    "tips": [
+      "Muchos verbos cambian de significado con una partícula: get up, wake up, look for.",
+      "«Early» significa temprano; su contrario es «late»."
+    ]
   },
   {
     "id": 12,
@@ -189,7 +343,21 @@
     "rule": "Con he, el presente simple usa la terminación -s.",
     "level": "A1",
     "category": "food",
-    "irregular": true
+    "irregular": true,
+    "phonetics": {
+      "subject": "hiː",
+      "verb": "meɪks",
+      "rest": "ˈbrekfəst fə hɪz ˈtʃɪldrən"
+    },
+    "verbMeaning": "prepara",
+    "complementTranslation": "el desayuno para sus hijos",
+    "complementNote": "«Children» es el plural irregular de «child».",
+    "literalTranslation": "Él hace desayuno para sus niños.",
+    "alternativeTranslation": "Él les hace el desayuno a sus hijos.",
+    "tips": [
+      "Las comidas (breakfast, lunch, dinner) no llevan artículo: make breakfast.",
+      "«Make» se usa para preparar comida: make dinner, make a cake."
+    ]
   },
   {
     "id": 13,
@@ -205,7 +373,21 @@
     "rule": "The teacher es singular, por eso take cambia a takes.",
     "level": "A1",
     "category": "transport",
-    "irregular": true
+    "irregular": true,
+    "phonetics": {
+      "subject": "ðə ˈtiːtʃə",
+      "verb": "teɪks",
+      "rest": "ðə bʌs tə skuːl"
+    },
+    "verbMeaning": "toma",
+    "complementTranslation": "el autobús al colegio",
+    "complementNote": "«Take» se usa con los transportes: take the bus, take a taxi.",
+    "literalTranslation": "El profesor toma el bus a escuela.",
+    "alternativeTranslation": "La profesora va en autobús al colegio.",
+    "tips": [
+      "También se dice «go to school by bus».",
+      "«The teacher» equivale a «he» o «she»: el verbo lleva -s."
+    ]
   },
   {
     "id": 14,
@@ -221,7 +403,21 @@
     "rule": "Con un sujeto singular, give añade -s.",
     "level": "A2",
     "category": "family",
-    "irregular": true
+    "irregular": true,
+    "phonetics": {
+      "subject": "maɪ ˈsɪstə",
+      "verb": "ɡɪvz",
+      "rest": "miː ɡʊd ədˈvaɪs"
+    },
+    "verbMeaning": "da",
+    "complementTranslation": "(me) buenos consejos",
+    "complementNote": "«Advice» es incontable: no se dice «advices»; un consejo es «a piece of advice».",
+    "literalTranslation": "Mi hermana da me buen consejo.",
+    "alternativeTranslation": "Mi hermana siempre me aconseja bien.",
+    "tips": [
+      "El nombre es «advice», con /s/; el verbo es «advise», con /z/.",
+      "Con give, primero va la persona y después la cosa: give me advice."
+    ]
   },
   {
     "id": 15,
@@ -237,7 +433,21 @@
     "rule": "Con nombres singulares, el verbo suele terminar en -s.",
     "level": "A1",
     "category": "friends",
-    "irregular": true
+    "irregular": true,
+    "phonetics": {
+      "subject": "dʒɒn",
+      "verb": "siːz",
+      "rest": "hɪz frendz ˈɑːftə klɑːs"
+    },
+    "verbMeaning": "ve",
+    "complementTranslation": "a sus amigos después de clase",
+    "complementNote": "«After class» va sin artículo, como «after school» o «after work».",
+    "literalTranslation": "John ve sus amigos después clase.",
+    "alternativeTranslation": "John queda con sus amigos al salir de clase.",
+    "tips": [
+      "Un nombre propio equivale a he o she: el verbo lleva -s.",
+      "En inglés no hay «a» personal: sees his friends."
+    ]
   },
   {
     "id": 16,
@@ -253,7 +463,21 @@
     "rule": "Con we se usa la forma base del verbo.",
     "level": "A1",
     "category": "education",
-    "irregular": true
+    "irregular": true,
+    "phonetics": {
+      "subject": "wiː",
+      "verb": "nəʊ",
+      "rest": "ði ˈɑːnsə"
+    },
+    "verbMeaning": "sabemos",
+    "complementTranslation": "la respuesta",
+    "complementNote": "Delante de vocal, «the» se pronuncia /ði/.",
+    "literalTranslation": "Nosotros sabemos la respuesta.",
+    "alternativeTranslation": "Nos sabemos la respuesta.",
+    "tips": [
+      "La «k» de «know» no se pronuncia: /nəʊ/.",
+      "«Know» no se usa en continuo: nunca «we are knowing»."
+    ]
   },
   {
     "id": 17,
@@ -269,7 +493,21 @@
     "rule": "Con I se utiliza la forma base del verbo.",
     "level": "A1",
     "category": "family",
-    "irregular": true
+    "irregular": true,
+    "phonetics": {
+      "subject": "aɪ",
+      "verb": "θɪŋk",
+      "rest": "əˈbaʊt maɪ ˈfæməli ˈevri deɪ"
+    },
+    "verbMeaning": "pienso",
+    "complementTranslation": "en mi familia todos los días",
+    "complementNote": "«Think about» equivale a pensar en.",
+    "literalTranslation": "Yo pienso sobre mi familia cada día.",
+    "alternativeTranslation": "Pienso en los míos a diario.",
+    "tips": [
+      "La «th» de «think» se pronuncia con la lengua entre los dientes: /θ/.",
+      "Se dice «think about», no «think in»."
+    ]
   },
   {
     "id": 18,
@@ -285,7 +523,21 @@
     "rule": "Con they se usa want sin -s.",
     "level": "A1",
     "category": "home",
-    "irregular": false
+    "irregular": false,
+    "phonetics": {
+      "subject": "ðeɪ",
+      "verb": "wɒnt",
+      "rest": "ə smɔːl əˈpɑːtmənt"
+    },
+    "verbMeaning": "quieren",
+    "complementTranslation": "un apartamento pequeño",
+    "complementNote": "«Apartment» es más americano; en el Reino Unido se dice «flat».",
+    "literalTranslation": "Ellos quieren un pequeño apartamento.",
+    "alternativeTranslation": "Buscan un piso pequeño.",
+    "tips": [
+      "El adjetivo va antes del nombre: a small apartment.",
+      "Want + to + verbo: they want to move."
+    ]
   },
   {
     "id": 19,
@@ -301,7 +553,21 @@
     "rule": "Con you se mantiene la forma base del verbo.",
     "level": "A1",
     "category": "daily life",
-    "irregular": false
+    "irregular": false,
+    "phonetics": {
+      "subject": "juː",
+      "verb": "niːd",
+      "rest": "mɔː taɪm"
+    },
+    "verbMeaning": "necesitas",
+    "complementTranslation": "más tiempo",
+    "complementNote": "«Time» como cantidad es incontable: more time, no «more times».",
+    "literalTranslation": "Tú necesitas más tiempo.",
+    "alternativeTranslation": "Te hace falta más tiempo.",
+    "tips": [
+      "«Need» es regular: need, needed, needed.",
+      "Need + to + verbo: you need to rest."
+    ]
   },
   {
     "id": 20,
@@ -317,7 +583,21 @@
     "rule": "Con he, like cambia a likes en presente simple.",
     "level": "A1",
     "category": "food",
-    "irregular": false
+    "irregular": false,
+    "phonetics": {
+      "subject": "hiː",
+      "verb": "laɪks",
+      "rest": "ˈkɒfi wɪð mɪlk"
+    },
+    "verbMeaning": "le gusta",
+    "complementTranslation": "el café con leche",
+    "complementNote": "Al hablar de gustos en general, el nombre va sin «the»: likes coffee.",
+    "literalTranslation": "Él gusta café con leche.",
+    "alternativeTranslation": "Le gusta el café con leche.",
+    "tips": [
+      "En inglés la persona es el sujeto: «he likes» equivale a «a él le gusta».",
+      "Like + -ing para actividades: he likes reading."
+    ]
   },
   {
     "id": 21,
@@ -333,7 +613,21 @@
     "rule": "Con she, el verbo añade -s en presente simple.",
     "level": "A1",
     "category": "free time",
-    "irregular": false
+    "irregular": false,
+    "phonetics": {
+      "subject": "ʃiː",
+      "verb": "lʌvz",
+      "rest": "ˈmjuːzɪk"
+    },
+    "verbMeaning": "le encanta",
+    "complementTranslation": "la música",
+    "complementNote": "Sin «the», «music» habla de la música en general.",
+    "literalTranslation": "Ella ama música.",
+    "alternativeTranslation": "Le apasiona la música.",
+    "tips": [
+      "«Love» expresa más que «like».",
+      "«Music» es incontable: no lleva «a» ni -s."
+    ]
   },
   {
     "id": 22,
@@ -349,7 +643,21 @@
     "rule": "Con they se usa la forma base del verbo.",
     "level": "A1",
     "category": "home",
-    "irregular": false
+    "irregular": false,
+    "phonetics": {
+      "subject": "ðeɪ",
+      "verb": "lɪv",
+      "rest": "nɪə ðə pɑːk"
+    },
+    "verbMeaning": "viven",
+    "complementTranslation": "cerca del parque",
+    "complementNote": "«Near» no necesita «of»: near the park, no «near of the park».",
+    "literalTranslation": "Ellos viven cerca el parque.",
+    "alternativeTranslation": "Su casa está cerca del parque.",
+    "tips": [
+      "«Live» /lɪv/ (vivir) suena distinto de «live» /laɪv/ (en directo).",
+      "También se dice «close to the park»."
+    ]
   },
   {
     "id": 23,
@@ -365,7 +673,21 @@
     "rule": "Said es la forma irregular del pasado de say.",
     "level": "A1",
     "category": "school",
-    "irregular": true
+    "irregular": true,
+    "phonetics": {
+      "subject": "dʒɒn",
+      "verb": "sed",
+      "rest": "həˈləʊ tə ðə njuː ˈstjuːdnt"
+    },
+    "verbMeaning": "dijo",
+    "complementTranslation": "hola al estudiante nuevo",
+    "complementNote": "«Say hello to» equivale a saludar a.",
+    "literalTranslation": "John dijo hola al nuevo estudiante.",
+    "alternativeTranslation": "John saludó al alumno nuevo.",
+    "tips": [
+      "«Said» se pronuncia /sed/, no /seɪd/.",
+      "«Say» va sin persona o con «to»; «tell» va con persona: told me."
+    ]
   },
   {
     "id": 24,
@@ -381,7 +703,21 @@
     "rule": "Told es la forma irregular del pasado de tell.",
     "level": "A2",
     "category": "education",
-    "irregular": true
+    "irregular": true,
+    "phonetics": {
+      "subject": "ðə ˈtiːtʃə",
+      "verb": "təʊld",
+      "rest": "ʌs ə ʃɔːt ˈstɔːri"
+    },
+    "verbMeaning": "contó",
+    "complementTranslation": "(nos) una historia corta",
+    "complementNote": "Con «tell», la persona va justo después del verbo: told us.",
+    "literalTranslation": "El profesor contó nosotros una corta historia.",
+    "alternativeTranslation": "La profesora nos contó un cuento corto.",
+    "tips": [
+      "Tell + persona + cosa: tell me a story.",
+      "«Story» es un relato; «history» es la historia como asignatura."
+    ]
   },
   {
     "id": 25,
@@ -397,7 +733,21 @@
     "rule": "Wrote es la forma irregular del pasado de write.",
     "level": "A1",
     "category": "communication",
-    "irregular": true
+    "irregular": true,
+    "phonetics": {
+      "subject": "maɪ ˈsɪstə",
+      "verb": "rəʊt",
+      "rest": "ən ˈiːmeɪl ˈjestədeɪ"
+    },
+    "verbMeaning": "escribió",
+    "complementTranslation": "un correo electrónico ayer",
+    "complementNote": "Delante de sonido vocálico se usa «an»: an email.",
+    "literalTranslation": "Mi hermana escribió un email ayer.",
+    "alternativeTranslation": "Ayer mi hermana mandó un correo.",
+    "tips": [
+      "La «w» de «write» y «wrote» no se pronuncia.",
+      "«Yesterday» marca el pasado: va con pasado simple."
+    ]
   },
   {
     "id": 26,
@@ -413,7 +763,21 @@
     "rule": "Bought es la forma irregular del pasado de buy.",
     "level": "A1",
     "category": "shopping",
-    "irregular": true
+    "irregular": true,
+    "phonetics": {
+      "subject": "aɪ",
+      "verb": "bɔːt",
+      "rest": "bred ˈɑːftə wɜːk"
+    },
+    "verbMeaning": "compré",
+    "complementTranslation": "pan después del trabajo",
+    "complementNote": "«After work» va sin artículo.",
+    "literalTranslation": "Yo compré pan después trabajo.",
+    "alternativeTranslation": "Al salir del trabajo compré pan.",
+    "tips": [
+      "No confundas «bought» (comprar) con «brought» (traer).",
+      "«Bread» es incontable: some bread, a loaf of bread."
+    ]
   },
   {
     "id": 27,
@@ -429,7 +793,21 @@
     "rule": "Paid es la forma del pasado de pay.",
     "level": "A2",
     "category": "shopping",
-    "irregular": true
+    "irregular": true,
+    "phonetics": {
+      "subject": "juː",
+      "verb": "peɪd",
+      "rest": "fə ðə ˈtɪkɪts ˈɒnlaɪn"
+    },
+    "verbMeaning": "pagaste",
+    "complementTranslation": "las entradas por internet",
+    "complementNote": "Se dice «pay for» algo: pay for the tickets.",
+    "literalTranslation": "Tú pagaste por las entradas en línea.",
+    "alternativeTranslation": "Compraste las entradas por internet.",
+    "tips": [
+      "«Paid» se escribe con i: no «payed».",
+      "«Online» va al final y no lleva preposición."
+    ]
   },
   {
     "id": 28,
@@ -445,7 +823,21 @@
     "rule": "Found es la forma irregular del pasado de find.",
     "level": "A2",
     "category": "places",
-    "irregular": true
+    "irregular": true,
+    "phonetics": {
+      "subject": "ðeɪ",
+      "verb": "faʊnd",
+      "rest": "ə ˈkwaɪət pleɪs"
+    },
+    "verbMeaning": "encontraron",
+    "complementTranslation": "un lugar tranquilo",
+    "complementNote": "«Quiet» (tranquilo) no es lo mismo que «quite» (bastante).",
+    "literalTranslation": "Ellos encontraron un tranquilo lugar.",
+    "alternativeTranslation": "Dieron con un sitio tranquilo.",
+    "tips": [
+      "Find, found, found: el pasado y el participio son iguales.",
+      "«To found» es otro verbo, regular, que significa fundar."
+    ]
   },
   {
     "id": 29,
@@ -461,7 +853,21 @@
     "rule": "Ran es la forma irregular del pasado de run.",
     "level": "A1",
     "category": "sports",
-    "irregular": true
+    "irregular": true,
+    "phonetics": {
+      "subject": "hiː",
+      "verb": "ræn",
+      "rest": "ɪn ðə pɑːk ðɪs ˈmɔːnɪŋ"
+    },
+    "verbMeaning": "corrió",
+    "complementTranslation": "en el parque esta mañana",
+    "complementNote": "«This morning» va sin preposición.",
+    "literalTranslation": "Él corrió en el parque esta mañana.",
+    "alternativeTranslation": "Esta mañana salió a correr al parque.",
+    "tips": [
+      "Run, ran, run: el participio es igual que la forma base.",
+      "Con this, last y next no se usa preposición: this morning."
+    ]
   },
   {
     "id": 30,
@@ -477,7 +883,21 @@
     "rule": "Drove es la forma irregular del pasado de drive.",
     "level": "A2",
     "category": "transport",
-    "irregular": true
+    "irregular": true,
+    "phonetics": {
+      "subject": "wiː",
+      "verb": "drəʊv",
+      "rest": "tə ðə ˈsteɪʃn lɑːst naɪt"
+    },
+    "verbMeaning": "condujimos",
+    "complementTranslation": "a la estación anoche",
+    "complementNote": "«Last night» significa anoche.",
+    "literalTranslation": "Nosotros condujimos a la estación última noche.",
+    "alternativeTranslation": "Anoche fuimos en coche a la estación.",
+    "tips": [
+      "Drive, drove, driven.",
+      "«Last night» no lleva preposición: nunca «in last night»."
+    ]
   },
   {
     "id": 31,
@@ -493,7 +913,21 @@
     "rule": "Woke es la forma irregular del pasado de wake.",
     "level": "A1",
     "category": "daily routine",
-    "irregular": true
+    "irregular": true,
+    "phonetics": {
+      "subject": "ʃiː",
+      "verb": "wəʊk",
+      "rest": "ʌp ət ˈsevn ˈjestədeɪ"
+    },
+    "verbMeaning": "se despertó",
+    "complementTranslation": "(up) a las siete ayer",
+    "complementNote": "«Wake up» es un phrasal verb: «up» forma parte del verbo.",
+    "literalTranslation": "Ella despertó arriba a siete ayer.",
+    "alternativeTranslation": "Ayer se despertó a las siete.",
+    "tips": [
+      "Wake, woke, woken.",
+      "«Wake up» es despertarse; «get up» es levantarse."
+    ]
   },
   {
     "id": 32,
@@ -509,7 +943,21 @@
     "rule": "El presente continuo usa am, is o are más el verbo en -ing.",
     "level": "A1",
     "category": "education",
-    "irregular": false
+    "irregular": false,
+    "phonetics": {
+      "subject": "aɪ",
+      "verb": "æm ˈstʌdiɪŋ",
+      "rest": "ˈɪŋɡlɪʃ naʊ"
+    },
+    "verbMeaning": "estoy estudiando",
+    "complementTranslation": "inglés ahora",
+    "complementNote": "Los idiomas se escriben con mayúscula en inglés: English.",
+    "literalTranslation": "Yo estoy estudiando inglés ahora.",
+    "alternativeTranslation": "Ahora mismo estudio inglés.",
+    "tips": [
+      "En la forma -ing la «y» se mantiene: study → studying.",
+      "«Now» refuerza que la acción ocurre en este momento."
+    ]
   },
   {
     "id": 33,
@@ -525,7 +973,21 @@
     "rule": "Con sujetos plurales, el presente continuo usa are más -ing.",
     "level": "A1",
     "category": "education",
-    "irregular": false
+    "irregular": false,
+    "phonetics": {
+      "subject": "ðə ˈstjuːdnts",
+      "verb": "ɑː ˈlɜːnɪŋ",
+      "rest": "njuː wɜːdz"
+    },
+    "verbMeaning": "están aprendiendo",
+    "complementTranslation": "palabras nuevas",
+    "complementNote": "Los adjetivos no tienen plural: new words, no «news words».",
+    "literalTranslation": "Los estudiantes están aprendiendo nuevas palabras.",
+    "alternativeTranslation": "Los alumnos aprenden vocabulario nuevo.",
+    "tips": [
+      "«The students» equivale a «they»: se usa «are».",
+      "Contracción: they're learning."
+    ]
   },
   {
     "id": 34,
@@ -541,7 +1003,21 @@
     "rule": "Con un sujeto singular, el presente continuo usa is más -ing.",
     "level": "A1",
     "category": "education",
-    "irregular": true
+    "irregular": true,
+    "phonetics": {
+      "subject": "ðə ˈtiːtʃə",
+      "verb": "ɪz ˈtiːtʃɪŋ",
+      "rest": "mæθ təˈdeɪ"
+    },
+    "verbMeaning": "está enseñando",
+    "complementTranslation": "matemáticas hoy",
+    "complementNote": "«Math» es americano; en el Reino Unido se dice «maths».",
+    "literalTranslation": "El profesor está enseñando matemáticas hoy.",
+    "alternativeTranslation": "Hoy la profesora da clase de matemáticas.",
+    "tips": [
+      "Teach, taught, taught.",
+      "Las asignaturas no llevan artículo: teach math."
+    ]
   },
   {
     "id": 35,
@@ -557,7 +1033,21 @@
     "rule": "Con we, el presente continuo usa are más el verbo en -ing.",
     "level": "A1",
     "category": "language",
-    "irregular": true
+    "irregular": true,
+    "phonetics": {
+      "subject": "wiː",
+      "verb": "ɑː ˈspiːkɪŋ",
+      "rest": "ˈɪŋɡlɪʃ ɪn klɑːs"
+    },
+    "verbMeaning": "estamos hablando",
+    "complementTranslation": "inglés en clase",
+    "complementNote": "«In class» va sin artículo.",
+    "literalTranslation": "Nosotros estamos hablando inglés en clase.",
+    "alternativeTranslation": "En clase hablamos en inglés.",
+    "tips": [
+      "Se dice «speak English», sin «in».",
+      "Speak, spoke, spoken."
+    ]
   },
   {
     "id": 36,
@@ -573,7 +1063,21 @@
     "rule": "El presente continuo describe acciones que ocurren ahora.",
     "level": "A1",
     "category": "free time",
-    "irregular": false
+    "irregular": false,
+    "phonetics": {
+      "subject": "juː",
+      "verb": "ɑː ˈlɪsnɪŋ",
+      "rest": "tə ˈmjuːzɪk"
+    },
+    "verbMeaning": "estás escuchando",
+    "complementTranslation": "música",
+    "complementNote": "«Listen» siempre lleva «to» delante de lo que se escucha.",
+    "literalTranslation": "Tú estás escuchando a música.",
+    "alternativeTranslation": "Estás oyendo música.",
+    "tips": [
+      "La «t» de «listen» no se pronuncia: /ˈlɪsn/.",
+      "«Listen to» es prestar atención; «hear» es simplemente oír."
+    ]
   },
   {
     "id": 37,
@@ -589,7 +1093,21 @@
     "rule": "Con un sujeto singular, se usa is antes del verbo en -ing.",
     "level": "A1",
     "category": "free time",
-    "irregular": false
+    "irregular": false,
+    "phonetics": {
+      "subject": "maɪ ˈbrʌðə",
+      "verb": "ɪz ˈwɒtʃɪŋ",
+      "rest": "ə fɪlm"
+    },
+    "verbMeaning": "está viendo",
+    "complementTranslation": "una película",
+    "complementNote": "«Film» es británico; en Estados Unidos se dice «movie».",
+    "literalTranslation": "Mi hermano está mirando una película.",
+    "alternativeTranslation": "Mi hermano está viendo una peli.",
+    "tips": [
+      "«Watch» se usa para pantallas (tele, películas); «see», para ver en general.",
+      "«My brother» equivale a «he»: se usa «is»."
+    ]
   },
   {
     "id": 38,
@@ -605,7 +1123,21 @@
     "rule": "Con they, el presente continuo usa are más -ing.",
     "level": "A1",
     "category": "sports",
-    "irregular": false
+    "irregular": false,
+    "phonetics": {
+      "subject": "ðeɪ",
+      "verb": "ɑː ˈpleɪɪŋ",
+      "rest": "ˈfʊtbɔːl ˌaʊtˈsaɪd"
+    },
+    "verbMeaning": "están jugando",
+    "complementTranslation": "al fútbol fuera",
+    "complementNote": "Los deportes van sin artículo: play football.",
+    "literalTranslation": "Ellos están jugando fútbol fuera.",
+    "alternativeTranslation": "Están fuera jugando al fútbol.",
+    "tips": [
+      "Play + deporte (play tennis); play + the + instrumento (play the guitar).",
+      "En Estados Unidos «football» se dice «soccer»."
+    ]
   },
   {
     "id": 39,
@@ -621,7 +1153,21 @@
     "rule": "Will va antes de la forma base del verbo.",
     "level": "A1",
     "category": "communication",
-    "irregular": false
+    "irregular": false,
+    "phonetics": {
+      "subject": "aɪ",
+      "verb": "wɪl kɔːl",
+      "rest": "juː təˈmɒrəʊ"
+    },
+    "verbMeaning": "llamaré",
+    "complementTranslation": "(te) mañana",
+    "complementNote": "Aquí «you» es el objeto: te.",
+    "literalTranslation": "Yo llamaré tú mañana.",
+    "alternativeTranslation": "Mañana te llamo.",
+    "tips": [
+      "Contracción: I'll call you.",
+      "«Will» sirve para promesas y decisiones del momento."
+    ]
   },
   {
     "id": 40,
@@ -637,7 +1183,21 @@
     "rule": "El futuro simple no cambia con el sujeto.",
     "level": "A1",
     "category": "daily life",
-    "irregular": false
+    "irregular": false,
+    "phonetics": {
+      "subject": "ðeɪ",
+      "verb": "wɪl help",
+      "rest": "ʌs ˈɑːftə lʌntʃ"
+    },
+    "verbMeaning": "ayudarán",
+    "complementTranslation": "(nos) después de comer",
+    "complementNote": "«Lunch» es la comida del mediodía; va sin artículo.",
+    "literalTranslation": "Ellos ayudarán nosotros después almuerzo.",
+    "alternativeTranslation": "Nos echarán una mano después de comer.",
+    "tips": [
+      "Contracción: they'll help.",
+      "Después de «will», el verbo va siempre en su forma base."
+    ]
   },
   {
     "id": 41,
@@ -653,7 +1213,21 @@
     "rule": "En futuro simple, will va seguido del verbo sin cambios.",
     "level": "A1",
     "category": "work",
-    "irregular": false
+    "irregular": false,
+    "phonetics": {
+      "subject": "ʃiː",
+      "verb": "wɪl ˈəʊpən",
+      "rest": "ðə ʃɒp ət naɪn"
+    },
+    "verbMeaning": "abrirá",
+    "complementTranslation": "la tienda a las nueve",
+    "complementNote": "«Shop» es británico; en Estados Unidos se dice «store».",
+    "literalTranslation": "Ella abrirá la tienda a nueve.",
+    "alternativeTranslation": "Abrirá la tienda a las nueve.",
+    "tips": [
+      "Contracción: she'll open.",
+      "Con las horas se usa «at»: at nine."
+    ]
   },
   {
     "id": 42,
@@ -669,7 +1243,21 @@
     "rule": "Will se usa igual con I, you, he, she, it, we y they.",
     "level": "A1",
     "category": "home",
-    "irregular": false
+    "irregular": false,
+    "phonetics": {
+      "subject": "hiː",
+      "verb": "wɪl kləʊz",
+      "rest": "ðə ˈwɪndəʊ suːn"
+    },
+    "verbMeaning": "cerrará",
+    "complementTranslation": "la ventana pronto",
+    "complementNote": "«Soon» significa pronto y suele ir al final.",
+    "literalTranslation": "Él cerrará la ventana pronto.",
+    "alternativeTranslation": "Enseguida cerrará la ventana.",
+    "tips": [
+      "«Close» (cerrar) se pronuncia /kləʊz/; «close» (cerca), /kləʊs/.",
+      "Contracción: he'll close."
+    ]
   },
   {
     "id": 43,
@@ -685,7 +1273,21 @@
     "rule": "Con sujetos plurales, el presente perfecto usa have más el participio.",
     "level": "A2",
     "category": "education",
-    "irregular": false
+    "irregular": false,
+    "phonetics": {
+      "subject": "ðə ˈstjuːdnts",
+      "verb": "həv ˈstɑːtɪd",
+      "rest": "ði ˈeksəsaɪz"
+    },
+    "verbMeaning": "han empezado",
+    "complementTranslation": "el ejercicio",
+    "complementNote": "Delante de vocal, «the» se pronuncia /ði/.",
+    "literalTranslation": "Los estudiantes han empezado el ejercicio.",
+    "alternativeTranslation": "Los alumnos ya empezaron el ejercicio.",
+    "tips": [
+      "Después de t o d, la terminación -ed suena /ɪd/: started.",
+      "Contracción: they've started."
+    ]
   },
   {
     "id": 44,
@@ -701,7 +1303,21 @@
     "rule": "El presente perfecto conecta una experiencia pasada con el presente.",
     "level": "A2",
     "category": "technology",
-    "irregular": false
+    "irregular": false,
+    "phonetics": {
+      "subject": "aɪ",
+      "verb": "həv juːzd",
+      "rest": "ðɪs æp bɪˈfɔː"
+    },
+    "verbMeaning": "he usado",
+    "complementTranslation": "esta aplicación antes",
+    "complementNote": "«Before» al final significa alguna vez antes.",
+    "literalTranslation": "Yo he usado esta app antes.",
+    "alternativeTranslation": "Ya he usado esta aplicación.",
+    "tips": [
+      "El presente perfecto habla de experiencias sin decir cuándo.",
+      "Contracción: I've used."
+    ]
   },
   {
     "id": 45,
@@ -717,7 +1333,21 @@
     "rule": "Con un sujeto singular, el presente perfecto usa has más el participio.",
     "level": "A2",
     "category": "food",
-    "irregular": false
+    "irregular": false,
+    "phonetics": {
+      "subject": "maɪ ˈsɪstə",
+      "verb": "həz kʊkt",
+      "rest": "ˈdɪnə"
+    },
+    "verbMeaning": "ha cocinado",
+    "complementTranslation": "la cena",
+    "complementNote": "Las comidas no llevan artículo: cook dinner.",
+    "literalTranslation": "Mi hermana ha cocinado cena.",
+    "alternativeTranslation": "Mi hermana ya ha hecho la cena.",
+    "tips": [
+      "Después de k, la terminación -ed suena /t/: cooked.",
+      "«Cook» es cocinar y también cocinero."
+    ]
   },
   {
     "id": 46,
@@ -733,7 +1363,21 @@
     "rule": "Drunk es el participio irregular de drink.",
     "level": "A2",
     "category": "health",
-    "irregular": true
+    "irregular": true,
+    "phonetics": {
+      "subject": "juː",
+      "verb": "həv drʌŋk",
+      "rest": "ɪˈnʌf ˈwɔːtə"
+    },
+    "verbMeaning": "has bebido",
+    "complementTranslation": "suficiente agua",
+    "complementNote": "«Enough» va antes del nombre: enough water.",
+    "literalTranslation": "Tú has bebido suficiente agua.",
+    "alternativeTranslation": "Ya has bebido bastante agua.",
+    "tips": [
+      "Drink, drank, drunk.",
+      "Detrás de un adjetivo, «enough» va después: old enough."
+    ]
   },
   {
     "id": 47,
@@ -749,7 +1393,21 @@
     "rule": "El pasado continuo usa was o were más el verbo en -ing.",
     "level": "A2",
     "category": "home",
-    "irregular": true
+    "irregular": true,
+    "phonetics": {
+      "subject": "maɪ ˈbrʌðə",
+      "verb": "wəz ˈsliːpɪŋ",
+      "rest": "wen aɪ kɔːld"
+    },
+    "verbMeaning": "estaba durmiendo",
+    "complementTranslation": "cuando llamé",
+    "complementNote": "«When» une la acción larga (was sleeping) con la corta (I called).",
+    "literalTranslation": "Mi hermano estaba durmiendo cuando yo llamé.",
+    "alternativeTranslation": "Cuando llamé, mi hermano dormía.",
+    "tips": [
+      "El pasado continuo describe una acción en curso que otra interrumpe.",
+      "Was con I, he, she e it; were con you, we y they."
+    ]
   },
   {
     "id": 48,
@@ -765,7 +1423,21 @@
     "rule": "Con sujetos plurales, el pasado continuo usa were más -ing.",
     "level": "A2",
     "category": "daily routine",
-    "irregular": false
+    "irregular": false,
+    "phonetics": {
+      "subject": "ðeɪ",
+      "verb": "wə ˈwɔːkɪŋ",
+      "rest": "tə skuːl wen ɪt ˈstɑːtɪd tə reɪn"
+    },
+    "verbMeaning": "estaban caminando",
+    "complementTranslation": "al colegio cuando empezó a llover",
+    "complementNote": "«It» es el sujeto de los verbos del tiempo: it rains, it started to rain.",
+    "literalTranslation": "Ellos estaban caminando a escuela cuando ello empezó a llover.",
+    "alternativeTranslation": "Iban andando al colegio cuando se puso a llover.",
+    "tips": [
+      "La «l» de «walk» no se pronuncia: /wɔːk/.",
+      "En inglés el sujeto es obligatorio, también con el tiempo: it rains."
+    ]
   },
   {
     "id": 49,
@@ -781,7 +1453,21 @@
     "rule": "Be going to expresa planes o intenciones futuras.",
     "level": "A2",
     "category": "family",
-    "irregular": false
+    "irregular": false,
+    "phonetics": {
+      "subject": "wiː",
+      "verb": "ə ˈɡəʊɪŋ tə ˈvɪzɪt",
+      "rest": "aʊə ˈɡrænpeərənts ɒn ˈsʌndeɪ"
+    },
+    "verbMeaning": "vamos a visitar",
+    "complementTranslation": "a nuestros abuelos el domingo",
+    "complementNote": "«On Sunday» es este domingo; «on Sundays», todos los domingos.",
+    "literalTranslation": "Nosotros estamos yendo a visitar nuestros abuelos en domingo.",
+    "alternativeTranslation": "El domingo iremos a ver a los abuelos.",
+    "tips": [
+      "«Going to» se usa para planes ya decididos.",
+      "En la conversación, «going to» suena «gonna»."
+    ]
   },
   {
     "id": 50,
@@ -797,6 +1483,20 @@
     "rule": "Con she, be going to usa is going to más la forma base.",
     "level": "A2",
     "category": "work",
-    "irregular": false
+    "irregular": false,
+    "phonetics": {
+      "subject": "ʃiː",
+      "verb": "ɪz ˈɡəʊɪŋ tə lʊk",
+      "rest": "fər ə njuː dʒɒb"
+    },
+    "verbMeaning": "va a buscar",
+    "complementTranslation": "(for) un trabajo nuevo",
+    "complementNote": "«Look for» significa buscar: «for» forma parte del verbo.",
+    "literalTranslation": "Ella está yendo a mirar por un nuevo trabajo.",
+    "alternativeTranslation": "Va a buscarse otro trabajo.",
+    "tips": [
+      "Look (mirar), look for (buscar), look at (mirar algo).",
+      "«Job» es un puesto de trabajo; «work» es el trabajo en general."
+    ]
   }
 ]

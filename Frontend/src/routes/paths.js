@@ -22,6 +22,8 @@ export const PATHS = {
     // Página secundaria con el desglose de una frase (antes era el dashboard).
     // Acepta ?frase=<id>; sin él muestra la frase del día.
     BREAKDOWN: '/desglose',
+    // Lista de verbos (irregulares de la hoja de referencia y los de verbs.json).
+    VERBS: '/verbos',
     // Configuración del perfil (a ella lleva el avatar del header).
     // PROVISIONAL: por ahora es una página vacía.
     SETTINGS: '/configuracion',

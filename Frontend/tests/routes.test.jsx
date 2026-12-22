@@ -310,7 +310,9 @@ describe('Dashboard: frase del día', () => {
         const link = screen.getByRole('link', { name: 'Desglosar la frase' });
         const newId = Number(new URL(link.href, 'http://x').searchParams.get('frase'));
         expect(newId).not.toBe(today.id);
-        expect(screen.getByText(byId(newId).sentenceTranslation)).toBeInTheDocument();
+        // Se busca dentro de la tarjeta: la frase también puede estar en "Sigue escuchando".
+        const phraseCard = () => within(screen.getByRole('region', { name: 'Frase del día' }));
+        expect(phraseCard().getByText(byId(newId).sentenceTranslation)).toBeInTheDocument();
 
         // Por el botón...
         await user.click(link);
@@ -324,7 +326,7 @@ describe('Dashboard: frase del día', () => {
         // Al volver al dashboard sigue la frase elegida.
         cleanup();
         renderAt('/dashboard');
-        expect(screen.getByText(byId(newId).sentenceTranslation)).toBeInTheDocument();
+        expect(phraseCard().getByText(byId(newId).sentenceTranslation)).toBeInTheDocument();
     });
 
     it('"Sigue escuchando" muestra 3 frases distintas de la del día', () => {
@@ -394,7 +396,7 @@ describe('Página de desglose', () => {
         auth.user = fakeUser;
     });
 
-    it('rellena los datos de verbs.json y deja huecos para el resto', () => {
+    it('rellena todo desde los datos, sin huecos vacíos', () => {
         const lesson = byId(5); // He has finished his homework.
         renderAt('/desglose?frase=5');
 
@@ -403,18 +405,46 @@ describe('Página de desglose', () => {
         expect(screen.getByText(lesson.tenseTranslation)).toBeInTheDocument();
         expect(screen.getByText(lesson.rule)).toBeInTheDocument();
         expect(screen.getByText('Verbo regular.')).toBeInTheDocument();
-        // Fonética, pasado, gerundio, literal, consejos...: huecos vacíos.
-        expect(screen.getAllByText('Pendiente').length).toBeGreaterThan(5);
+        // Fonética de la frase completa (unión de sus partes).
+        expect(screen.getByText('/hiː hæz ˈfɪnɪʃt hɪz ˈhəʊmwɜːk/')).toBeInTheDocument();
+        // Formas del verbo (verbForms.json) y estructura del tiempo (grammar.json).
+        expect(screen.getByText('finished')).toBeInTheDocument();
+        expect(screen.getByText('finishing')).toBeInTheDocument();
+        expect(screen.getByRole('list', { name: 'Estructura' })).toHaveTextContent('have / has');
+        // Traducciones y consejos de la frase.
+        // Literal: palabras separadas por "·" (en los datos va sin separadores).
+        expect(screen.getByText(lesson.literalTranslation)).toBeInTheDocument();
+        expect(screen.getByTestId('literal-words').textContent).toBe(
+            lesson.literalTranslation.split(' ').join(' ·'),
+        );
+        expect(screen.getByText(lesson.alternativeTranslation)).toBeInTheDocument();
+        for (const tip of lesson.tips) {
+            expect(screen.getByText(tip)).toBeInTheDocument();
+        }
+        expect(screen.queryAllByText('Pendiente')).toHaveLength(0);
         // Sin botón de grabarse.
         expect(screen.queryByText(/Repetir y grabarme/)).toBeNull();
     });
 
-    it('la conjugación va en la fila de su persona', () => {
+    it('la conjugación se calcula para todas las personas', () => {
         renderAt('/desglose?frase=5');
-        const row = screen.getByRole('rowheader', { name: 'He / She / It' }).closest('tr');
-        expect(row).toHaveTextContent('has finished');
-        const otherRow = screen.getByRole('rowheader', { name: 'They' }).closest('tr');
-        expect(otherRow).toHaveTextContent('Pendiente');
+        const row = (name) => screen.getByRole('rowheader', { name }).closest('tr');
+        expect(row('He / She / It')).toHaveTextContent('has finished');
+        expect(row('I')).toHaveTextContent('have finished');
+        expect(row('They')).toHaveTextContent('have finished');
+    });
+
+    it('un dato que falta en la frase se muestra como hueco', () => {
+        // Frase de prueba sin los campos del desglose.
+        const { literalTranslation, ...rest } = byId(5);
+        expect(literalTranslation).toBeTruthy();
+        verbs.push({ ...rest, id: 777 });
+        try {
+            renderAt('/desglose?frase=777');
+            expect(screen.getAllByText('Pendiente')).toHaveLength(1);
+        } finally {
+            verbs.pop();
+        }
     });
 
     it.each([
@@ -432,13 +462,42 @@ describe('Página de desglose', () => {
         renderAt('/desglose?frase=5');
         const detail = () =>
             within(screen.getByRole('region', { name: 'Detalle de la parte elegida' }));
-        // Por defecto, el verbo con su regla.
+        // Por defecto, el verbo con su significado, fonética y regla.
         expect(detail().getByText('Verbo · Present Perfect')).toBeInTheDocument();
+        expect(detail().getByText(/ha terminado/)).toBeInTheDocument();
+        expect(detail().getByText('/hæz ˈfɪnɪʃt/')).toBeInTheDocument();
 
-        await userEvent.setup().click(screen.getByRole('button', { name: 'Sujeto: He' }));
-
+        const user = userEvent.setup();
+        await user.click(screen.getByRole('button', { name: 'Sujeto: He' }));
         expect(detail().getByText('Sujeto')).toBeInTheDocument();
         expect(detail().getByText(/Él/)).toBeInTheDocument();
+        expect(detail().getByText(/Tercera persona del singular/)).toBeInTheDocument();
+
+        await user.click(screen.getByRole('button', { name: 'Complemento: his homework' }));
+        expect(detail().getByText(/sus deberes/)).toBeInTheDocument();
+        expect(detail().getByText(byId(5).complementNote)).toBeInTheDocument();
+    });
+
+    it('"Escuchar esta parte" lee la parte con la voz del navegador', async () => {
+        const spoken = [];
+        vi.stubGlobal('speechSynthesis', {
+            speak: (utterance) => spoken.push(utterance.text),
+            cancel: () => {},
+        });
+        vi.stubGlobal(
+            'SpeechSynthesisUtterance',
+            class {
+                constructor(text) {
+                    this.text = text;
+                }
+            },
+        );
+        renderAt('/desglose?frase=5');
+
+        await userEvent.setup().click(screen.getByRole('button', { name: 'Escuchar esta parte' }));
+
+        expect(spoken).toEqual(['has finished']);
+        vi.unstubAllGlobals();
     });
 
     it('"Siguiente frase" avanza y el dashboard muestra la misma frase', async () => {

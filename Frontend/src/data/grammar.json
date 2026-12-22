@@ -1,0 +1,108 @@
+{
+  "persons": [
+    {
+      "id": "I",
+      "label": "I",
+      "note": "Primera persona del singular (yo). Con el verbo be se usa «am»."
+    },
+    {
+      "id": "You",
+      "label": "You",
+      "note": "Segunda persona (tú o vosotros): en inglés es igual en singular y en plural."
+    },
+    {
+      "id": "He / She / It",
+      "label": "He / She / It",
+      "note": "Tercera persona del singular (él, ella o una cosa, también un nombre como «my brother»). En presente simple el verbo añade -s y be usa «is»."
+    },
+    {
+      "id": "We",
+      "label": "We",
+      "note": "Primera persona del plural (nosotros)."
+    },
+    {
+      "id": "They",
+      "label": "They",
+      "note": "Tercera persona del plural (ellos, o un nombre en plural como «the students»)."
+    }
+  ],
+  "tenses": {
+    "Present Simple": {
+      "structure": ["verbo base", "-s / -es con he, she, it"],
+      "description": "Hábitos, rutinas y cosas que siempre son verdad.",
+      "persons": {
+        "I": "{base}",
+        "You": "{base}",
+        "He / She / It": "{third}",
+        "We": "{base}",
+        "They": "{base}"
+      }
+    },
+    "Past Simple": {
+      "structure": ["verbo en pasado"],
+      "description": "Acciones terminadas en un momento concreto del pasado.",
+      "persons": {
+        "I": "{past}",
+        "You": "{past}",
+        "He / She / It": "{past}",
+        "We": "{past}",
+        "They": "{past}"
+      }
+    },
+    "Future Simple": {
+      "structure": ["will", "verbo base"],
+      "description": "Predicciones, promesas y decisiones tomadas en el momento.",
+      "persons": {
+        "I": "will {base}",
+        "You": "will {base}",
+        "He / She / It": "will {base}",
+        "We": "will {base}",
+        "They": "will {base}"
+      }
+    },
+    "Present Continuous": {
+      "structure": ["am / is / are", "verbo-ing"],
+      "description": "Acciones que están pasando ahora o en estos días.",
+      "persons": {
+        "I": "am {gerund}",
+        "You": "are {gerund}",
+        "He / She / It": "is {gerund}",
+        "We": "are {gerund}",
+        "They": "are {gerund}"
+      }
+    },
+    "Past Continuous": {
+      "structure": ["was / were", "verbo-ing"],
+      "description": "Una acción en curso en un momento del pasado, a menudo interrumpida por otra.",
+      "persons": {
+        "I": "was {gerund}",
+        "You": "were {gerund}",
+        "He / She / It": "was {gerund}",
+        "We": "were {gerund}",
+        "They": "were {gerund}"
+      }
+    },
+    "Present Perfect": {
+      "structure": ["have / has", "participio"],
+      "description": "Acciones pasadas conectadas con el presente, o experiencias sin decir cuándo.",
+      "persons": {
+        "I": "have {participle}",
+        "You": "have {participle}",
+        "He / She / It": "has {participle}",
+        "We": "have {participle}",
+        "They": "have {participle}"
+      }
+    },
+    "Be going to": {
+      "structure": ["am / is / are", "going to", "verbo base"],
+      "description": "Planes e intenciones que ya están decididos.",
+      "persons": {
+        "I": "am going to {base}",
+        "You": "are going to {base}",
+        "He / She / It": "is going to {base}",
+        "We": "are going to {base}",
+        "They": "are going to {base}"
+      }
+    }
+  }
+}
