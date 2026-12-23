@@ -16,6 +16,7 @@ import LegalPage from './pages/LegalPage'
 import BreakdownPage from './pages/BreakdownPage'
 import SettingsPage from './pages/SettingsPage'
 import VerbsPage from './pages/VerbsPage'
+import LibraryPage from './pages/LibraryPage'
 
 /**
  * Mapa de rutas de la aplicación.
@@ -58,6 +59,7 @@ function App() {
           <Route path={PATHS.BREAKDOWN} element={<BreakdownPage />} />
           {/* Lista de verbos con sus formas. */}
           <Route path={PATHS.VERBS} element={<VerbsPage />} />
+          <Route path={PATHS.LIBRARY} element={<LibraryPage />} />
           {/* Configuración del perfil (avatar del header). Provisional. */}
           <Route path={PATHS.SETTINGS} element={<SettingsPage />} />
         </Route>

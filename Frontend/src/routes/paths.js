@@ -24,6 +24,8 @@ export const PATHS = {
     BREAKDOWN: '/desglose',
     // Lista de verbos (irregulares de la hoja de referencia y los de verbs.json).
     VERBS: '/verbos',
+    // Todas las frases, cada una con su botón de desglose.
+    LIBRARY: '/biblioteca',
     // Configuración del perfil (a ella lleva el avatar del header).
     // PROVISIONAL: por ahora es una página vacía.
     SETTINGS: '/configuracion',

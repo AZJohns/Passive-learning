@@ -7,3 +7,6 @@ import { cleanup } from '@testing-library/react';
 afterEach(() => {
     cleanup();
 });
+
+// jsdom no implementa window.scrollTo (lo usa AppLayout al cambiar de página).
+window.scrollTo = () => {};

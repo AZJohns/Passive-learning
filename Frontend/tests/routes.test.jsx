@@ -599,10 +599,12 @@ describe('Navegación del Header', () => {
         expect(screen.queryByRole('link', { name: /Configuración del perfil/ })).toBeNull();
     });
 
-    it('"Biblioteca" no tiene ruta y "Progreso" no aparece', () => {
+    it('"Biblioteca" lleva a /biblioteca y "Progreso" no aparece', () => {
         renderHeader();
-        expect(screen.queryByRole('link', { name: 'Biblioteca' })).toBeNull();
-        expect(screen.getByText('Biblioteca')).toHaveAttribute('aria-disabled', 'true');
+        expect(screen.getByRole('link', { name: 'Biblioteca' })).toHaveAttribute(
+            'href',
+            '/biblioteca',
+        );
         expect(screen.queryByText('Progreso')).toBeNull();
     });
 });

@@ -96,16 +96,15 @@ export default function Header({ onMenuClick, menuOpen = false, menuButtonRef })
                         )}
                     </NavLink>
 
-                    {/* CAMBIO: "Biblioteca" todavía no tiene ruta.
-                        Se muestra como texto desactivado; cuando exista la
-                        página, se sustituye por un NavLink a su ruta. */}
-                    <span
-                        aria-disabled="true"
-                        title="Próximamente"
-                        className="flex h-full cursor-not-allowed items-center px-1 text-sm font-medium text-secondary opacity-60"
-                    >
-                        Biblioteca
-                    </span>
+                    {/* "Biblioteca": todas las frases (ruta protegida). */}
+                    <NavLink to={PATHS.LIBRARY} className={navLinkClass}>
+                        {({ isActive }) => (
+                            <>Biblioteca {isActive && (
+                                <span className="absolute bottom-0 left-0 h-0.5 w-full rounded-full bg-primary" />
+                            )}
+                            </>
+                        )}
+                    </NavLink>
 
                     {/* CAMBIO: eliminado "Progreso". */}
                 </nav>
