@@ -266,7 +266,7 @@ function PartDetail({ lesson, part, text }) {
                     </button>
                 )}
             </div>
-            <div className="text-text leading-relaxed">
+            <div className="text-2xl text-center m-auto font-bold leading-relaxed ">
                 {explanation || <EmptySlot className="h-16 w-full" />}
             </div>
         </section>

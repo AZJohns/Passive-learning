@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, useNavigate } from 'react-router';
-import { X, BookOpen, Layers, Languages, Settings, LogOut, Loader2 } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router';
+import { X, BookOpen, Layers, Languages, Library, Settings, LogOut, Loader2 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { PATHS } from '../routes/paths';
 import Header from './Header';
@@ -18,6 +18,7 @@ import Footer from './Footer';
 const MENU_ITEMS = [
     { label: 'Lección de hoy', icon: BookOpen, to: PATHS.DASHBOARD },
     { label: 'Desglosar frase', icon: Layers, to: PATHS.BREAKDOWN },
+    { label: 'Biblioteca', icon: Library, to: PATHS.LIBRARY },
     { label: 'Verbos', icon: Languages, to: PATHS.VERBS },
     { label: 'Configuración', icon: Settings, to: PATHS.SETTINGS },
 ];
@@ -37,6 +38,13 @@ export default function AppLayout({ children }) {
     const [menuOpen, setMenuOpen] = useState(false);
     const [loggingOut, setLoggingOut] = useState(false);
     const [error, setError] = useState('');
+
+    // Al cambiar de página (p. ej. "Ver todas" → Biblioteca) se empieza
+    // desde arriba, no a la altura en la que estaba la página anterior.
+    const { pathname } = useLocation();
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [pathname]);
 
     // Foco: al abrir va al botón de cerrar; al cerrar vuelve a la hamburguesa.
     const menuButtonRef = useRef(null);

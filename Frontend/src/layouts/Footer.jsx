@@ -22,7 +22,8 @@ export default function Footer() {
             links: [
                 // Sin sesión, "Lección de hoy" lleva a la home pública.
                 { label: "Lección de hoy", to: user ? PATHS.DASHBOARD : PATHS.HOME_PUBLIC },
-                { label: "Biblioteca", to: null },
+                // Ruta protegida: sin sesión, pide iniciar sesión y vuelve aquí.
+                { label: "Biblioteca", to: PATHS.LIBRARY },
             ],
         },
         {
