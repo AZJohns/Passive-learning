@@ -100,4 +100,45 @@ describe('Biblioteca', () => {
             expect(link).toHaveAttribute('href', '/biblioteca');
         }
     });
+
+    it('busca por frase o por traducción, sin importar tildes', async () => {
+        const user = userEvent.setup();
+        renderAt('/biblioteca');
+        const search = screen.getByRole('searchbox', { name: 'Buscar frase' });
+
+        await user.type(search, 'brothers');
+        expect(phraseList().getAllByRole('listitem')).toHaveLength(
+            verbs.filter((l) => l.sentence.toLowerCase().includes('brothers')).length,
+        );
+
+        await user.clear(search);
+        await user.type(search, 'dias');
+        const expected = verbs.filter((l) =>
+            l.sentenceTranslation.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().includes('dias'),
+        );
+        expect(expected.length).toBeGreaterThan(0);
+        expect(phraseList().getAllByRole('listitem')).toHaveLength(expected.length);
+
+        await user.clear(search);
+        await user.type(search, 'zzzz');
+        expect(screen.getByText('No hay frases que coincidan con la búsqueda.')).toBeInTheDocument();
+    });
+
+    it('filtra por nivel entre los niveles que puede ver', async () => {
+        const user = userEvent.setup();
+        renderAt('/biblioteca');
+        const group = within(screen.getByRole('group', { name: 'Nivel' }));
+        expect(group.getAllByRole('button').map((b) => b.textContent)).toEqual(['Todos', 'A1', 'A2']);
+
+        await user.click(group.getByRole('button', { name: 'A2' }));
+        expect(phraseList().getAllByRole('listitem')).toHaveLength(
+            verbs.filter((l) => l.level === 'A2').length,
+        );
+    });
+
+    it('con nivel A1 no hay filtro de nivel (solo tiene un nivel)', () => {
+        auth.user.user_metadata = { name: 'Tester', level: 'A1' };
+        renderAt('/biblioteca');
+        expect(screen.queryByRole('group', { name: 'Nivel' })).toBeNull();
+    });
 });

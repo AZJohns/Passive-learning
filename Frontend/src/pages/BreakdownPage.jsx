@@ -16,6 +16,7 @@ import { getCurrentLesson, setCurrentLesson, getSiblingLesson } from '../utils/c
 import { useSentenceAudio } from '../hooks/useSentenceAudio';
 import { useSpeech } from '../hooks/useSpeech';
 import { personForSubject, getPersonNote } from '../utils/persons';
+import { verbOrigin } from '../utils/verbOrigin';
 import { useLevelLessons } from '../hooks/useLevelLessons';
 
 // Subrayado de cada parte de la frase.
@@ -130,12 +131,6 @@ function Breakdown({ lesson, siblings }) {
                     ))}
                 </h1>
                 <p className="mt-4 text-lg text-secondary">{lesson.sentenceTranslation}</p>
-                {/* Fonética de la frase completa: une la de cada parte */}
-                {sentencePhonetic(lesson) && (
-                    <p lang="en-fonipa" className="mt-1 text-sm text-secondary">
-                        /{sentencePhonetic(lesson)}/
-                    </p>
-                )}
 
                 {/* Audio de la frase completa */}
                 <div className="mt-5 flex flex-wrap justify-center gap-2">
@@ -200,19 +195,11 @@ function Breakdown({ lesson, siblings }) {
     );
 }
 
-// Fonética de la frase: la de sus partes unidas (no se guarda dos veces).
-function sentencePhonetic(lesson) {
-    const parts = lesson.phonetics;
-    if (!parts) return '';
-    return [parts.subject, parts.verb, parts.rest].filter(Boolean).join(' ');
-}
-
 /**
  * Datos de cada parte de la frase:
  *   - Sujeto: traducción del sujeto y explicación de su persona (grammar.json).
  *   - Verbo:  significado en la frase y la regla de la lección.
  *   - Complemento: traducción y nota de la lección.
- * La fonética de cada parte viene de lesson.phonetics.
  */
 function getPartInfo(lesson, part) {
     if (part === 'subject') {
@@ -227,6 +214,8 @@ function getPartInfo(lesson, part) {
             title: `${PART_LABEL.verb} · ${lesson.tense}`,
             translation: lesson.verbMeaning,
             explanation: lesson.rule,
+            // Aclaración para principiantes: de qué verbo sale esta forma.
+            origin: verbOrigin(lesson),
         };
     }
     return {
@@ -238,8 +227,7 @@ function getPartInfo(lesson, part) {
 
 /** Tarjeta destacada con la parte de la frase elegida. */
 function PartDetail({ lesson, part, text }) {
-    const { title, translation, explanation } = getPartInfo(lesson, part);
-    const phonetic = lesson.phonetics?.[part];
+    const { title, translation, explanation, origin } = getPartInfo(lesson, part);
     const speech = useSpeech();
 
     return (
@@ -255,11 +243,6 @@ function PartDetail({ lesson, part, text }) {
                 <p className="mt-2 text-secondary">
                     = {translation || <EmptySlot className="h-5 w-40" />}
                 </p>
-                {phonetic ? (
-                    <p lang="en-fonipa" className="mt-1 text-sm text-secondary">/{phonetic}/</p>
-                ) : (
-                    <EmptySlot className="mt-2 block h-4 w-28" />
-                )}
                 {/* Audio de esta parte: voz del navegador (no hay mp3 por partes) */}
                 {speech.supported && (
                     <button
@@ -272,8 +255,15 @@ function PartDetail({ lesson, part, text }) {
                     </button>
                 )}
             </div>
-            <div className="text-2xl text-center m-auto font-bold leading-relaxed ">
-                {explanation || <EmptySlot className="h-16 w-full" />}
+            <div className="m-auto flex w-full flex-col gap-4">
+                <p className="text-center text-2xl font-bold leading-relaxed text-text">
+                    {explanation || <EmptySlot className="h-16 w-full" />}
+                </p>
+                {origin && (
+                    <p className="rounded-xl border border-conjugation/30 bg-conjugation-bg px-4 py-3 text-center text-text">
+                        {origin}
+                    </p>
+                )}
             </div>
         </section>
     );

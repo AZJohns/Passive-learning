@@ -329,14 +329,14 @@ describe('Dashboard: frase del día', () => {
         expect(phraseCard().getByText(byId(newId).sentenceTranslation)).toBeInTheDocument();
     });
 
-    it('"Sigue escuchando" muestra 3 frases distintas de la del día', () => {
+    it('"Sigue escuchando" muestra 4 frases distintas de la del día', () => {
         const today = getDailyLesson(verbs);
         renderAt('/dashboard');
         const section = screen
             .getByRole('heading', { name: 'Sigue escuchando' })
             .closest('section');
         const items = within(section).getAllByRole('listitem');
-        expect(items).toHaveLength(3);
+        expect(items).toHaveLength(4);
         for (const item of items) {
             expect(item).not.toHaveTextContent(today.sentence);
         }
@@ -389,6 +389,19 @@ describe('Dashboard: frase del día', () => {
         ).toBeInTheDocument();
         vi.unstubAllGlobals();
     });
+
+    it('pulsar 0.75× otra vez vuelve a velocidad normal (en móvil solo se ve 0.75×)', async () => {
+        renderAt('/dashboard');
+        const user = userEvent.setup();
+        const slow = screen.getByRole('button', { name: '0.75×' });
+
+        await user.click(slow);
+        expect(slow).toHaveAttribute('aria-pressed', 'true');
+
+        await user.click(slow);
+        expect(slow).toHaveAttribute('aria-pressed', 'false');
+        expect(screen.getByRole('button', { name: '1×' })).toHaveAttribute('aria-pressed', 'true');
+    });
 });
 
 describe('Página de desglose', () => {
@@ -405,8 +418,10 @@ describe('Página de desglose', () => {
         expect(screen.getByText(lesson.tenseTranslation)).toBeInTheDocument();
         expect(screen.getByText(lesson.rule)).toBeInTheDocument();
         expect(screen.getByText('Verbo regular.')).toBeInTheDocument();
-        // Fonética de la frase completa (unión de sus partes).
-        expect(screen.getByText('/hiː hæz ˈfɪnɪʃt hɪz ˈhəʊmwɜːk/')).toBeInTheDocument();
+        // Sin la fonética de la frase completa (John no quiere verla).
+        expect(screen.queryByText('/hiː hæz ˈfɪnɪʃt hɪz ˈhəʊmwɜːk/')).toBeNull();
+        // Ninguna fonética a la vista.
+        expect(screen.queryByText(/^\/.*\/$/)).toBeNull();
         // Formas del verbo (verbForms.json) y estructura del tiempo (grammar.json).
         expect(screen.getByText('finished')).toBeInTheDocument();
         expect(screen.getByText('finishing')).toBeInTheDocument();
@@ -465,7 +480,13 @@ describe('Página de desglose', () => {
         // Por defecto, el verbo con su significado, fonética y regla.
         expect(detail().getByText('Verbo · Present Perfect')).toBeInTheDocument();
         expect(detail().getByText(/ha terminado/)).toBeInTheDocument();
-        expect(detail().getByText('/hæz ˈfɪnɪʃt/')).toBeInTheDocument();
+        // Sin fonética, y con la aclaración de qué verbo es en una caja aparte.
+        expect(detail().queryByText('/hæz ˈfɪnɪʃt/')).toBeNull();
+        expect(
+            detail().getByText(
+                '«has finished» es el verbo «to finish» conjugado en Present Perfect con He / She / It. Es el mismo verbo, solo cambia su forma.',
+            ),
+        ).toBeInTheDocument();
 
         const user = userEvent.setup();
         await user.click(screen.getByRole('button', { name: 'Sujeto: He' }));
@@ -576,10 +597,10 @@ describe('Navegación del Header', () => {
 
         await userEvent.setup().click(avatar);
 
-        // /configuracion abre la sección Perfil.
-        expect(currentPath()).toBe('/configuracion/perfil');
+        // /configuracion abre la lista de ajustes.
+        expect(currentPath()).toBe('/configuracion');
         expect(screen.getByRole('heading', { level: 1, name: 'Configuración' })).toBeInTheDocument();
-        expect(screen.getByRole('heading', { name: 'Perfil' })).toBeInTheDocument();
+        expect(screen.getByRole('list', { name: 'Ajustes' })).toBeInTheDocument();
     });
 
     it('sin nombre registrado, el avatar usa la inicial del email', () => {

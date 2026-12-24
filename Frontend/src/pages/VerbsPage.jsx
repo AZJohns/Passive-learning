@@ -1,12 +1,13 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
-import { Search } from 'lucide-react';
+import { ChevronRight, Search } from 'lucide-react';
 import AppLayout from '../layouts/AppLayout';
 import EmptySlot from '../components/breakdown/EmptySlot';
 import { PATHS } from '../routes/paths';
 import { VERB_FORMS } from '../utils/verbForms';
 import { buildVerbTable, filterVerbs } from '../utils/buildVerbTable';
 import verbs from '../data/verbs.json';
+import VerbSheet from '../components/verbs/VerbSheet';
 
 const FILTERS = [
     { value: 'all', label: 'Todos' },
@@ -21,11 +22,27 @@ const FILTERS = [
  * los de verbs.json. Columnas como en la hoja: nº, verbo, pasado simple,
  * participio y traducción, más un enlace al desglose si el verbo tiene
  * alguna frase. Se puede buscar y filtrar por regulares / irregulares.
+ *
+ * En móvil la tabla se cambia por una lista (verbo y traducción, pasado ·
+ * participio); al tocar un verbo se abre su ficha en un panel inferior.
  */
 export default function VerbsPage() {
     const rows = useMemo(() => buildVerbTable(VERB_FORMS, verbs), []);
     const [query, setQuery] = useState('');
     const [type, setType] = useState('all');
+    const [openVerb, setOpenVerb] = useState(null);
+
+    // Frases de cada verbo (por su forma base), para la ficha del verbo.
+    const lessonsByVerb = useMemo(() => {
+        const map = new Map();
+        for (const lesson of verbs) {
+            const key = String(lesson.baseVerb ?? '').toLowerCase();
+            if (!key) continue;
+            if (!map.has(key)) map.set(key, []);
+            map.get(key).push(lesson);
+        }
+        return map;
+    }, []);
 
     const visible = filterVerbs(rows, { query, type });
     const irregularCount = rows.filter((row) => row.irregular).length;
@@ -71,8 +88,43 @@ export default function VerbsPage() {
                     </div>
                 </div>
 
-                {/* Tabla */}
-                <div className="mt-6 overflow-x-auto rounded-2xl border border-border-subtle bg-surface shadow-widget">
+                {/* Móvil: lista; al tocar un verbo se abre su ficha */}
+                {visible.length > 0 && (
+                    <ul
+                        aria-label="Lista de verbos"
+                        className="mt-6 divide-y divide-border-subtle overflow-hidden rounded-2xl border border-border-subtle bg-surface shadow-widget md:hidden"
+                    >
+                        {visible.map((row) => (
+                            <li key={row.verb}>
+                                <button
+                                    type="button"
+                                    onClick={() => setOpenVerb(row)}
+                                    aria-label={`Ver ficha de ${row.verb}`}
+                                    className="flex w-full items-center gap-3 px-4 py-3 text-left hover:bg-bg cursor-pointer"
+                                >
+                                    <span className="min-w-0 flex-1">
+                                        <span lang="en" className="block font-bold text-text">
+                                            {row.verb}
+                                            {!row.irregular && (
+                                                <span className="ml-2 rounded-full bg-verb-bg px-2 py-0.5 align-middle text-[10px] font-semibold uppercase tracking-wider text-verb">
+                                                    Regular
+                                                </span>
+                                            )}
+                                        </span>
+                                        <span className="block truncate text-sm text-secondary">{row.translation}</span>
+                                    </span>
+                                    <span lang="en" className="shrink-0 text-right text-sm text-secondary">
+                                        {row.past && row.participle ? `${row.past} · ${row.participle}` : ''}
+                                    </span>
+                                    <ChevronRight aria-hidden="true" className="h-4 w-4 shrink-0 text-secondary" />
+                                </button>
+                            </li>
+                        ))}
+                    </ul>
+                )}
+
+                {/* Tabla (tablet y escritorio) */}
+                <div className="mt-6 hidden overflow-x-auto rounded-2xl border border-border-subtle bg-surface shadow-widget md:block">
                     <table className="w-full min-w-[640px] text-sm">
                         <caption className="sr-only">Lista de verbos</caption>
                         <thead>
@@ -124,13 +176,20 @@ export default function VerbsPage() {
                             ))}
                         </tbody>
                     </table>
-                    {visible.length === 0 && (
-                        <p className="px-4 py-8 text-center text-secondary">
-                            No hay verbos que coincidan con la búsqueda.
-                        </p>
-                    )}
                 </div>
+                {visible.length === 0 && (
+                    <p className="mt-6 rounded-2xl border border-border-subtle bg-surface px-4 py-8 text-center text-secondary">
+                        No hay verbos que coincidan con la búsqueda.
+                    </p>
+                )}
             </div>
+            {openVerb && (
+                <VerbSheet
+                    row={openVerb}
+                    lessons={lessonsByVerb.get(openVerb.verb.toLowerCase()) ?? []}
+                    onClose={() => setOpenVerb(null)}
+                />
+            )}
         </AppLayout>
     );
 }

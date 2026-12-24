@@ -39,7 +39,7 @@ export function buildVerbTable(verbList, lessons) {
 }
 
 // Búsqueda sin distinguir mayúsculas ni tildes.
-const normalize = (text) =>
+export const normalize = (text) =>
     String(text ?? '')
         .toLowerCase()
         .normalize('NFD')

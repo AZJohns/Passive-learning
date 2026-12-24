@@ -92,13 +92,28 @@ describe('Configuración', () => {
         expect(location()).toBe('/login');
     });
 
-    it('/configuracion y una sección inexistente abren Perfil', () => {
+    it('una sección inexistente vuelve a la lista de ajustes', () => {
         renderAt('/configuracion/no-existe');
-        expect(location()).toBe('/configuracion/perfil');
+        expect(location()).toBe('/configuracion');
     });
 
-    it('tiene las cinco secciones en su menú', async () => {
+    it('/configuracion lista los cinco ajustes con su valor actual', async () => {
+        auth.user.user_metadata = { ...auth.user.user_metadata, name: 'Ana', level: 'A2' };
         renderAt('/configuracion');
+        const list = within(screen.getByRole('list', { name: 'Ajustes' }));
+        expect(list.getAllByRole('link')).toHaveLength(5);
+        expect(list.getByRole('link', { name: /Perfil\s*Ana/ })).toBeInTheDocument();
+        expect(list.getByRole('link', { name: /Nivel de inglés\s*A2 · / })).toBeInTheDocument();
+        expect(list.getByRole('link', { name: new RegExp(`Correo electrónico\\s*${auth.user.email}`) })).toBeInTheDocument();
+        expect(list.getByRole('link', { name: /Notificaciones/ })).toBeInTheDocument();
+
+        await userEvent.setup().click(list.getByRole('link', { name: /Contraseña/ }));
+        expect(location()).toBe('/configuracion/contrasena');
+        expect(screen.getByRole('link', { name: 'Ajustes' })).toHaveAttribute('href', '/configuracion');
+    });
+
+    it('dentro de un ajuste, el menú lleva a las cinco secciones', async () => {
+        renderAt('/configuracion/perfil');
         const nav = within(screen.getByRole('navigation', { name: 'Secciones de configuración' }));
         for (const label of ['Perfil', 'Nivel de inglés', 'Correo electrónico', 'Contraseña', 'Notificaciones']) {
             expect(nav.getByRole('link', { name: label })).toBeInTheDocument();

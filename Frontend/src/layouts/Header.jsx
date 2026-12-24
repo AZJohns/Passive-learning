@@ -65,9 +65,8 @@ export default function Header({ onMenuClick, menuOpen = false, menuButtonRef })
                 izquierda (pl-14) para que no tape el logo; desde xl hay
                 margen de sobra y el logo vuelve a su posición normal. */}
             <div
-                className={`mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 ${
-                    onMenuClick ? 'pl-14 sm:pl-14 xl:pl-6' : ''
-                }`}
+                className={`mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6 ${onMenuClick ? 'pl-14 sm:pl-14 xl:pl-6' : ''
+                    }`}
             >
 
                 {/* Logo */}
@@ -105,6 +104,15 @@ export default function Header({ onMenuClick, menuOpen = false, menuButtonRef })
                             </>
                         )}
                     </NavLink>
+                    <NavLink to={PATHS.VERBS} className={navLinkClass}>
+                        {({ isActive }) => (
+                            <>Verbos {isActive && (
+                                <span className="absolute bottom-0 left-0 h-0.5 w-full rounded-full bg-primary" />
+                            )}
+                            </>
+                        )}
+                    </NavLink>
+
 
                     {/* CAMBIO: eliminado "Progreso". */}
                 </nav>
@@ -117,13 +125,13 @@ export default function Header({ onMenuClick, menuOpen = false, menuButtonRef })
                     {user ? (
                         <>
                             {!onMenuClick && (
-                            <button
-                                type="button"
-                                onClick={handleLogout}
-                                className=" rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-hover active:bg-primary-active cursor-pointer "
-                            >
-                                Cerrar sesión
-                            </button>
+                                <button
+                                    type="button"
+                                    onClick={handleLogout}
+                                    className=" rounded-md bg-primary px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-primary-hover active:bg-primary-active cursor-pointer "
+                                >
+                                    Cerrar sesión
+                                </button>
                             )}
                             <NavLink
                                 to={PATHS.SETTINGS}
