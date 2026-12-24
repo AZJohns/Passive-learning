@@ -116,6 +116,53 @@ export function AuthProvider({ children }) {
     }, []);
 
     
+    /**
+     * Ajustes de la cuenta (página Configuración).
+     * Todas lanzan el error de Supabase para que la página muestre su mensaje.
+     */
+
+    // Datos del perfil en user_metadata: nombre, nivel, notificaciones...
+    // Solo cambia las claves que se pasan; el resto se mantiene.
+    const updateProfile = useCallback(async (changes) => {
+        const { data, error } = await supabase.auth.updateUser({ data: changes });
+        if (error) throw error;
+        setUser(data.user);
+        return data.user;
+    }, []);
+
+    // Cambio de correo: Supabase envía un enlace de confirmación y el correo
+    // no cambia hasta que se pulsa (con "Secure email change", a los dos).
+    const updateEmail = useCallback(async (email) => {
+        const { data, error } = await supabase.auth.updateUser(
+            { email },
+            { emailRedirectTo: `${window.location.origin}/configuracion/correo` },
+        );
+        if (error) throw error;
+        return data.user;
+    }, []);
+
+    // Cambio de contraseña. Primero se comprueba la actual iniciando sesión
+    // con ella: así nadie puede cambiarla desde una sesión abierta ajena, y
+    // la sesión cuenta como reciente para "Secure password change".
+    const changePassword = useCallback(async ({ currentPassword, newPassword }) => {
+        const { data: current } = await supabase.auth.getUser();
+        const email = current?.user?.email;
+        if (!email) throw new Error('No hay sesión iniciada.');
+
+        const { error: signInError } = await supabase.auth.signInWithPassword({
+            email,
+            password: currentPassword,
+        });
+        if (signInError) {
+            throw new Error('La contraseña actual no es correcta.');
+        }
+
+        const { data, error } = await supabase.auth.updateUser({ password: newPassword });
+        if (error) throw error;
+        setUser(data.user);
+        return data.user;
+    }, []);
+
     const refreshUser = useCallback(async () => {
         const { data, error } = await supabase.auth.getUser();
 
@@ -136,8 +183,21 @@ export function AuthProvider({ children }) {
             register,
             logout,
             refreshUser,
+            updateProfile,
+            updateEmail,
+            changePassword,
         }),
-        [user, loading, login, register, logout, refreshUser],
+        [
+            user,
+            loading,
+            login,
+            register,
+            logout,
+            refreshUser,
+            updateProfile,
+            updateEmail,
+            changePassword,
+        ],
     );
 
     return (

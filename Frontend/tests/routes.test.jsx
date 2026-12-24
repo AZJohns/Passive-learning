@@ -576,10 +576,10 @@ describe('Navegación del Header', () => {
 
         await userEvent.setup().click(avatar);
 
-        expect(currentPath()).toBe('/configuracion');
-        expect(
-            screen.getByRole('heading', { name: 'Configuración del perfil' }),
-        ).toBeInTheDocument();
+        // /configuracion abre la sección Perfil.
+        expect(currentPath()).toBe('/configuracion/perfil');
+        expect(screen.getByRole('heading', { level: 1, name: 'Configuración' })).toBeInTheDocument();
+        expect(screen.getByRole('heading', { name: 'Perfil' })).toBeInTheDocument();
     });
 
     it('sin nombre registrado, el avatar usa la inicial del email', () => {

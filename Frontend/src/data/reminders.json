@@ -1,0 +1,34 @@
+{
+  "dailyPhrase": {
+    "title": "Tienes una frase nueva",
+    "text": "Cada día hay una frase nueva para escuchar. Dedícale un minuto y repítela en voz alta.",
+    "action": { "label": "Escuchar la frase del día", "to": "/dashboard" }
+  },
+  "tips": [
+    {
+      "title": "Desglosa la frase",
+      "text": "Toca cada parte de la frase para ver su traducción, su pronunciación y por qué se dice así.",
+      "action": { "label": "Ir al desglose", "to": "/desglose" }
+    },
+    {
+      "title": "Repasa con la Biblioteca",
+      "text": "Escuchar frases de días anteriores ayuda a que se te queden. Están todas en la Biblioteca.",
+      "action": { "label": "Abrir la Biblioteca", "to": "/biblioteca" }
+    },
+    {
+      "title": "Los verbos irregulares",
+      "text": "En Verbos tienes el pasado y el participio de más de cien verbos. Repasa dos o tres cada día.",
+      "action": { "label": "Ver los verbos", "to": "/verbos" }
+    },
+    {
+      "title": "Escucha más despacio",
+      "text": "Si una frase va muy rápida, pon la velocidad a 0.75× y escúchala otra vez.",
+      "action": { "label": "Escuchar la frase del día", "to": "/dashboard" }
+    },
+    {
+      "title": "Ajusta tu nivel",
+      "text": "Si las frases te parecen muy fáciles o muy difíciles, cambia tu nivel de inglés.",
+      "action": { "label": "Cambiar nivel", "to": "/configuracion/nivel" }
+    }
+  ]
+}

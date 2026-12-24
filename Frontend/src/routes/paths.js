@@ -26,9 +26,11 @@ export const PATHS = {
     VERBS: '/verbos',
     // Todas las frases, cada una con su botón de desglose.
     LIBRARY: '/biblioteca',
-    // Configuración del perfil (a ella lleva el avatar del header).
-    // PROVISIONAL: por ahora es una página vacía.
+    // Configuración de la cuenta (a ella lleva el avatar del header).
+    // /configuracion abre la primera sección; cada sección tiene su URL.
     SETTINGS: '/configuracion',
+    SETTINGS_SECTION: '/configuracion/:seccion',
+    SETTINGS_LEVEL: '/configuracion/nivel',
 
     // --- Páginas legales (libres) ---
     LEGAL_TERMS: '/legal/terminos',

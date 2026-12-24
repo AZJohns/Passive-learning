@@ -1,12 +1,15 @@
 import AppLayout from '../layouts/AppLayout';
 import PhraseCard from '../components/phrases/PhraseCard';
 import { useSentenceAudio } from '../hooks/useSentenceAudio';
-import verbs from '../data/verbs.json';
+import { useLevelLessons } from '../hooks/useLevelLessons';
+import { ALL_LEVELS } from '../data/englishLevels';
+import { PATHS } from '../routes/paths';
+import { Link } from 'react-router';
 
 /**
  * Página "Biblioteca" (ruta protegida /biblioteca).
  *
- * Lista todas las frases de verbs.json con la misma tarjeta que
+ * Lista las frases de su nivel de inglés (su nivel y los anteriores) con la misma tarjeta que
  * "Sigue escuchando": play, frase, traducción, tiempo verbal y un botón
  * "Desglosar" que abre el desglose de esa frase.
  * Se llega desde "Biblioteca" (header, panel lateral y footer) y desde
@@ -14,6 +17,7 @@ import verbs from '../data/verbs.json';
  */
 export default function LibraryPage() {
     const audio = useSentenceAudio();
+    const { lessons: verbs, level } = useLevelLessons();
 
     return (
         <AppLayout>
@@ -23,7 +27,14 @@ export default function LibraryPage() {
                 </h1>
                 <p className="mt-2 text-secondary">
                     {verbs.length === 1 ? '1 frase' : `${verbs.length} frases`} para escuchar y
-                    desglosar.
+                    desglosar
+                    {level && level !== ALL_LEVELS.value ? ` hasta tu nivel (${level}). ` : ' de todos los niveles. '}
+                    <Link
+                        to={PATHS.SETTINGS_LEVEL}
+                        className="font-medium text-primary underline underline-offset-4 hover:text-primary-hover"
+                    >
+                        Cambiar nivel
+                    </Link>
                 </p>
 
                 {verbs.length > 0 ? (

@@ -62,6 +62,7 @@ function App() {
           <Route path={PATHS.LIBRARY} element={<LibraryPage />} />
           {/* Configuración del perfil (avatar del header). Provisional. */}
           <Route path={PATHS.SETTINGS} element={<SettingsPage />} />
+          <Route path={PATHS.SETTINGS_SECTION} element={<SettingsPage />} />
         </Route>
 
         {/* Cualquier otra URL: 404 (libre). */}

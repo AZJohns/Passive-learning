@@ -48,7 +48,9 @@ describe('Biblioteca', () => {
     it('lista todas las frases de verbs.json', () => {
         renderAt('/biblioteca');
         expect(screen.getByRole('heading', { level: 1, name: 'Biblioteca' })).toBeInTheDocument();
-        expect(screen.getByText(`${verbs.length} frases para escuchar y desglosar.`)).toBeInTheDocument();
+        expect(
+            screen.getByText(new RegExp(`^${verbs.length} frases para escuchar y desglosar`)),
+        ).toBeInTheDocument();
         expect(phraseList().getAllByRole('listitem')).toHaveLength(verbs.length);
         for (const lesson of verbs) {
             expect(phraseList().getByText(lesson.sentence)).toBeInTheDocument();

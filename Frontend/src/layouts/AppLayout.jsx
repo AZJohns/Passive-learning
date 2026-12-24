@@ -5,6 +5,7 @@ import { useAuth } from '../context/AuthContext';
 import { PATHS } from '../routes/paths';
 import Header from './Header';
 import Footer from './Footer';
+import ReminderPopup from '../components/notifications/ReminderPopup';
 
 /**
  * Entradas del panel lateral.
@@ -106,6 +107,9 @@ export default function AppLayout({ children }) {
             </main>
 
             <Footer />
+
+            {/* Recordatorios del día (Configuración → Notificaciones) */}
+            <ReminderPopup />
 
             {/* Fondo oscuro detrás del panel; al pulsarlo se cierra el menú */}
             <div

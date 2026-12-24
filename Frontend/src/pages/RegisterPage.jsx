@@ -15,8 +15,7 @@ import {
     CheckCircle2,
 } from 'lucide-react';
 
-const MIN_PASSWORD_LENGTH = 8;
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+import { MIN_PASSWORD_LENGTH, isValidEmail } from '../utils/validation';
 
 export default function RegisterPage() {
     // CAMBIO: register() crea la cuenta en Supabase Auth.
@@ -52,7 +51,7 @@ export default function RegisterPage() {
             return 'Introduce tu nombre.';
         }
 
-        if (!EMAIL_PATTERN.test(form.email.trim())) {
+        if (!isValidEmail(form.email)) {
             return 'Introduce un correo electrónico válido.';
         }
 
@@ -265,7 +264,7 @@ export default function RegisterPage() {
                                 </div>
 
                                 <p className="text-xs text-slate-400">
-                                    Lo usaremos para elegir tus frases.
+                                    Lo usaremos para elegir tus frases. Puedes cambiarlo después en Configuración.
                                 </p>
                             </div>
 
