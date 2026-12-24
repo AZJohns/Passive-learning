@@ -9,10 +9,10 @@ import { getUserName, getGreeting } from '../utils/userProfile';
 import { getDailyLessonIndex } from '../utils/getDailyLesson';
 import { getRandomLesson } from '../utils/getRandomLesson';
 import { getCurrentLesson, setCurrentLesson } from '../utils/currentPhrase';
-import verbs from '../data/verbs.json';
+import { useLevelLessons } from '../hooks/useLevelLessons';
 
 // Cuántas frases se muestran en "Sigue escuchando".
-const CONTINUE_COUNT = 3;
+const CONTINUE_COUNT = 4;
 
 /**
  * Página principal tras el login (ruta protegida /dashboard).
@@ -27,12 +27,14 @@ const CONTINUE_COUNT = 3;
  * El desglose completo de la frase (lo que antes era el dashboard) está en
  * /desglose, al que se llega con "Desglosar la frase".
  *
- * PRÓXIMO PASO: elegir las frases según user.user_metadata.level.
+ * Las frases son las del nivel de inglés del usuario (hooks/useLevelLessons):
+ * su nivel y los anteriores. Se cambia en Configuración → Nivel de inglés.
  */
 export default function DashboardPage() {
     const { user } = useAuth();
     const audio = useSentenceAudio();
     const { isFavorite, toggleFavorite } = useFavorites();
+    const { lessons: verbs } = useLevelLessons();
 
     // Frase que se muestra: la del día, o la elegida hoy con "Frase aleatoria".
     const [today, setToday] = useState(() => getCurrentLesson(verbs));
@@ -57,7 +59,7 @@ export default function DashboardPage() {
             following.push(verbs[(index + step) % verbs.length]);
         }
         return following;
-    }, []);
+    }, [verbs]);
 
     const name = getUserName(user);
 

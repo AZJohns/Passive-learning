@@ -16,7 +16,7 @@ import { getCurrentLesson, setCurrentLesson, getSiblingLesson } from '../utils/c
 import { useSentenceAudio } from '../hooks/useSentenceAudio';
 import { useSpeech } from '../hooks/useSpeech';
 import { personForSubject, getPersonNote } from '../utils/persons';
-import verbs from '../data/verbs.json';
+import { useLevelLessons } from '../hooks/useLevelLessons';
 
 // Subrayado de cada parte de la frase.
 const PART_UNDERLINE = {
@@ -44,15 +44,21 @@ const PART_LABEL = { subject: 'Sujeto', verb: 'Verbo', rest: 'Complemento' };
  */
 export default function BreakdownPage() {
     const [searchParams] = useSearchParams();
+    const { lessons, allLessons } = useLevelLessons();
     const requestedId = Number(searchParams.get('frase'));
+    // Con ?frase= se abre cualquier frase (también desde Verbos); sin él, la
+    // frase actual de su nivel.
     const lesson =
-        verbs.find((item) => item.id === requestedId) ?? getCurrentLesson(verbs);
+        allLessons.find((item) => item.id === requestedId) ?? getCurrentLesson(lessons);
+    // Anterior / siguiente recorren las frases de su nivel; si la frase
+    // abierta es de otro nivel, recorren todas.
+    const siblings = lessons.some((item) => item.id === lesson?.id) ? lessons : allLessons;
 
     // key: al cambiar de frase se reinicia la parte seleccionada.
     return (
         <AppLayout>
             {lesson ? (
-                <Breakdown key={lesson.id} lesson={lesson} />
+                <Breakdown key={lesson.id} lesson={lesson} siblings={siblings} />
             ) : (
                 <p className="p-10 text-center text-secondary">No hay frases disponibles.</p>
             )}
@@ -60,7 +66,7 @@ export default function BreakdownPage() {
     );
 }
 
-function Breakdown({ lesson }) {
+function Breakdown({ lesson, siblings }) {
     const navigate = useNavigate();
     const audio = useSentenceAudio();
     const segments = splitSentence(lesson);
@@ -71,7 +77,7 @@ function Breakdown({ lesson }) {
     // Frase anterior / siguiente: también pasa a ser la frase actual, para
     // que el dashboard muestre la misma.
     const goTo = (step) => {
-        const target = getSiblingLesson(verbs, lesson.id, step);
+        const target = getSiblingLesson(siblings, lesson.id, step);
         if (!target) return;
         setCurrentLesson(target.id);
         navigate(`${PATHS.BREAKDOWN}?frase=${target.id}`);
