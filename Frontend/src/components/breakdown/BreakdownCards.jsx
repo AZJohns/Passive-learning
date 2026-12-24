@@ -27,23 +27,31 @@ const cardClass =
 // Valor o, si no hay dato, hueco vacío.
 const valueOrSlot = (value, slotClass) => value || <EmptySlot className={slotClass} />;
 
-/** VERBO: infinitivo, traducción y formas (base, pasado, gerundio). */
+/**
+ * VERBO: la forma que aparece en la frase, el verbo del que viene
+ * (infinitivo) con su traducción, y sus otras formas.
+ */
 export function VerbCard({ lesson }) {
     const forms = getVerbForms(lesson.baseVerb);
     const items = [
-        ['Base', lesson.baseVerb],
+        ['Infinitivo (forma base)', lesson.baseVerb],
         ['Pasado', forms?.past],
-        ['Gerundio', forms?.gerund],
+        ['Gerundio (-ing)', forms?.gerund],
     ];
     return (
         <section className={cardClass}>
             <CardTitle color="text-conjugation">Verbo</CardTitle>
-            <p className="text-2xl font-bold text-text">
-                to {lesson.baseVerb}{' '}
-                <span className="text-base font-normal text-secondary">
-                    · {lesson.verbTranslation}
-                </span>
-            </p>
+            <div className="space-y-1">
+                <p className="text-xs text-secondary">En la frase</p>
+                <p lang="en" className="text-xl font-bold text-conjugation">{lesson.conjugation}</p>
+                <p className="pt-2 text-xs text-secondary">Viene del verbo</p>
+                <p className="text-2xl font-bold text-text">
+                    to {lesson.baseVerb}{' '}
+                    <span className="text-base font-normal text-secondary">
+                        · {lesson.verbTranslation}
+                    </span>
+                </p>
+            </div>
             <dl className="divide-y divide-border-subtle rounded-lg bg-bg px-3">
                 {items.map(([label, value]) => (
                     <div key={label} className="flex items-baseline justify-between gap-3 py-2">

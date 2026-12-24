@@ -154,3 +154,35 @@ describe('Página /verbos', () => {
         expect(screen.queryByRole('link', { name: 'Ver frase con Forbid' })).toBeNull();
     });
 });
+
+describe('Página Verbos en móvil', () => {
+    it('la lista abre la ficha del verbo con sus formas y frases', async () => {
+        const user = userEvent.setup();
+        renderAt('/verbos');
+        const list = within(screen.getByRole('list', { name: 'Lista de verbos' }));
+        await user.click(list.getByRole('button', { name: 'Ver ficha de Go' }));
+
+        const sheet = within(screen.getByRole('dialog', { name: 'Go' }));
+        expect(sheet.getByText('Went')).toBeInTheDocument();
+        expect(sheet.getByText('Gone')).toBeInTheDocument();
+        const goLessons = verbs.filter((l) => l.baseVerb.toLowerCase() === 'go');
+        for (const lesson of goLessons) {
+            expect(sheet.getByText(lesson.sentence)).toBeInTheDocument();
+        }
+        await user.click(sheet.getByRole('link', { name: 'Ver frase desglosada' }));
+        expect(screen.getByTestId('location')).toHaveTextContent(`/desglose?frase=${goLessons[0].id}`);
+    });
+
+    it('un verbo sin frases no muestra frases ni "Ver frase desglosada"; se cierra con la X', async () => {
+        const user = userEvent.setup();
+        renderAt('/verbos');
+        const list = within(screen.getByRole('list', { name: 'Lista de verbos' }));
+        await user.click(list.getByRole('button', { name: 'Ver ficha de Swim' }));
+
+        const sheet = within(screen.getByRole('dialog', { name: 'Swim' }));
+        expect(sheet.queryByText('Frases con este verbo')).toBeNull();
+        expect(sheet.queryByRole('link', { name: 'Ver frase desglosada' })).toBeNull();
+        await user.click(sheet.getByRole('button', { name: 'Cerrar' }));
+        expect(screen.queryByRole('dialog')).toBeNull();
+    });
+});
