@@ -1,5 +1,5 @@
 import { ENGLISH_LEVEL_VALUES } from '../data/englishLevels';
-import { normalize } from './buildVerbTable';
+import { matchesQuery } from './textSearch';
 
 /**
  * Búsqueda y filtro de la Biblioteca.
@@ -9,13 +9,9 @@ import { normalize } from './buildVerbTable';
  * - level: 'all' o un nivel (A1, A2…) para ver solo las frases de ese nivel.
  */
 export function filterLessons(lessons, { query = '', level = 'all' } = {}) {
-    const needle = normalize(query.trim());
     return lessons.filter((lesson) => {
         if (level !== 'all' && lesson.level !== level) return false;
-        if (!needle) return true;
-        return [lesson.sentence, lesson.sentenceTranslation].some((text) =>
-            normalize(text).includes(needle),
-        );
+        return matchesQuery(query, [lesson.sentence, lesson.sentenceTranslation]);
     });
 }
 

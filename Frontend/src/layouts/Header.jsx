@@ -162,21 +162,6 @@ export default function Header({ onMenuClick, menuOpen = false, menuButtonRef })
                 </div>
 
             </div>
-            {/* <section className="text-center max-w-xl mx-auto mb-10 md:mb-12">
-                <div className="inline-flex items-center gap-space-xs px-3 py-1 rounded-full bg-surface-container text-on-surface-variant mb-3 shadow-sm">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"></span>
-                    <span className="font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant">Lección de hoy · 24 de Octubre</span>
-                </div>
-                <h1 className="font-headline-lg text-headline-lg tracking-tight text-on-surface mb-2">Inmersión Diaria Asistida</h1>
-                <p className="font-body-base text-body-base text-secondary max-w-md mx-auto">
-                    Aprende mediante exposición natural y contextual, asimilando patrones sin memorización forzada.
-                </p>
-            </section> */}
         </header>
-
-
-
-
-
     );
 }

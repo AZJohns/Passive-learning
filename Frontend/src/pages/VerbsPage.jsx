@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link } from 'react-router';
-import { ChevronRight, Search } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import AppLayout from '../layouts/AppLayout';
 import EmptySlot from '../components/breakdown/EmptySlot';
 import { PATHS } from '../routes/paths';
@@ -8,6 +8,7 @@ import { VERB_FORMS } from '../utils/verbForms';
 import { buildVerbTable, filterVerbs } from '../utils/buildVerbTable';
 import verbs from '../data/verbs.json';
 import VerbSheet from '../components/verbs/VerbSheet';
+import SearchFilterBar from '../components/ui/SearchFilterBar';
 
 const FILTERS = [
     { value: 'all', label: 'Todos' },
@@ -57,35 +58,17 @@ export default function VerbsPage() {
                 </p>
 
                 {/* Buscador y filtro */}
-                <div className="mt-8 flex flex-wrap items-center gap-3">
-                    <label className="relative min-w-60 flex-1">
-                        <span className="sr-only">Buscar verbo</span>
-                        <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-secondary" />
-                        <input
-                            type="search"
-                            value={query}
-                            onChange={(event) => setQuery(event.target.value)}
-                            placeholder="Buscar verbo, forma o traducción"
-                            className="w-full rounded-xl border border-border-subtle bg-surface py-2.5 pl-10 pr-4 text-sm text-text placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-primary"
-                        />
-                    </label>
-                    <div role="group" aria-label="Tipo de verbo" className="flex gap-2">
-                        {FILTERS.map((filter) => (
-                            <button
-                                key={filter.value}
-                                type="button"
-                                onClick={() => setType(filter.value)}
-                                aria-pressed={type === filter.value}
-                                className={`rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors cursor-pointer ${
-                                    type === filter.value
-                                        ? 'border-primary bg-tense-bg text-primary'
-                                        : 'border-border-subtle bg-surface text-secondary hover:text-text'
-                                }`}
-                            >
-                                {filter.label}
-                            </button>
-                        ))}
-                    </div>
+                <div className="mt-8">
+                    <SearchFilterBar
+                        label="Buscar verbo"
+                        placeholder="Buscar verbo, forma o traducción"
+                        query={query}
+                        onQueryChange={setQuery}
+                        filterLabel="Tipo de verbo"
+                        filters={FILTERS}
+                        filter={type}
+                        onFilterChange={setType}
+                    />
                 </div>
 
                 {/* Móvil: lista; al tocar un verbo se abre su ficha */}

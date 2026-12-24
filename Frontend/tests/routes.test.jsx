@@ -25,11 +25,7 @@ vi.mock('../src/context/AuthContext', () => ({
     AuthProvider: ({ children }) => children,
 }));
 
-// Las páginas de lección cargan audio y datos que no interesan aquí;
-// las sustituimos por marcadores simples.
-vi.mock('../src/components/LessonCard', () => ({
-    default: () => <h1>Página Lesson protegida</h1>,
-}));
+// La home pública no interesa aquí; la sustituimos por un marcador simple.
 vi.mock('../src/pages/HomePublic', () => ({
     default: () => <h1>Home pública</h1>,
 }));
@@ -123,7 +119,7 @@ describe('Rutas solo para invitados', () => {
 });
 
 describe('Rutas protegidas', () => {
-    it.each(['/dashboard', '/home', '/lesson', '/desglose', '/configuracion'])(
+    it.each(['/dashboard', '/home', '/verbos', '/desglose', '/configuracion'])(
         '%s redirige a /login sin sesión',
         (path) => {
             renderAt(path);
@@ -158,12 +154,6 @@ describe('Rutas protegidas', () => {
         renderAt('/home');
         expect(currentPath()).toBe('/dashboard');
     });
-
-    it('/lesson se ve con sesión', () => {
-        auth.user = fakeUser;
-        renderAt('/lesson');
-        expect(screen.getByText('Página Lesson protegida')).toBeInTheDocument();
-    });
 });
 
 describe('Flujo de login y logout', () => {
@@ -186,12 +176,12 @@ describe('Flujo de login y logout', () => {
 
     it('tras el login vuelve a la ruta protegida que se intentaba abrir', async () => {
         auth.login.mockResolvedValue(fakeUser);
-        renderAt('/lesson'); // sin sesión: redirige a /login guardando "from"
+        renderAt('/verbos'); // sin sesión: redirige a /login guardando "from"
         expect(currentPath()).toBe('/login');
 
         await fillLoginAndSubmit();
 
-        expect(currentPath()).toBe('/lesson');
+        expect(currentPath()).toBe('/verbos');
     });
 
     it('muestra el error de Supabase si las credenciales fallan', async () => {
