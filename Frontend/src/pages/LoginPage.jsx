@@ -65,14 +65,12 @@ export default function LoginPage() {
                             </div>
                             <span className="text-xl font-bold text-slate-800">
                                 Passive-Learning
-                                {/* <span className="text-blue-600">Admin</span> */}
                             </span>
                         </div>
 
                         {/* Heading */}
                         <div className="mb-7">
                             <h1 className="text-2xl font-bold text-slate-900 leading-tight">Iniciar sesión</h1>
-                            {/* <p className="text-sm text-slate-500 mt-1">Acceso exclusivo para administradores</p> */}
                         </div>
 
                         {/* Error */}

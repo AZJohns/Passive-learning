@@ -7,9 +7,6 @@ dist-ssr/
 .env.*
 !.env.example
 
-# Rust y Tauri
-Frontend/src-tauri/target/
-
 # Python
 .venv/
 __pycache__/

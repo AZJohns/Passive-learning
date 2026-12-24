@@ -1,5 +1,3 @@
-import './App.css'
-
 import { Routes, Route, Navigate } from 'react-router'
 
 import { PATHS } from './routes/paths'
@@ -10,7 +8,6 @@ import HomePublic from './pages/HomePublic'
 import LoginPage from './pages/LoginPage'
 import RegisterPage from './pages/RegisterPage'
 import DashboardPage from './pages/DashboardPage'
-import LessonCard from './components/LessonCard'
 import NotFoundPage from './pages/NotFoundPage'
 import LegalPage from './pages/LegalPage'
 import BreakdownPage from './pages/BreakdownPage'
@@ -54,7 +51,6 @@ function App() {
           {/* CAMBIO: /home ya no tiene página propia; la lección de hoy vive
               en /dashboard. Redirigimos para no romper enlaces antiguos. */}
           <Route path={PATHS.HOME} element={<Navigate to={PATHS.DASHBOARD} replace />} />
-          <Route path={PATHS.LESSON} element={<LessonCard />} />
           {/* Desglose de una frase (página secundaria del dashboard). */}
           <Route path={PATHS.BREAKDOWN} element={<BreakdownPage />} />
           {/* Lista de verbos con sus formas. */}

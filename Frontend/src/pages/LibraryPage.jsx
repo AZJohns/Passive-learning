@@ -1,12 +1,12 @@
 import AppLayout from '../layouts/AppLayout';
 import PhraseCard from '../components/phrases/PhraseCard';
+import SearchFilterBar from '../components/ui/SearchFilterBar';
 import { useSentenceAudio } from '../hooks/useSentenceAudio';
 import { useLevelLessons } from '../hooks/useLevelLessons';
 import { ALL_LEVELS } from '../data/englishLevels';
 import { PATHS } from '../routes/paths';
 import { Link } from 'react-router';
 import { useState } from 'react';
-import { Search } from 'lucide-react';
 import { filterLessons, getFilterLevels } from '../utils/filterLessons';
 
 /**
@@ -27,7 +27,12 @@ export default function LibraryPage() {
     const [query, setQuery] = useState('');
     const [levelFilter, setLevelFilter] = useState('all');
 
+    // Filtro por nivel: solo si hay más de un nivel entre el que elegir.
     const levels = getFilterLevels(verbs);
+    const levelFilters =
+        levels.length > 1
+            ? [{ value: 'all', label: 'Todos' }, ...levels.map((value) => ({ value, label: value }))]
+            : [];
     const visible = filterLessons(verbs, { query, level: levelFilter });
 
     return (
@@ -49,41 +54,17 @@ export default function LibraryPage() {
                 </p>
 
                 {/* Buscador y filtro por nivel */}
-                <div className="mt-8 flex flex-wrap items-center gap-3">
-                    <label className="relative min-w-60 flex-1">
-                        <span className="sr-only">Buscar frase</span>
-                        <Search
-                            aria-hidden="true"
-                            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-secondary"
-                        />
-                        <input
-                            type="search"
-                            value={query}
-                            onChange={(event) => setQuery(event.target.value)}
-                            placeholder="Buscar por frase, palabra o traducción"
-                            className="w-full rounded-xl border border-border-subtle bg-surface py-2.5 pl-10 pr-4 text-sm text-text placeholder:text-secondary focus:outline-none focus:ring-2 focus:ring-primary"
-                        />
-                    </label>
-                    {/* Solo si hay más de un nivel entre el que elegir */}
-                    {levels.length > 1 && (
-                        <div role="group" aria-label="Nivel" className="flex flex-wrap gap-2">
-                            {['all', ...levels].map((value) => (
-                                <button
-                                    key={value}
-                                    type="button"
-                                    onClick={() => setLevelFilter(value)}
-                                    aria-pressed={levelFilter === value}
-                                    className={`rounded-xl border px-4 py-2.5 text-sm font-semibold transition-colors cursor-pointer ${
-                                        levelFilter === value
-                                            ? 'border-primary bg-tense-bg text-primary'
-                                            : 'border-border-subtle bg-surface text-secondary hover:text-text'
-                                    }`}
-                                >
-                                    {value === 'all' ? 'Todos' : value}
-                                </button>
-                            ))}
-                        </div>
-                    )}
+                <div className="mt-8">
+                    <SearchFilterBar
+                        label="Buscar frase"
+                        placeholder="Buscar por frase, palabra o traducción"
+                        query={query}
+                        onQueryChange={setQuery}
+                        filterLabel="Nivel"
+                        filters={levelFilters}
+                        filter={levelFilter}
+                        onFilterChange={setLevelFilter}
+                    />
                 </div>
 
                 {visible.length > 0 ? (

@@ -1,3 +1,5 @@
+import { matchesQuery } from './textSearch';
+
 /**
  * Junta las formas de los verbos (data/verbForms.json) con las frases de verbs.json.
  *
@@ -38,21 +40,10 @@ export function buildVerbTable(verbList, lessons) {
     return rows.sort((a, b) => a.verb.localeCompare(b.verb, 'en'));
 }
 
-// Búsqueda sin distinguir mayúsculas ni tildes.
-export const normalize = (text) =>
-    String(text ?? '')
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '');
-
 export function filterVerbs(rows, { query = '', type = 'all' } = {}) {
-    const needle = normalize(query.trim());
     return rows.filter((row) => {
         if (type === 'irregular' && !row.irregular) return false;
         if (type === 'regular' && row.irregular) return false;
-        if (!needle) return true;
-        return [row.verb, row.past, row.participle, row.translation].some((value) =>
-            normalize(value).includes(needle),
-        );
+        return matchesQuery(query, [row.verb, row.past, row.participle, row.translation]);
     });
 }

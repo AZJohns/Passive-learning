@@ -18,7 +18,6 @@ export const PATHS = {
     DASHBOARD: '/dashboard',
     // Antigua URL de la lección de hoy; redirige a DASHBOARD.
     HOME: '/home',
-    LESSON: '/lesson',
     // Página secundaria con el desglose de una frase (antes era el dashboard).
     // Acepta ?frase=<id>; sin él muestra la frase del día.
     BREAKDOWN: '/desglose',
