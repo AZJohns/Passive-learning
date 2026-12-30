@@ -23,7 +23,7 @@ import {
 const PHRASES = [
     {
         rawEn: 'She has worked here for three years.',
-        es: 'Ella ha trabajado aquí durante tres años.',
+        es: 'Lleva tres años trabajando aquí.',
         verb: 'work',
         conjugation: 'has worked',
         tense: 'Present Perfect',
@@ -34,7 +34,7 @@ const PHRASES = [
     },
     {
         rawEn: 'They are developing a new feature.',
-        es: 'Ellos están desarrollando una nueva funcionalidad.',
+        es: 'Están desarrollando una nueva funcionalidad.',
         verb: 'develop',
         conjugation: 'are developing',
         tense: 'Present Continuous',
